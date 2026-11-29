@@ -10,9 +10,9 @@ categories: Computational Neuroscience
 
 *Peter Dayan & L. F. Abbott, Theoretical Neuroscience*, Chapter 2 (pp. 45–84) 공부 노트.
 
-**이 장의 질문:** 시간에 따라 변하는 자극 $s(t)$가 주어졌을 때 뉴런의 firing rate $r(t)$를 어떻게 예측할 수 있을까? 그리고 이 방법으로 망막, LGN, V1 뉴런의 시각적 선택성을 어떻게 설명할 수 있을까?
+**이 장의 질문:** 시간에 따라 변하는 자극 $$s(t)$$가 주어졌을 때 뉴런의 firing rate $$r(t)$$를 어떻게 예측할 수 있을까? 그리고 이 방법으로 망막, LGN, V1 뉴런의 시각적 선택성을 어떻게 설명할 수 있을까?
 
-Chapter 1에서 **관측된 spike train $\rho(t)$로부터 firing rate를 추정**했다면, 이번 장에서는 **stimulus에서 firing rate로 가는 encoding model**을 만든다.
+Chapter 1에서 **관측된 spike train $$\rho(t)$$로부터 firing rate를 추정**했다면, 이번 장에서는 **stimulus에서 firing rate로 가는 encoding model**을 만든다.
 
 $$
 \boxed{
@@ -34,7 +34,7 @@ $$
 
 ### 1.1 Linear encoding model
 
-현재 반응은 단순히 $s(t)$ 하나가 아니라 **이전에 들어온 자극들의 누적된 영향**을 반영한다. 이를 연속시간의 가중합으로 모델링하면
+현재 반응은 단순히 $$s(t)$$ 하나가 아니라 **이전에 들어온 자극들의 누적된 영향**을 반영한다. 이를 연속시간의 가중합으로 모델링하면
 
 $$
 \boxed{
@@ -46,29 +46,29 @@ $$
 
 가 된다.
 
-- $r_0$: 평균이 제거된 입력이 0일 때의 baseline firing rate
-- $s(t-\tau)$: 현재보다 $\tau$만큼 이전의 stimulus
-- $D(\tau)$: 그 자극이 현재 반응에 미치는 **크기와 부호**를 나타내는 linear kernel
-- $r_{\mathrm{est}}(t)$: 추정된 firing rate
+- $$r_0$$: 평균이 제거된 입력이 0일 때의 baseline firing rate
+- $$s(t-\tau)$$: 현재보다 $$\tau$$만큼 이전의 stimulus
+- $$D(\tau)$$: 그 자극이 현재 반응에 미치는 **크기와 부호**를 나타내는 linear kernel
+- $$r_{\mathrm{est}}(t)$$: 추정된 firing rate
 
-$\tau\ge0$만 적분하므로 **causal filter**다. $D(\tau)>0$인 지연의 양의 자극은 현재 반응을 증가시키고, $D(\tau)<0$인 지연의 양의 자극은 감소시킨다. 책에서는 주로 **stimulus의 평균을 미리 제거**한 상태를 다룬다.
+$$\tau\ge0$$만 적분하므로 **causal filter**다. $$D(\tau)>0$$인 지연의 양의 자극은 현재 반응을 증가시키고, $$D(\tau)<0$$인 지연의 양의 자극은 감소시킨다. 책에서는 주로 **stimulus의 평균을 미리 제거**한 상태를 다룬다.
 
-Convolution으로 쓰면 $r_{\mathrm{est}}=r_0+D*s$가 된다. 여기서 $D$는 생물학적 반응을 추정하는 필터이지, Chapter 1에서 우리가 편의상 선택했던 smoothing kernel $K_h$와는 목적이 다르다.
+Convolution으로 쓰면 $$r_{\mathrm{est}}=r_0+D*s$$가 된다. 여기서 $$D$$는 생물학적 반응을 추정하는 필터이지, Chapter 1에서 우리가 편의상 선택했던 smoothing kernel $$K_h$$와는 목적이 다르다.
 
 | Chapter 1: 관측 데이터 분석 | Chapter 2: 자극에 대한 예측 |
 | --- | --- |
-| $\hat r(t)=(K_h*\rho)(t)$ | $r_{\mathrm{est}}(t)=r_0+(D*s)(t)$ |
-| Spike train $\rho$가 입력 | Stimulus $s$가 입력 |
-| $K_h$는 평활화 폭 등을 사용자가 선택 | $D$는 뉴런 데이터로부터 **학습** |
+| $$\hat r(t)=(K_h*\rho)(t)$$ | $$r_{\mathrm{est}}(t)=r_0+(D*s)(t)$$ |
+| Spike train $$\rho$$가 입력 | Stimulus $$s$$가 입력 |
+| $$K_h$$는 평활화 폭 등을 사용자가 선택 | $$D$$는 뉴런 데이터로부터 **학습** |
 | 관측 스파이크를 매끄럽게 만든다 | 자극으로 미래 또는 현재 firing rate를 예측한다 |
 
 ---
 
 ## 2. Optimal linear kernel: 왜 STA와 연결되는가? (2.2)
 
-### 2.1 Least squares로 최적의 $D$ 찾기
+### 2.1 Least squares로 최적의 $$D$$ 찾기
 
-실제 평균 firing rate $r(t)$와 선형 모델의 예측 $r_{\mathrm{est}}(t)$가 가깝기를 원한다. 그래서 관측 구간 $T$에서 평균제곱오차를 최소화한다.
+실제 평균 firing rate $$r(t)$$와 선형 모델의 예측 $$r_{\mathrm{est}}(t)$$가 가깝기를 원한다. 그래서 관측 구간 $$T$$에서 평균제곱오차를 최소화한다.
 
 $$
 \boxed{
@@ -78,7 +78,7 @@ E[D]=\frac1T\int_0^T
 \tag{2.3}
 $$
 
-이때 $D$는 수 하나가 아니라 **함수**이므로 보통의 도함수 $dE/dD$ 대신 **variation(변분)**을 사용한다. 핵심은 *필터를 아주 조금 바꿨을 때 오차가 얼마나 변하는가?*를 계산하는 것이다.
+이때 $$D$$는 수 하나가 아니라 **함수**이므로 보통의 도함수 $$dE/dD$$ 대신 **variation(변분)**을 사용한다. 핵심은 *필터를 아주 조금 바꿨을 때 오차가 얼마나 변하는가?*를 계산하는 것이다.
 
 **① 먼저 예측 오차와 perturbation의 출력을 따로 정의한다.**
 
@@ -90,13 +90,13 @@ $$
 a_\eta(t)=\int_0^\infty\eta(u)s(t-u)\,du.
 $$
 
-여기서 $\eta(u)$는 필터에 더할 **임의의 함수(변화 방향)**이고 $\varepsilon$은 그 변화량의 크기를 정하는 작은 실수다. 실제로 필터를
+여기서 $$\eta(u)$$는 필터에 더할 **임의의 함수(변화 방향)**이고 $$\varepsilon$$은 그 변화량의 크기를 정하는 작은 실수다. 실제로 필터를
 
 $$
 D_\varepsilon(u)=D(u)+\varepsilon\eta(u)
 $$
 
-로 바꾸면 선형 모델의 예측은 $\varepsilon a_\eta(t)$만큼 증가한다. 그러므로 새 **예측 오차**는
+로 바꾸면 선형 모델의 예측은 $$\varepsilon a_\eta(t)$$만큼 증가한다. 그러므로 새 **예측 오차**는
 
 $$
 \begin{aligned}
@@ -123,7 +123,7 @@ E[D+\varepsilon\eta]
 \end{aligned}
 $$
 
-**③ $\varepsilon$의 일차항만 남긴다.** $\varepsilon^2$항은 $\varepsilon\to0$에서 일차 변화율에 기여하지 않으므로, **1차 variation(Gâteaux derivative)**를
+**③ $$\varepsilon$$의 일차항만 남긴다.** $$\varepsilon^2$$항은 $$\varepsilon\to0$$에서 일차 변화율에 기여하지 않으므로, **1차 variation(Gâteaux derivative)**를
 
 $$
 \delta E[D;\eta]
@@ -144,11 +144,11 @@ $$
 }
 $$
 
-바로 이 식이 앞에서 생략했던 $\delta E$의 유도다. **제곱의 미분에서 계수 $-2$가 나오고, perturbation이 convolution에 선형으로 들어가므로 $\int\eta(\tau)s(t-\tau)\,d\tau$가 나타난다.**
+바로 이 식이 앞에서 생략했던 $$\delta E$$의 유도다. **제곱의 미분에서 계수 $$-2$$가 나오고, perturbation이 convolution에 선형으로 들어가므로 $$\int\eta(\tau)s(t-\tau)\,d\tau$$가 나타난다.**
 
 **④ 왜 이것을 0으로 두면 Wiener–Hopf equation이 될까?**
 
-적분 순서를 바꿀 수 있다고 가정하고, $\eta(\tau)$는 $t$에 의존하지 않는다는 점을 이용하면
+적분 순서를 바꿀 수 있다고 가정하고, $$\eta(\tau)$$는 $$t$$에 의존하지 않는다는 점을 이용하면
 
 $$
 \begin{aligned}
@@ -160,7 +160,7 @@ $$
 \end{aligned}
 $$
 
-최적 필터에서는 **모든 허용된 변화 방향 $\eta$**에 대해 일차 변화가 0이어야 한다. 따라서 적분 안의 계수가 각 $\tau$에서 0이어야 한다(엄밀히는 거의 모든 $\tau$).
+최적 필터에서는 **모든 허용된 변화 방향 $$\eta$$**에 대해 일차 변화가 0이어야 한다. 따라서 적분 안의 계수가 각 $$\tau$$에서 0이어야 한다(엄밀히는 거의 모든 $$\tau$$).
 
 $$
 \boxed{
@@ -168,7 +168,7 @@ $$
 }
 $$
 
-이것이 **orthogonality principle(직교성 원리)**다. 최적의 선형 예측을 하고도 남은 오차는, 예측에 사용된 각 시간 지연의 입력 $s(t-\tau)$와 상관되지 않아야 한다. 상관이 남는다면 해당 입력의 가중치 $D(\tau)$를 조금 더 조정해 오차를 줄일 수 있기 때문이다.
+이것이 **orthogonality principle(직교성 원리)**다. 최적의 선형 예측을 하고도 남은 오차는, 예측에 사용된 각 시간 지연의 입력 $$s(t-\tau)$$와 상관되지 않아야 한다. 상관이 남는다면 해당 입력의 가중치 $$D(\tau)$$를 조금 더 조정해 오차를 줄일 수 있기 때문이다.
 
 오차의 정의를 대입하면
 
@@ -179,7 +179,7 @@ $$
 
 로 이어진다. 평균이 0인 stationary stimulus를 가정하면 이 식이 곧 다음의 Wiener–Hopf equation이 된다.
 
-> **핵심 요약:** $D\to D+\varepsilon\eta$ → 예측 오차가 $e_D-\varepsilon a_\eta$로 바뀜 → 제곱을 전개 → $\varepsilon$의 일차항을 선택 → 모든 $\eta$에 대해 0이 되도록 함 → 남은 오차와 입력의 직교성.
+> **핵심 요약:** $$D\to D+\varepsilon\eta$$ → 예측 오차가 $$e_D-\varepsilon a_\eta$$로 바뀜 → 제곱을 전개 → $$\varepsilon$$의 일차항을 선택 → 모든 $$\eta$$에 대해 0이 되도록 함 → 남은 오차와 입력의 직교성.
 
 여기서 평균이 0인 stationary stimulus를 생각하면
 
@@ -199,7 +199,7 @@ Q_{rs}(-\tau)
 \tag{2.4}
 $$
 
-이 식의 의미는 명확하다. **최적 필터 $D$를 구하려면 stimulus의 autocorrelation과 stimulus–response cross-correlation을 함께 알아야 한다.** 입력 자체에 시간 상관이 강하다면 단순히 STA만 사용해서 필터를 얻을 수는 없다.
+이 식의 의미는 명확하다. **최적 필터 $$D$$를 구하려면 stimulus의 autocorrelation과 stimulus–response cross-correlation을 함께 알아야 한다.** 입력 자체에 시간 상관이 강하다면 단순히 STA만 사용해서 필터를 얻을 수는 없다.
 
 ### 2.2 White noise를 쓰면 적분방정식이 단순해진다
 
@@ -209,7 +209,7 @@ $$
 Q_{ss}(\ell)=q\,\delta(\ell)
 $$
 
-다. $q$는 연속시간 **noise intensity**다. 책의 $\sigma_s^2$에 해당하며, 이산시간의 각 샘플 분산과 같은 의미는 아니다(Chapter 1의 Q5 참고).
+다. $$q$$는 연속시간 **noise intensity**다. 책의 $$\sigma_s^2$$에 해당하며, 이산시간의 각 샘플 분산과 같은 의미는 아니다(Chapter 1의 Q5 참고).
 
 위 결과를 대입하면
 
@@ -227,7 +227,7 @@ $$
 D(\tau)=\frac{Q_{rs}(-\tau)}{q}.
 $$
 
-그런데 Chapter 1의 STA $C(\tau)$는 충분한 표본과 적절한 평균 아래
+그런데 Chapter 1의 STA $$C(\tau)$$는 충분한 표본과 적절한 평균 아래
 
 $$
 C(\tau)=\frac{Q_{rs}(-\tau)}{\langle r\rangle}
@@ -243,7 +243,7 @@ D(\tau)
 \tag{2.6}
 $$
 
-를 얻는다. **White noise를 제시해 STA를 기록하면 optimal linear kernel을 그에 비례하는 형태로 추정할 수 있다.** 다만 input이 colored noise라면 $Q_{ss}$에 의한 왜곡을 풀어야 하고, 유한한 실험 데이터에서는 estimation error와 regularization의 문제가 추가된다.
+를 얻는다. **White noise를 제시해 STA를 기록하면 optimal linear kernel을 그에 비례하는 형태로 추정할 수 있다.** 다만 input이 colored noise라면 $$Q_{ss}$$에 의한 왜곡을 풀어야 하고, 유한한 실험 데이터에서는 estimation error와 regularization의 문제가 추가된다.
 
 ### 2.3 Most effective stimulus와 Cauchy–Schwarz
 
@@ -264,7 +264,7 @@ $$
 \left(\int_0^\infty D(\tau)^2\,d\tau\right)^{1/2}\sqrt{E_s}.
 $$
 
-**최대의 양의 선형 반응**은 자극의 시간적 패턴이 $D$와 비례할 때 발생한다.
+**최대의 양의 선형 반응**은 자극의 시간적 패턴이 $$D$$와 비례할 때 발생한다.
 
 $$
 \boxed{s(t-\tau)\propto D(\tau)}
@@ -278,7 +278,7 @@ $$
 
 ### 3.1 Linear model의 한계
 
-선형 계산 $r_0+L(t)$에는 두 가지 문제가 있다.
+선형 계산 $$r_0+L(t)$$에는 두 가지 문제가 있다.
 
 1. 값이 음수가 될 수 있지만 firing rate는 음수가 될 수 없다.
 2. 자극이 강해질수록 무한히 커질 수 있지만 실제 뉴런은 threshold와 saturation을 나타낸다.
@@ -292,7 +292,7 @@ L(t)=\int_0^\infty D(\tau)s(t-\tau)\,d\tau,
 \tag{2.8}
 $$
 
-여기서 $F$는 현재 시점의 $L(t)$만을 입력으로 받으므로 **static nonlinearity**라 부른다. 이를 실제 데이터에서 추정하려면 여러 시각의 $(L(t),r(t))$ 쌍을 모아 곡선을 적합하면 된다.
+여기서 $$F$$는 현재 시점의 $$L(t)$$만을 입력으로 받으므로 **static nonlinearity**라 부른다. 이를 실제 데이터에서 추정하려면 여러 시각의 $$(L(t),r(t))$$ 쌍을 모아 곡선을 적합하면 된다.
 
 ### 3.2 Rectification과 contrast saturation
 
@@ -304,7 +304,7 @@ $$
 
 이다. 이는 음의 firing rate를 방지한다. 최대 발화율까지 반영하려면 sigmoid나 포화 함수를 사용할 수 있다.
 
-원문은 visual response의 contrast saturation을 설명하기 위해 정류된 응답 $[L]_+=\max(0,L)$에 대한 비선형 함수도 제시한다.
+원문은 visual response의 contrast saturation을 설명하기 위해 정류된 응답 $$[L]_+=\max(0,L)$$에 대한 비선형 함수도 제시한다.
 
 $$
 F(L)=\frac{G[L]_+^2}{A_{1/2}^2+G[L]_+^2}.
@@ -340,7 +340,7 @@ $$
 
 **Receptive field**는 뉴런의 반응에 영향을 주는 자극의 공간적·시간적 구조다. 단순히 '반응이 일어나는 시야 위치'뿐 아니라 **어떤 위치의 어떤 밝기 변화가 어떤 지연을 두고 흥분 또는 억제에 기여하는가**까지 나타낸다.
 
-시간뿐 아니라 시야의 위치 $(x,y)$를 고려하면
+시간뿐 아니라 시야의 위치 $$(x,y)$$를 고려하면
 
 $$
 \boxed{
@@ -350,11 +350,11 @@ D(x,y,\tau)s(x,y,t-\tau)
 \tag{2.24}
 $$
 
-로 확장된다. $D(x,y,\tau)>0$인 영역은 자극이 증가하면 linear response가 커지는 ON 영역, $D(x,y,\tau)<0$인 영역은 반대의 OFF 영역에 대응한다.
+로 확장된다. $$D(x,y,\tau)>0$$인 영역은 자극이 증가하면 linear response가 커지는 ON 영역, $$D(x,y,\tau)<0$$인 영역은 반대의 OFF 영역에 대응한다.
 
 ### 4.1 공간적 샘플링과 Nyquist frequency
 
-Retina에서 공간을 샘플링하는 간격을 $\Delta x$라 하면, 단순한 균일 샘플링에서 구별할 수 있는 최대 spatial frequency는
+Retina에서 공간을 샘플링하는 간격을 $$\Delta x$$라 하면, 단순한 균일 샘플링에서 구별할 수 있는 최대 spatial frequency는
 
 $$
 f_{\mathrm{Nyquist}}=\frac1{2\Delta x},
@@ -362,7 +362,7 @@ f_{\mathrm{Nyquist}}=\frac1{2\Delta x},
 k_{\mathrm{Nyquist}}=\frac{\pi}{\Delta x}.
 $$
 
-이보다 높은 주파수의 줄무늬는 aliasing을 일으킬 수 있다. 여기서 $f$는 주기/거리, $k$는 라디안/거리로 정의한 spatial frequency다.
+이보다 높은 주파수의 줄무늬는 aliasing을 일으킬 수 있다. 여기서 $$f$$는 주기/거리, $$k$$는 라디안/거리로 정의한 spatial frequency다.
 
 ---
 
@@ -390,13 +390,13 @@ D_s(x,y)=
 \tag{2.27}
 $$
 
-- $\sigma_x,\sigma_y$: receptive field의 가로·세로 크기
-- $k$: 선호 각공간주파수. 선호 파장은 $\lambda=2\pi/k$
-- $\phi$: 선호 spatial phase. ON/OFF 경계의 위치
+- $$\sigma_x,\sigma_y$$: receptive field의 가로·세로 크기
+- $$k$$: 선호 각공간주파수. 선호 파장은 $$\lambda=2\pi/k$$
+- $$\phi$$: 선호 spatial phase. ON/OFF 경계의 위치
 
 Gaussian 부분은 **어느 공간 영역에 민감한가**를 결정한다. Cosine 부분은 **어떤 밝고 어두운 패턴을 선호하는가**를 결정한다.
 
-선호 방향을 $\theta$만큼 회전시키려면
+선호 방향을 $$\theta$$만큼 회전시키려면
 
 $$
 x'=x\cos\theta+y\sin\theta,\qquad
@@ -417,7 +417,7 @@ L_s\propto
 \cos(\phi-\Phi)
 $$
 
-로 표현할 수 있다. $K$는 입력 grating의 공간주파수, $\Phi$는 입력의 phase다.
+로 표현할 수 있다. $$K$$는 입력 grating의 공간주파수, $$\Phi$$는 입력의 phase다.
 
 이 식에서 첫 항은 **spatial-frequency tuning**, 두 번째 항은 **phase selectivity**를 뜻한다. 방향을 포함하면 필터와 grating의 상대적 orientation도 반응에 영향을 준다.
 
@@ -450,9 +450,9 @@ $$
 D(x,\tau)=\exp\left[-\frac{(x+v\tau)^2}{2\sigma^2}\right]
 $$
 
-를 생각할 수 있다. 이 모델의 선호 위치는 $\tau$에 따라 달라진다. 이 함수는 교재의 정량적 모델을 그대로 복사한 것이 아니라 **공간적 위치와 시간 지연이 결합되는 구조**를 보여 주기 위한 간단한 예시다.
+를 생각할 수 있다. 이 모델의 선호 위치는 $$\tau$$에 따라 달라진다. 이 함수는 교재의 정량적 모델을 그대로 복사한 것이 아니라 **공간적 위치와 시간 지연이 결합되는 구조**를 보여 주기 위한 간단한 예시다.
 
-원문은 $(x,\tau)$ 평면의 회전 변환으로 nonseparable space-time filter를 만드는 방법을 설명한다. Filter의 시공간적 기울기와 grating이 이동하는 방향이 일치할 때 강한 반응이 나타날 수 있다.
+원문은 $$(x,\tau)$$ 평면의 회전 변환으로 nonseparable space-time filter를 만드는 방법을 설명한다. Filter의 시공간적 기울기와 grating이 이동하는 방향이 일치할 때 강한 반응이 나타날 수 있다.
 
 $$
 \boxed{\text{Space–time coupling}\longrightarrow\text{motion direction selectivity}}
@@ -466,7 +466,7 @@ Simple cell이 선호하는 orientation의 줄무늬라도 phase를 바꾸면 �
 
 ### 7.1 Phase를 없애는 방법
 
-위상이 $\pi/2$ 다른 두 필터의 반응을
+위상이 $$\pi/2$$ 다른 두 필터의 반응을
 
 $$
 L_1=A\cos\Phi,\qquad L_2=A\sin\Phi
@@ -481,7 +481,7 @@ L_1^2+L_2^2
 }
 $$
 
-로 phase $\Phi$가 사라진다. 이 두 필터를 **quadrature pair**라고 한다.
+로 phase $$\Phi$$가 사라진다. 이 두 필터를 **quadrature pair**라고 한다.
 
 이런 방식의 complex-cell response를
 
@@ -494,14 +494,14 @@ $$
 
 ### 7.2 Frequency doubling
 
-시간에 따른 sinusoidal input에서 linear output이 $\cos(\omega t)$에 비례한다면 energy model에는
+시간에 따른 sinusoidal input에서 linear output이 $$\cos(\omega t)$$에 비례한다면 energy model에는
 
 $$
 \cos^2(\omega t)
 =\frac12+\frac12\cos(2\omega t)
 $$
 
-항이 생긴다. 따라서 입력의 temporal frequency $\omega$에 대해 반응에는 DC 성분과 **$2\omega$ 성분**이 나타날 수 있다. 원문은 이를 complex-cell response의 frequency doubling과 연결한다.
+항이 생긴다. 따라서 입력의 temporal frequency $$\omega$$에 대해 반응에는 DC 성분과 **$$2\omega$$ 성분**이 나타날 수 있다. 원문은 이를 complex-cell response의 frequency doubling과 연결한다.
 
 > **주의:** Phase invariance와 spike timing의 무관함은 같은 말이 아니다. Energy model은 spatial phase에 대한 민감도를 줄이면서도 시간에 따른 반응을 나타낼 수 있다.
 
@@ -537,7 +537,7 @@ G_\sigma(x,y)=\frac1{2\pi\sigma^2}
 \sigma_{\mathrm{cen}}<\sigma_{\mathrm{sur}}.
 $$
 
-좁은 Gaussian은 center, 넓은 Gaussian은 surround를 표현하며 $B$는 둘의 상대적 강도다. 부호를 바꾸면 ON-center와 OFF-center를 바꿀 수 있다.
+좁은 Gaussian은 center, 넓은 Gaussian은 surround를 표현하며 $$B$$는 둘의 상대적 강도다. 부호를 바꾸면 ON-center와 OFF-center를 바꿀 수 있다.
 
 ### 8.2 왜 균일한 밝기에 둔감할까?
 
@@ -547,19 +547,19 @@ $$
 \iint G_\sigma(x,y)\,dx\,dy=1.
 $$
 
-따라서 $B=1$이면
+따라서 $$B=1$$이면
 
 $$
 \iint D_s(x,y)\,dx\,dy=0.
 $$
 
-공간 전체에 일정한 밝기 자극 $s(x,y)=c$를 주면
+공간 전체에 일정한 밝기 자극 $$s(x,y)=c$$를 주면
 
 $$
 L=c\iint D_s(x,y)\,dx\,dy=0.
 $$
 
-즉 이런 모델은 균일한 밝기보다 **중심과 주변의 대비(contrast)**에 민감하다. 일반적으로 $B\ne1$이면 균일 자극이 완전히 상쇄되지 않을 수도 있다.
+즉 이런 모델은 균일한 밝기보다 **중심과 주변의 대비(contrast)**에 민감하다. 일반적으로 $$B\ne1$$이면 균일 자극이 완전히 상쇄되지 않을 수도 있다.
 
 원문에서는 center와 surround의 **시간 반응도 서로 다를 수 있음**을 보여 준다. 따라서 center-surround의 공간 구조가 단순해 보여도 전체 space-time receptive field가 반드시 separable인 것은 아니다.
 
@@ -589,15 +589,15 @@ $$
 
 | 개념 | 핵심 수식 | 역할 |
 | --- | --- | --- |
-| Linear encoder | $r_{\mathrm{est}}=r_0+D*s$ | 자극의 과거로부터 rate를 예측 |
-| Wiener–Hopf | $Q_{ss}*D=Q_{rs}(-\tau)$ | 최소제곱오차 기준 최적 filter |
-| White-noise STA | $D=\langle r\rangle C/q$ | STA로부터 optimal linear kernel 추정 |
-| Static nonlinearity | $r_{\mathrm{est}}=r_0+F(L)$ | threshold·saturation 반영 |
-| LNP model | $s\to L\to r\to\rho$ | 자극에서 확률적 spike까지 생성 |
-| Spatiotemporal RF | $D(x,y,\tau)$ | 시각의 공간–시간 선택성 |
-| Gabor | $G(x,y)\cos(kx-\phi)$ | V1 simple-cell selectivity |
-| Energy model | $L_1^2+L_2^2$ | Complex-cell의 phase invariance |
-| DoG | $G_{\sigma_c}-BG_{\sigma_s}$ | Retina·LGN의 center–surround |
+| Linear encoder | $$r_{\mathrm{est}}=r_0+D*s$$ | 자극의 과거로부터 rate를 예측 |
+| Wiener–Hopf | $$Q_{ss}*D=Q_{rs}(-\tau)$$ | 최소제곱오차 기준 최적 filter |
+| White-noise STA | $$D=\langle r\rangle C/q$$ | STA로부터 optimal linear kernel 추정 |
+| Static nonlinearity | $$r_{\mathrm{est}}=r_0+F(L)$$ | threshold·saturation 반영 |
+| LNP model | $$s\to L\to r\to\rho$$ | 자극에서 확률적 spike까지 생성 |
+| Spatiotemporal RF | $$D(x,y,\tau)$$ | 시각의 공간–시간 선택성 |
+| Gabor | $$G(x,y)\cos(kx-\phi)$$ | V1 simple-cell selectivity |
+| Energy model | $$L_1^2+L_2^2$$ | Complex-cell의 phase invariance |
+| DoG | $$G_{\sigma_c}-BG_{\sigma_s}$$ | Retina·LGN의 center–surround |
 
 이 장의 가장 중요한 연결은 다음과 같다.
 
@@ -620,13 +620,13 @@ V1의 Gabor filter와 retina·LGN의 DoG는 **서로 다른 부호화 특성을 
 <details markdown="1">
 <summary><strong>Q1. Chapter 1의 smoothing kernel과 Chapter 2의 linear kernel은 어떻게 다른가?</strong></summary>
 
-Chapter 1의 $K_h$는 spike train $\rho$에 smoothing을 적용해 rate를 **추정**하는 데 사용한다.
+Chapter 1의 $$K_h$$는 spike train $$\rho$$에 smoothing을 적용해 rate를 **추정**하는 데 사용한다.
 
 $$
 \hat r=K_h*\rho
 $$
 
-Chapter 2의 $D$는 자극에 의해 뉴런이 어떻게 반응하는지를 데이터에서 **학습**한 filter다.
+Chapter 2의 $$D$$는 자극에 의해 뉴런이 어떻게 반응하는지를 데이터에서 **학습**한 filter다.
 
 $$
 r_{\mathrm{est}}=r_0+D*s
@@ -645,7 +645,7 @@ $$
 \int Q_{ss}(\tau-u)D(u)\,du=Q_{rs}(-\tau)
 $$
 
-에 $Q_{ss}(\ell)=q\delta(\ell)$를 대입하면 왼쪽이 $qD(\tau)$가 된다. 한편 Chapter 1의 STA 관계 $Q_{rs}(-\tau)=\langle r\rangle C(\tau)$를 쓰면
+에 $$Q_{ss}(\ell)=q\delta(\ell)$$를 대입하면 왼쪽이 $$qD(\tau)$$가 된다. 한편 Chapter 1의 STA 관계 $$Q_{rs}(-\tau)=\langle r\rangle C(\tau)$$를 쓰면
 
 $$
 D(\tau)=\frac{\langle r\rangle}{q}C(\tau)
@@ -662,20 +662,20 @@ $$
 D_s(x,y)\propto e^{-\cdots}\cos(kx-\phi)
 $$
 
-에서 $k$는 줄무늬의 **간격**, $\phi$는 줄무늬의 **위치**를 결정한다. 같은 방향과 간격의 grating을 옆으로 이동시키면 spatial phase가 변한다. 따라서 simple cell의 linear response가 달라질 수 있다.
+에서 $$k$$는 줄무늬의 **간격**, $$\phi$$는 줄무늬의 **위치**를 결정한다. 같은 방향과 간격의 grating을 옆으로 이동시키면 spatial phase가 변한다. 따라서 simple cell의 linear response가 달라질 수 있다.
 
 </details>
 
 <details markdown="1">
 <summary><strong>Q4. Complex cell의 energy model은 왜 phase에 둔감한가?</strong></summary>
 
-Quadrature pair의 응답을 $L_1=A\cos\Phi$, $L_2=A\sin\Phi$로 근사하면
+Quadrature pair의 응답을 $$L_1=A\cos\Phi$$, $$L_2=A\sin\Phi$$로 근사하면
 
 $$
 L_1^2+L_2^2=A^2
 $$
 
-가 되어 $\Phi$가 사라진다. 이것은 phase가 다른 두 신호 성분의 제곱합을 취한 결과다.
+가 되어 $$\Phi$$가 사라진다. 이것은 phase가 다른 두 신호 성분의 제곱합을 취한 결과다.
 
 </details>
 
@@ -688,7 +688,7 @@ $$
 \sigma_{\mathrm{cen}}<\sigma_{\mathrm{sur}}
 $$
 
-로 두면 중심의 양의 반응과 주변의 음의 반응을 표현할 수 있다. $B=1$로 정규화한 경우 공간 전체에 균일한 밝기가 주어지면 두 기여가 상쇄된다.
+로 두면 중심의 양의 반응과 주변의 음의 반응을 표현할 수 있다. $$B=1$$로 정규화한 경우 공간 전체에 균일한 밝기가 주어지면 두 기여가 상쇄된다.
 
 </details>
 

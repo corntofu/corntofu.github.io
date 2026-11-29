@@ -27,7 +27,7 @@ $$
 | 4.1 | 반응의 변동성 중 어느 부분이 자극의 정보를 담는가? | Entropy, conditional entropy, MI, KL |
 | 4.2 | 어떻게 반응 특성을 설계해야 정보를 효율적으로 보낼까? | Equalization, factorial code, whitening, noise filtering |
 | 4.3 | Spike count가 아니라 전체 spike timing에는 몇 bit가 담겼을까? | Spike words, entropy rate, direct method |
-| 4.4–4.5 | 정리와 수학적 성질 | Jensen inequality, KL $\ge0$ |
+| 4.4–4.5 | 정리와 수학적 성질 | Jensen inequality, KL $$\ge0$$ |
 
 ---
 
@@ -35,7 +35,7 @@ $$
 
 ### 1.1 한 사건의 self-information
 
-반응 $r$가 관측될 확률이 $P(r)$이면 그 사건의 정보량(놀라움)을
+반응 $$r$$가 관측될 확률이 $$P(r)$$이면 그 사건의 정보량(놀라움)을
 
 $$
 \boxed{h(r)=-\log_2P(r)}
@@ -44,7 +44,7 @@ $$
 
 로 정의한다.
 
-발생할 확률이 낮은 사건일수록 $h(r)$가 크다. 로그를 쓰는 이유는 **독립적인 두 사건의 결합확률은 곱이지만 정보량은 더해지도록** 하기 위해서다.
+발생할 확률이 낮은 사건일수록 $$h(r)$$가 크다. 로그를 쓰는 이유는 **독립적인 두 사건의 결합확률은 곱이지만 정보량은 더해지도록** 하기 위해서다.
 
 $$
 \begin{aligned}
@@ -54,7 +54,7 @@ h(A,B)
 \end{aligned}
 $$
 
-예를 들어 $P(r)=1/2$면 1 bit, $1/8$이면 3 bits다. 밑이 2인 로그를 사용하므로 단위를 bit라 부른다.
+예를 들어 $$P(r)=1/2$$면 1 bit, $$1/8$$이면 3 bits다. 밑이 2인 로그를 사용하므로 단위를 bit라 부른다.
 
 ### 1.2 Shannon entropy는 평균적인 불확실성
 
@@ -67,7 +67,7 @@ H(R)=-\sum_rP(r)\log_2P(r)
 \tag{4.3}
 $$
 
-이다. 확률이 0인 항은 $0\log0=0$으로 약속한다.
+이다. 확률이 0인 항은 $$0\log0=0$$으로 약속한다.
 
 한 시간 bin 안에서 spike가 발생했으면 1, 없으면 0이라고 하자.
 
@@ -83,7 +83,7 @@ H_2(p)=-p\log_2p-(1-p)\log_2(1-p)
 }
 $$
 
-다. $p=0$ 또는 $1$이면 결과가 확실하므로 0 bit다. 반면 $p=1/2$에서는 두 경우가 동등하게 가능하여 1 bit로 최대가 된다.
+다. $$p=0$$ 또는 $$1$$이면 결과가 확실하므로 0 bit다. 반면 $$p=1/2$$에서는 두 경우가 동등하게 가능하여 1 bit로 최대가 된다.
 
 **주의:** Entropy는 response의 **불확실성**이지 stimulus에 대한 **유용한 정보량**이 아니다. 자극에 무관하게 완전히 무작위로 발화해도 entropy는 높을 수 있다.
 
@@ -93,7 +93,7 @@ $$
 
 ### 2.1 Total response entropy에서 noise entropy를 뺀다
 
-동일한 stimulus $s$를 반복 제시해도 뉴런의 반응은 trial마다 달라진다. 이는 자극이 변해서 나타나는 변동성과 **동일 자극에서도 나타나는 response noise**를 구별해야 한다는 뜻이다.
+동일한 stimulus $$s$$를 반복 제시해도 뉴런의 반응은 trial마다 달라진다. 이는 자극이 변해서 나타나는 변동성과 **동일 자극에서도 나타나는 response noise**를 구별해야 한다는 뜻이다.
 
 조건부 entropy를
 
@@ -123,11 +123,11 @@ I(S;R)=\underbrace{H(R)}_{\text{전체 반응의 변동성}}
 \tag{4.7}
 $$
 
-를 정의한다. 반대로 생각하면 $I(S;R)=H(S)-H(S\mid R)$이므로, **반응을 관측한 뒤 자극에 대한 불확실성이 얼마나 줄었는가**와도 같다.
+를 정의한다. 반대로 생각하면 $$I(S;R)=H(S)-H(S\mid R)$$이므로, **반응을 관측한 뒤 자극에 대한 불확실성이 얼마나 줄었는가**와도 같다.
 
 ### 2.2 KL divergence와의 관계
 
-Bayes' theorem 및 $P(s,r)=P(s)P(r\mid s)$를 이용하면
+Bayes' theorem 및 $$P(s,r)=P(s)P(r\mid s)$$를 이용하면
 
 $$
 \begin{aligned}
@@ -140,7 +140,7 @@ I(S;R)
 \tag{4.11}
 $$
 
-두 확률분포 $P,Q$의 KL divergence를
+두 확률분포 $$P,Q$$의 KL divergence를
 
 $$
 D_{\mathrm{KL}}(P\|Q)
@@ -157,13 +157,13 @@ $$
 
 이다. **실제 stimulus–response 결합분포가 두 변수가 독립일 때의 분포에서 얼마나 벗어나는가**를 측정하는 것이다.
 
-$D_{\mathrm{KL}}\ge0$이므로 $I(S;R)\ge0$이다. $S,R$가 독립이면 $P(s,r)=P(s)P(r)$여서 $I=0$이다. 단, KL은 방향이 있는 비대칭량이지 보통의 거리(metric)는 아니다.
+$$D_{\mathrm{KL}}\ge0$$이므로 $$I(S;R)\ge0$$이다. $$S,R$$가 독립이면 $$P(s,r)=P(s)P(r)$$여서 $$I=0$$이다. 단, KL은 방향이 있는 비대칭량이지 보통의 거리(metric)는 아니다.
 
 ### 2.3 직접 실험: 오류율을 바꾸면 정보가 얼마나 줄어들까?
 
-두 자극 $S\in\{+,-\}$가 각각 확률 $1/2$로 제시되고, 출력도 두 가지이며 양쪽에서 동일한 오류율 $p_e$를 갖는 **binary symmetric channel**을 생각한다.
+두 자극 $$S\in\{+,-\}$$가 각각 확률 $$1/2$$로 제시되고, 출력도 두 가지이며 양쪽에서 동일한 오류율 $$p_e$$를 갖는 **binary symmetric channel**을 생각한다.
 
-이때 $H(R)=1$ bit이고 $H(R\mid S)=H_2(p_e)$이므로
+이때 $$H(R)=1$$ bit이고 $$H(R\mid S)=H_2(p_e)$$이므로
 
 $$
 \boxed{
@@ -209,7 +209,7 @@ $$
 
 ### 3.1 연속변수에서 entropy가 다르게 작동하는 이유
 
-Firing rate를 연속확률변수 $R$로 나타내면 확률밀도 $p(r)$를 사용한다.
+Firing rate를 연속확률변수 $$R$$로 나타내면 확률밀도 $$p(r)$$를 사용한다.
 
 $$
 \boxed{h(R)=-\int p(r)\log_2p(r)\,dr}
@@ -217,13 +217,13 @@ $$
 
 를 **differential entropy**라고 한다.
 
-측정 해상도 $\Delta r$로 이산화한 entropy는 작은 bin의 극한에서
+측정 해상도 $$\Delta r$$로 이산화한 entropy는 작은 bin의 극한에서
 
 $$
 H_{\Delta r}(R)\approx h(R)-\log_2\Delta r
 $$
 
-이다. 따라서 $\Delta r$를 바꾸면 값이 달라지고, differential entropy 자체는 음수가 될 수도 있다. 연속변수 entropy를 이산 변수 entropy와 완전히 같은 양으로 다루면 안 된다.
+이다. 따라서 $$\Delta r$$를 바꾸면 값이 달라지고, differential entropy 자체는 음수가 될 수도 있다. 연속변수 entropy를 이산 변수 entropy와 완전히 같은 양으로 다루면 안 된다.
 
 하지만 mutual information
 
@@ -257,7 +257,7 @@ $$
 
 | Fisher information | Mutual information |
 | --- | --- |
-| 특정 $s$ 주변의 **국소적** 구분 능력 | 자극 전체 분포에서의 **평균적** 정보 |
+| 특정 $$s$$ 주변의 **국소적** 구분 능력 | 자극 전체 분포에서의 **평균적** 정보 |
 | Likelihood의 기울기 사용 | Entropy 및 posterior의 감소 사용 |
 | Cramér–Rao bound와 연결 | Encoding의 정보 전달량과 연결 |
 
@@ -269,7 +269,7 @@ Posterior가 한 개의 좁은 Gaussian peak로 근사되는 상황에서는 두
 
 ### 4.1 최대 firing rate만 제약했을 때
 
-뉴런이 $0\le r\le r_{\max}$ 범위에서 반응한다고 하자. Noise entropy가 충분히 작거나 모델에 따라 거의 일정하다면 **response entropy를 최대화하는 것**이 mutual information을 증가시키는 근사 전략이 된다.
+뉴런이 $$0\le r\le r_{\max}$$ 범위에서 반응한다고 하자. Noise entropy가 충분히 작거나 모델에 따라 거의 일정하다면 **response entropy를 최대화하는 것**이 mutual information을 증가시키는 근사 전략이 된다.
 
 $$
 \max_{p(r)}
@@ -277,7 +277,7 @@ $$
 \quad\text{s.t.}\quad\int_0^{r_{\max}}p(r)\,dr=1.
 $$
 
-라그랑주 승수 $\lambda$를 도입한다.
+라그랑주 승수 $$\lambda$$를 도입한다.
 
 $$
 \mathcal L[p]
@@ -287,14 +287,14 @@ $$
 
 변분을 취하면
 
-$
+$$
 \frac{\delta\mathcal L}{\delta p(r)}
 =-(\ln p(r)+1)-\lambda=0.
-$
+$$
 
 여기서 적분 기호가 사라지는 이유와 변분 미분의 정의는 [추가 부록 A: 공학자를 위한 범함수와 변분 미분](#functional-derivative)에서 자세히 유도한다.
 
-따라서 $\ln p(r)$가 상수이므로 $p(r)$는 균일하다.
+따라서 $$\ln p(r)$$가 상수이므로 $$p(r)$$는 균일하다.
 
 $$
 \boxed{
@@ -310,13 +310,13 @@ $$
 
 ### 4.2 Histogram equalization의 직접 유도
 
-Stimulus $s$가 확률밀도 $p(s)$를 따르고 뉴런이 **단조증가** tuning curve $r=f(s)$로 반응한다고 하자. 아주 작은 구간에 대해 확률보존을 적용하면
+Stimulus $$s$$가 확률밀도 $$p(s)$$를 따르고 뉴런이 **단조증가** tuning curve $$r=f(s)$$로 반응한다고 하자. 아주 작은 구간에 대해 확률보존을 적용하면
 
 $$
 p(s)\,ds=p(r)\,dr=p(f(s))f'(s)\,ds.
 $$
 
-출력이 $p(r)=1/r_{\max}$로 균일하도록 하려면
+출력이 $$p(r)=1/r_{\max}$$로 균일하도록 하려면
 
 $$
 p(s)=\frac1{r_{\max}}f'(s).
@@ -341,7 +341,7 @@ f(s)=r_{\max}\int_{s_{\min}}^s p(u)\,du
 \tag{4.25}
 $$
 
-다. $F_S$는 stimulus의 CDF이다.
+다. $$F_S$$는 stimulus의 CDF이다.
 
 **왜 CDF가 등장할까?** Stimulus가 자주 발생하는 영역에서는 tuning curve가 더 빠르게 증가해 자극을 더 세밀하게 구별하도록 만들고, 잘 발생하지 않는 영역에서는 더 천천히 변화하도록 만드는 것이다.
 
@@ -355,7 +355,7 @@ $$
 
 ### 5.1 Joint entropy의 상한
 
-반응 벡터를 $\boldsymbol R=(R_1,\ldots,R_N)$이라고 하자.
+반응 벡터를 $$\boldsymbol R=(R_1,\ldots,R_N)$$이라고 하자.
 
 $$
 \boxed{
@@ -402,7 +402,7 @@ $$
 
 로 표현할 수 있다. 이는 **total correlation(multi-information)**이다.
 
-하지만 $R_a$들이 독립적이라는 사실이 곧 자극에 대한 **mutual information이 최대**라는 뜻은 아니다. 자극 정보를 전혀 갖지 않는 독립적인 noise 뉴런들로도 factorial code를 만들 수 있기 때문이다. 자연 자극의 redundancy를 줄이는 것은 **정보효율을 높이는 하나의 설계 원리**로 이해해야 한다.
+하지만 $$R_a$$들이 독립적이라는 사실이 곧 자극에 대한 **mutual information이 최대**라는 뜻은 아니다. 자극 정보를 전혀 갖지 않는 독립적인 noise 뉴런들로도 factorial code를 만들 수 있기 때문이다. 자연 자극의 redundancy를 줄이는 것은 **정보효율을 높이는 하나의 설계 원리**로 이해해야 한다.
 
 ### 5.3 Gaussian response라면 decorrelation이 중요하다
 
@@ -416,7 +416,7 @@ $$
 
 ### 6.1 자연영상의 통계
 
-자연영상에서는 가까운 픽셀들의 밝기가 비슷한 경향이 있다. 저주파 영역이 비교적 강하기 때문에 공간주파수 벡터 $\boldsymbol k$에 대한 power spectrum은 일정 범위에서 대략
+자연영상에서는 가까운 픽셀들의 밝기가 비슷한 경향이 있다. 저주파 영역이 비교적 강하기 때문에 공간주파수 벡터 $$\boldsymbol k$$에 대한 power spectrum은 일정 범위에서 대략
 
 $$
 \boxed{
@@ -424,11 +424,11 @@ Q_{ss}(\boldsymbol k)\propto\frac1{|\boldsymbol k|^2}
 }
 $$
 
-로 근사된다. $|\boldsymbol k|\to0$에서 이 근사의 발산은 실제로 적절히 정규화되어야 하며, 눈의 광학적 blur 또한 고려된다.
+로 근사된다. $$|\boldsymbol k|\to0$$에서 이 근사의 발산은 실제로 적절히 정규화되어야 하며, 눈의 광학적 blur 또한 고려된다.
 
 ### 6.2 Fourier domain에서 whitening filter 유도
 
-공간 필터 $D_s$를 적용하면 Fourier domain에서는
+공간 필터 $$D_s$$를 적용하면 Fourier domain에서는
 
 $$
 \widetilde L(\boldsymbol k)
@@ -464,7 +464,7 @@ $$
 
 를 얻는다. 이것이 **whitening filter**다.
 
-자연영상에서 $Q_{ss}\propto1/|\boldsymbol k|^2$이면
+자연영상에서 $$Q_{ss}\propto1/|\boldsymbol k|^2$$이면
 
 $$
 |\widetilde D_s(\boldsymbol k)|\propto|\boldsymbol k|.
@@ -478,7 +478,7 @@ $$
 
 Whitening만 최적화하면 입력 신호가 극히 약한 고주파까지 지나치게 증폭할 수 있다. 하지만 그 대역에서 실제 입력은 signal보다 **biophysical noise**가 더 크기 쉽다.
 
-입력이 $y=s+\eta$이고 signal과 noise가 서로 uncorrelated라고 하자. Signal spectrum을 $S(\boldsymbol k)$, noise spectrum을 $N(\boldsymbol k)$라고 하면 입력을 원래 signal에 가깝게 복원하는 Wiener noise filter는
+입력이 $$y=s+\eta$$이고 signal과 noise가 서로 uncorrelated라고 하자. Signal spectrum을 $$S(\boldsymbol k)$$, noise spectrum을 $$N(\boldsymbol k)$$라고 하면 입력을 원래 signal에 가깝게 복원하는 Wiener noise filter는
 
 $$
 \boxed{
@@ -518,7 +518,7 @@ $$
 
 자연영상은 공간적으로뿐 아니라 **시간적으로도** 강한 상관을 갖는다. 시야의 변화가 비교적 천천히 일어나면 인접 시각의 입력이 비슷하다.
 
-시간주파수 $\omega$에 대해서도 같은 아이디어를 적용하면
+시간주파수 $$\omega$$에 대해서도 같은 아이디어를 적용하면
 
 $$
 \boxed{
@@ -542,7 +542,7 @@ $$
 
 ### 7.2 Filter의 크기와 위상, 그리고 인과성
 
-여기까지의 정보최적화는 Fourier magnitude $|\widetilde D_t(\omega)|$를 결정할 뿐이다. 실제 뉴런은 미래 자극을 미리 볼 수 없으므로
+여기까지의 정보최적화는 Fourier magnitude $$|\widetilde D_t(\omega)|$$를 결정할 뿐이다. 실제 뉴런은 미래 자극을 미리 볼 수 없으므로
 
 $$
 \boxed{D_t(\tau)=0\quad(\tau<0)}
@@ -583,7 +583,7 @@ $$
 B=(0,1,0,0,1,1,0,1)
 $$
 
-은 길이 8의 spike word다. 한 word의 길이가 $T_s$이고 bin 크기가 $\Delta t$라면
+은 길이 8의 spike word다. 한 word의 길이가 $$T_s$$이고 bin 크기가 $$\Delta t$$라면
 
 $$
 M=\frac{T_s}{\Delta t},
@@ -595,7 +595,7 @@ $$
 
 ### 8.2 Total spike-train entropy rate
 
-긴 실험기록의 **어느 시각에서든** 나타나는 word $B$의 확률을 $P(B)$라고 한다.
+긴 실험기록의 **어느 시각에서든** 나타나는 word $$B$$의 확률을 $$P(B)$$라고 한다.
 
 $$
 \boxed{
@@ -605,11 +605,11 @@ $$
 \tag{4.54}
 $$
 
-단위는 **bits/s**다. 이 값은 길이 $T_s$짜리 word의 entropy를 시간으로 나눈 것으로, 유한한 $T_s$에서는 긴 시간에 걸친 word 간 상관을 모두 반영하지 못할 수 있다.
+단위는 **bits/s**다. 이 값은 길이 $$T_s$$짜리 word의 entropy를 시간으로 나눈 것으로, 유한한 $$T_s$$에서는 긴 시간에 걸친 word 간 상관을 모두 반영하지 못할 수 있다.
 
 ### 8.3 동일 stimulus를 반복했을 때의 noise entropy rate
 
-동일한 시간적 stimulus sequence를 여러 trial 반복하자. 시각 $t$부터 시작하는 word $B(t)$에 대해 반복 trial 사이의 경험적 확률 $P(B\mid t)$를 추정할 수 있다.
+동일한 시간적 stimulus sequence를 여러 trial 반복하자. 시각 $$t$$부터 시작하는 word $$B(t)$$에 대해 반복 trial 사이의 경험적 확률 $$P(B\mid t)$$를 추정할 수 있다.
 
 $$
 \boxed{
@@ -631,25 +631,25 @@ $$
 }
 $$
 
-이다. 이것은 일반적인 mutual information $I(S;R)=H(R)-H(R\mid S)$를 **spike-word sequence와 시간에 대한 정보율**로 확장한 결과다.
+이다. 이것은 일반적인 mutual information $$I(S;R)=H(R)-H(R\mid S)$$를 **spike-word sequence와 시간에 대한 정보율**로 확장한 결과다.
 
-### 8.4 왜 $T_s\to\infty$ 외삽을 할까?
+### 8.4 왜 $$T_s\to\infty$$ 외삽을 할까?
 
-작은 $T_s$를 쓰면 서로 다른 word 사이의 긴 correlation을 놓치기 때문에 계산된 entropy rate가 실제 entropy rate보다 클 수 있다.
+작은 $$T_s$$를 쓰면 서로 다른 word 사이의 긴 correlation을 놓치기 때문에 계산된 entropy rate가 실제 entropy rate보다 클 수 있다.
 
-반대로 $T_s$를 너무 크게 하면 가능한 word의 종류가 $2^{T_s/\Delta t}$로 증가해, **빈도 추정에 필요한 데이터가 부족**해진다.
+반대로 $$T_s$$를 너무 크게 하면 가능한 word의 종류가 $$2^{T_s/\Delta t}$$로 증가해, **빈도 추정에 필요한 데이터가 부족**해진다.
 
-교재는 충분히 큰 $T_s$에서 entropy rate의 편차가 대략 $1/T_s$에 비례한다는 근거로
+교재는 충분히 큰 $$T_s$$에서 entropy rate의 편차가 대략 $$1/T_s$$에 비례한다는 근거로
 
 $$
 \dot H(T_s)\approx\dot H_\infty+\frac{a}{T_s}
 $$
 
-를 적합해 $1/T_s\to0$으로 외삽한다. 다만 실제 데이터가 희소해지는 구간은 외삽에 사용하기 어렵다.
+를 적합해 $$1/T_s\to0$$으로 외삽한다. 다만 실제 데이터가 희소해지는 구간은 외삽에 사용하기 어렵다.
 
 ### 8.5 실험: 파리 H1 뉴런이 전달한 78 bits/s
 
-원문 Figure 4.7의 실험은 motion-sensitive **fly H1 neuron**의 spike train을 분석한다. Spike timing resolution은 $\Delta t=3\,\mathrm{ms}$이다.
+원문 Figure 4.7의 실험은 motion-sensitive **fly H1 neuron**의 spike train을 분석한다. Spike timing resolution은 $$\Delta t=3\,\mathrm{ms}$$이다.
 
 | 측정량 | 결과 |
 | --- | ---: |
@@ -676,7 +676,7 @@ $$
 p(\tau)=re^{-r\tau},\qquad\tau\ge0
 $$
 
-이다. ISI를 시간 해상도 $\Delta\tau$로 측정한다면 interval 하나의 entropy는 충분히 작은 $\Delta\tau$에서
+이다. ISI를 시간 해상도 $$\Delta\tau$$로 측정한다면 interval 하나의 entropy는 충분히 작은 $$\Delta\tau$$에서
 
 $$
 \begin{aligned}
@@ -686,7 +686,7 @@ H_{\mathrm{ISI}}
 \end{aligned}
 $$
 
-Poisson process에서는 $\mathbb E[\tau]=1/r$이므로
+Poisson process에서는 $$\mathbb E[\tau]=1/r$$이므로
 
 $$
 \boxed{
@@ -695,7 +695,7 @@ H_{\mathrm{ISI}}
 }
 $$
 
-이다. 평균적으로 1초당 $r$개의 interval이 있으므로 **ISI가 독립인 Poisson process**에 대해
+이다. 평균적으로 1초당 $$r$$개의 interval이 있으므로 **ISI가 독립인 Poisson process**에 대해
 
 $$
 \boxed{
@@ -723,7 +723,7 @@ $$
 \mathbb E_P[\log_2 X]\le\log_2\mathbb E_P[X]
 $$
 
-이다. $X=Q(x)/P(x)$로 두면
+이다. $$X=Q(x)/P(x)$$로 두면
 
 $$
 \begin{aligned}
@@ -740,7 +740,7 @@ $$
 \boxed{D_{\mathrm{KL}}(P\|Q)\ge0}
 $$
 
-이다. $Q$가 $P$가 양수인 곳에서 0이라면 KL은 무한대로 정의될 수 있다. 이산적인 경우 두 분포가 같을 때 등호가 성립한다.
+이다. $$Q$$가 $$P$$가 양수인 곳에서 0이라면 KL은 무한대로 정의될 수 있다. 이산적인 경우 두 분포가 같을 때 등호가 성립한다.
 
 앞의 mutual information도 KL divergence이므로
 
@@ -758,30 +758,30 @@ $$
 
 ### A.1 함수에서 범함수로: 최적화 대상이 달라진다
 
-일반적인 최적화에서는 숫자 $x$나 벡터 $\boldsymbol x$를 선택하여 비용 $f(x)$ 또는 $f(\boldsymbol x)$를 최소화한다. 그러나 로봇의 제어 입력, 전위의 공간 분포, 뉴런의 반응 확률밀도처럼 최적화 대상이 함수 전체인 경우도 있다.
+일반적인 최적화에서는 숫자 $$x$$나 벡터 $$\boldsymbol x$$를 선택하여 비용 $$f(x)$$ 또는 $$f(\boldsymbol x)$$를 최소화한다. 그러나 로봇의 제어 입력, 전위의 공간 분포, 뉴런의 반응 확률밀도처럼 최적화 대상이 함수 전체인 경우도 있다.
 
-범함수(functional)는 함수 공간 $\mathcal X$의 원소를 입력받아 스칼라를 반환하는 사상이다.
+범함수(functional)는 함수 공간 $$\mathcal X$$의 원소를 입력받아 스칼라를 반환하는 사상이다.
 
 $$
 J:\mathcal X\longrightarrow\mathbb R,\qquad p(\cdot)\longmapsto J[p].
 $$
 
-예를 들어 $p(t)$가 시각 $t$에서의 순간 비용이라면 누적 비용은
+예를 들어 $$p(t)$$가 시각 $$t$$에서의 순간 비용이라면 누적 비용은
 
 $$
 J[p]=\int_0^T p(t)\,dt
 $$
 
-이다. $p(t)=t$와 $p(t)=t^2$를 각각 $T=1$에서 대입하면 $J[t]=1/2$, $J[t^2]=1/3$이다. $p(t)$는 확률밀도일 필요가 없다. 신호, 궤적, 제어 입력, 순간 비용 등 무엇이든 적절한 함수 공간의 원소가 될 수 있다. 최적 제어에서는 보통 순간 비용 자체보다 그 비용을 결정하는 제어 함수 $u(t)$를 최적화한다. 예를 들어 $J[u]=\int_0^T u(t)^2dt$이다.
+이다. $$p(t)=t$$와 $$p(t)=t^2$$를 각각 $$T=1$$에서 대입하면 $$J[t]=1/2$$, $$J[t^2]=1/3$$이다. $$p(t)$$는 확률밀도일 필요가 없다. 신호, 궤적, 제어 입력, 순간 비용 등 무엇이든 적절한 함수 공간의 원소가 될 수 있다. 최적 제어에서는 보통 순간 비용 자체보다 그 비용을 결정하는 제어 함수 $$u(t)$$를 최적화한다. 예를 들어 $$J[u]=\int_0^T u(t)^2dt$$이다.
 
 | 분야 | 최적화 대상 | 범함수의 예 |
 | --- | --- | --- |
-| 신호처리 | 신호 $s(t)$ | 에너지 $\int \lvert s(t)\rvert^2dt$ |
-| 정보이론 | 확률밀도 $p(r)$ | differential entropy $-\int p\ln p\,dr$ |
-| 역학 | 운동 궤적 $q(t)$ | 작용 $\int (T-V)dt$ |
-| 최적 제어 | 제어 입력 $u(t)$ | 누적 비용 $\int L(x,u,t)dt$ |
+| 신호처리 | 신호 $$s(t)$$ | 에너지 $$\int \lvert s(t)\rvert^2dt$$ |
+| 정보이론 | 확률밀도 $$p(r)$$ | differential entropy $$-\int p\ln p\,dr$$ |
+| 역학 | 운동 궤적 $$q(t)$$ | 작용 $$\int (T-V)dt$$ |
+| 최적 제어 | 제어 입력 $$u(t)$$ | 누적 비용 $$\int L(x,u,t)dt$$ |
 
-범함수는 반드시 적분 형태일 필요도, 선형일 필요도 없다. 예를 들어 $J[p]=p(1/2)$도 연속함수 공간에서는 범함수다.
+범함수는 반드시 적분 형태일 필요도, 선형일 필요도 없다. 예를 들어 $$J[p]=p(1/2)$$도 연속함수 공간에서는 범함수다.
 
 ### A.2 함수 공간은 무한차원 벡터 공간이다
 
@@ -791,7 +791,7 @@ $$
 \mathcal P=\operatorname{span}\{1,t,t^2,\ldots\}.
 $$
 
-기저 $\{1,t,t^2,\ldots\}$에 대해
+기저 $$\{1,t,t^2,\ldots\}$$에 대해
 
 $$
 p(t)=3+2t+5t^2\quad\longleftrightarrow\quad
@@ -800,9 +800,9 @@ $$
 
 로 생각할 수 있다. 즉 함수도 벡터처럼 더하거나 스칼라를 곱할 수 있다. 이 기저는 다항함수 공간의 대수적 기저이며, 모든 연속함수가 유한 선형결합으로 표현된다는 뜻은 아니다. 그러나 닫힌 유계구간에서는 Weierstrass 근사 정리에 의해 연속함수를 다항식으로 임의의 정확도까지 균등근사할 수 있다.
 
-정확히 말하면 $\{1,t,t^2,\ldots\}$를 부분집합으로 가지는 것은 범함수 자체가 아니라, 다항식을 포함하도록 선택한 범함수의 정의역이다.
+정확히 말하면 $$\{1,t,t^2,\ldots\}$$를 부분집합으로 가지는 것은 범함수 자체가 아니라, 다항식을 포함하도록 선택한 범함수의 정의역이다.
 
-실수값 함수에 대한 $L^2$ 내적은 유한차원 내적의 자연스러운 대응물이다.
+실수값 함수에 대한 $$L^2$$ 내적은 유한차원 내적의 자연스러운 대응물이다.
 
 $$
 \boldsymbol a^\mathsf T\boldsymbol b=\sum_i a_ib_i,
@@ -810,29 +810,29 @@ $$
 \langle u,v\rangle_{L^2}=\int_a^b u(t)v(t)\,dt.
 $$
 
-격자에서 이산화할 때는 $\Delta t\sum_i u_iv_i$가 적분에 대응한다. 푸리에 기저, Legendre 다항식, 유한요소의 piecewise linear basis 등도 문제에 맞게 사용할 수 있다. 확률밀도처럼 정규화와 비음수 조건이 있는 집합은 그 자체로 벡터 공간은 아니며, 함수 공간 내부의 허용 가능한 집합으로 보아야 한다.
+격자에서 이산화할 때는 $$\Delta t\sum_i u_iv_i$$가 적분에 대응한다. 푸리에 기저, Legendre 다항식, 유한요소의 piecewise linear basis 등도 문제에 맞게 사용할 수 있다. 확률밀도처럼 정규화와 비음수 조건이 있는 집합은 그 자체로 벡터 공간은 아니며, 함수 공간 내부의 허용 가능한 집합으로 보아야 한다.
 
-### A.3 연쇄법칙: 왜 새로운 변수 $\epsilon$을 도입하는가?
+### A.3 연쇄법칙: 왜 새로운 변수 $$\epsilon$$을 도입하는가?
 
-우리가 알고 있는 일반적인 연쇄법칙은 $f(p(t))$에 대해
+우리가 알고 있는 일반적인 연쇄법칙은 $$f(p(t))$$에 대해
 
 $$
 \frac{d}{dt}f(p(t))=f'(p(t))\frac{dp}{dt}
 $$
 
-이다. 그러나 범함수 $J[p]$는 $t$의 함수값 하나가 아니라 $p(\cdot)$ 전체에 의존한다. $t$는 이미 함수 내부의 독립변수이므로, 함수 자체의 모양을 바꾸기 위한 별도의 실수 매개변수 $\epsilon$을 도입한다.
+이다. 그러나 범함수 $$J[p]$$는 $$t$$의 함수값 하나가 아니라 $$p(\cdot)$$ 전체에 의존한다. $$t$$는 이미 함수 내부의 독립변수이므로, 함수 자체의 모양을 바꾸기 위한 별도의 실수 매개변수 $$\epsilon$$을 도입한다.
 
 $$
 p_\epsilon(t)=p(t)+\epsilon\eta(t).
 $$
 
-여기서 $\eta(t)$는 변화 방향, $\epsilon$은 변화 크기다. 따라서
+여기서 $$\eta(t)$$는 변화 방향, $$\epsilon$$은 변화 크기다. 따라서
 
 $$
 \frac{\partial p_\epsilon(t)}{\partial\epsilon}=\eta(t).
 $$
 
-다변수 연쇄법칙부터 생각하면 적분이 등장하는 이유도 명확하다. $\boldsymbol p_\epsilon=(p_1(\epsilon),\ldots,p_n(\epsilon))$에 대해
+다변수 연쇄법칙부터 생각하면 적분이 등장하는 이유도 명확하다. $$\boldsymbol p_\epsilon=(p_1(\epsilon),\ldots,p_n(\epsilon))$$에 대해
 
 $$
 \frac{dJ(\boldsymbol p_\epsilon)}{d\epsilon}
@@ -851,13 +851,13 @@ $$
 }
 $$
 
-이다. 이 식은 미분과 적분 교환 및 함수 공간의 연쇄법칙이 정당화되는 경우에 성립한다. 중요한 차이는 $dp/dt$가 아니라 **함수 자체의 변화율 $\partial p_\epsilon/\partial\epsilon$**을 사용한다는 것이다.
+이다. 이 식은 미분과 적분 교환 및 함수 공간의 연쇄법칙이 정당화되는 경우에 성립한다. 중요한 차이는 $$dp/dt$$가 아니라 **함수 자체의 변화율 $$\partial p_\epsilon/\partial\epsilon$$**을 사용한다는 것이다.
 
-### A.4 $\eta(t)$는 어떻게 정의하는가?
+### A.4 $$\eta(t)$$는 어떻게 정의하는가?
 
-$\eta$는 원래 함수로부터 계산하는 미지함수가 아니다. 허용되는 방향을 임의로 선택하기 위해 도입하는 variation function 또는 test function이다. 유한차원에서 $\boldsymbol p+\epsilon\boldsymbol v$의 방향벡터 $\boldsymbol v$와 같은 역할을 한다.
+$$\eta$$는 원래 함수로부터 계산하는 미지함수가 아니다. 허용되는 방향을 임의로 선택하기 위해 도입하는 variation function 또는 test function이다. 유한차원에서 $$\boldsymbol p+\epsilon\boldsymbol v$$의 방향벡터 $$\boldsymbol v$$와 같은 역할을 한다.
 
-예를 들어 $p(t)=t$, $t\in[0,1]$에서 양 끝점 $p(0)=0$, $p(1)=1$을 유지하고 싶다면 $\eta(0)=\eta(1)=0$이어야 한다. 가능한 교란 함수는
+예를 들어 $$p(t)=t$$, $$t\in[0,1]$$에서 양 끝점 $$p(0)=0$$, $$p(1)=1$$을 유지하고 싶다면 $$\eta(0)=\eta(1)=0$$이어야 한다. 가능한 교란 함수는
 
 $$
 \eta(t)=\sin(\pi t),\qquad
@@ -865,16 +865,16 @@ $$
 \eta(t)=\sin(2\pi t)
 $$
 
-등 무수히 많다. 다항식 기저를 사용하여 $\eta(t)=t(1-t)\sum_{k=0}^N c_kt^k$로 만들 수도 있다.
+등 무수히 많다. 다항식 기저를 사용하여 $$\eta(t)=t(1-t)\sum_{k=0}^N c_kt^k$$로 만들 수도 있다.
 
 | 제약조건 | 허용되는 변화 방향의 조건 |
 | --- | --- |
-| 끝점 고정 | $\eta(a)=\eta(b)=0$ |
-| 주기 조건 | $\eta(0)=\eta(T)$ |
-| 확률밀도 정규화 | $\int_a^b\eta(t)dt=0$ |
-| 평균까지 고정 | $\int_a^b t\eta(t)dt=0$ 추가 |
+| 끝점 고정 | $$\eta(a)=\eta(b)=0$$ |
+| 주기 조건 | $$\eta(0)=\eta(T)$$ |
+| 확률밀도 정규화 | $$\int_a^b\eta(t)dt=0$$ |
+| 평균까지 고정 | $$\int_a^b t\eta(t)dt=0$$ 추가 |
 
-확률밀도에서는 $p+\epsilon\eta\geq 0$도 만족해야 한다. 특히 $p=0$인 지점에서는 양방향 교란이 제한될 수 있다. 아래의 정상조건은 충분히 작은 양수와 음수 $\epsilon$에 대해 허용되는 방향에 적용한다.
+확률밀도에서는 $$p+\epsilon\eta\geq 0$$도 만족해야 한다. 특히 $$p=0$$인 지점에서는 양방향 교란이 제한될 수 있다. 아래의 정상조건은 충분히 작은 양수와 음수 $$\epsilon$$에 대해 허용되는 방향에 적용한다.
 
 ### A.5 First variation과 functional derivative의 정의
 
@@ -888,7 +888,7 @@ DJ[p](\eta)=
 }
 $$
 
-이다. 이 값은 특정 방향 $\eta$에 대한 변화율인 스칼라다. 이 방향미분이 모든 허용된 시험 함수에 대해 다음 형태로 표현될 때,
+이다. 이 값은 특정 방향 $$\eta$$에 대한 변화율인 스칼라다. 이 방향미분이 모든 허용된 시험 함수에 대해 다음 형태로 표현될 때,
 
 $$
 \boxed{
@@ -897,9 +897,9 @@ DJ[p](\eta)=\int_a^b
 }
 $$
 
-$g(t)$를 변분 미분(functional derivative)이라고 부른다. 적절한 $L^2$ 공간에서는 함수 공간의 gradient로 해석할 수 있다. 일반적으로 미분은 선형 범함수로 나타나며, 그 표현은 내적에 따라 달라진다. 점 평가와 같이 Dirac delta 등의 분포가 필요한 경우도 있다.
+$$g(t)$$를 변분 미분(functional derivative)이라고 부른다. 적절한 $$L^2$$ 공간에서는 함수 공간의 gradient로 해석할 수 있다. 일반적으로 미분은 선형 범함수로 나타나며, 그 표현은 내적에 따라 달라진다. 점 평가와 같이 Dirac delta 등의 분포가 필요한 경우도 있다.
 
-유한차원에서 $Df(\boldsymbol x)(\boldsymbol v)=\nabla f(\boldsymbol x)^\mathsf T\boldsymbol v$인 것과 같은 구조다.
+유한차원에서 $$Df(\boldsymbol x)(\boldsymbol v)=\nabla f(\boldsymbol x)^\mathsf T\boldsymbol v$$인 것과 같은 구조다.
 
 ### A.6 적분 기호는 왜 사라질까?
 
@@ -932,7 +932,7 @@ $$
 \boxed{\frac{\delta J}{\delta p(t)}=2p(t).}
 $$
 
-**적분 기호와 미분 기호가 상쇄된 것이 아니다.** 1차 변분은 여전히 적분이지만, 변분 미분은 적분 내부에서 $\eta(t)$에 곱해지는 함수이기 때문에 적분 기호 없이 표현된다.
+**적분 기호와 미분 기호가 상쇄된 것이 아니다.** 1차 변분은 여전히 적분이지만, 변분 미분은 적분 내부에서 $$\eta(t)$$에 곱해지는 함수이기 때문에 적분 기호 없이 표현된다.
 
 이산화로도 확인할 수 있다.
 
@@ -942,7 +942,7 @@ J_N(\boldsymbol p)=\Delta t\sum_i p_i^2,
 \frac{\partial J_N}{\partial p_j}=2p_j\Delta t.
 $$
 
-격자에서의 편미분을 $\Delta t$로 나누면 연속적인 변분 미분 $2p(t_j)$에 대응한다. 형식적으로 Kronecker delta의 연속판인 Dirac delta를 사용하면
+격자에서의 편미분을 $$\Delta t$$로 나누면 연속적인 변분 미분 $$2p(t_j)$$에 대응한다. 형식적으로 Kronecker delta의 연속판인 Dirac delta를 사용하면
 
 $$
 \frac{\delta p(t)}{\delta p(s)}=\delta(t-s),\qquad
@@ -954,9 +954,9 @@ $$
 
 ### A.7 왜 모든 방향의 1차 변화율이 0이어야 하는가?
 
-일변수 함수 $f(x)=x^2$는 $x=0$에서 극솟값을 갖는다. 작은 $\epsilon$에 대해 $f(\epsilon)-f(0)=\epsilon^2$이므로 변화량 자체는 0이 아니지만, **1차 변화율**은 0이다.
+일변수 함수 $$f(x)=x^2$$는 $$x=0$$에서 극솟값을 갖는다. 작은 $$\epsilon$$에 대해 $$f(\epsilon)-f(0)=\epsilon^2$$이므로 변화량 자체는 0이 아니지만, **1차 변화율**은 0이다.
 
-다변수에서도 내부 극값 $\boldsymbol x^*$에서는
+다변수에서도 내부 극값 $$\boldsymbol x^*$$에서는
 
 $$
 \forall\boldsymbol v,\qquad
@@ -965,16 +965,16 @@ $$
 \nabla f(\boldsymbol x^*)=\boldsymbol 0
 $$
 
-이다. 함수 공간에서도 같은 논리가 성립한다. 내부 극값 $p^*$를 통과하는 각 허용된 직선 경로 $p^*+\epsilon\eta$에 대해 실수 함수 $h_\eta(\epsilon)=J[p^*+\epsilon\eta]$는 $\epsilon=0$에서 극값을 갖는다. 따라서
+이다. 함수 공간에서도 같은 논리가 성립한다. 내부 극값 $$p^*$$를 통과하는 각 허용된 직선 경로 $$p^*+\epsilon\eta$$에 대해 실수 함수 $$h_\eta(\epsilon)=J[p^*+\epsilon\eta]$$는 $$\epsilon=0$$에서 극값을 갖는다. 따라서
 
 $$
 \forall\eta,\qquad
 h_\eta'(0)=\int_a^b g(t)\eta(t)\,dt=0.
 $$
 
-$g$가 연속이고 모든 매끄러운 내부 시험 함수를 허용한다면, 변분법의 기본 보조정리(fundamental lemma)에 의해 $g(t)=0$이다. 직관적으로 $g(t_0)>0$인 지점이 있다면 그 주변에서만 양수인 매끄러운 시험 함수를 선택해 적분을 양수로 만들 수 있으므로 모순이다. 음수인 경우도 마찬가지다. 국소적분 가능한 $g$에 대해서는 거의 모든 곳에서 0이라는 결론이 성립한다.
+$$g$$가 연속이고 모든 매끄러운 내부 시험 함수를 허용한다면, 변분법의 기본 보조정리(fundamental lemma)에 의해 $$g(t)=0$$이다. 직관적으로 $$g(t_0)>0$$인 지점이 있다면 그 주변에서만 양수인 매끄러운 시험 함수를 선택해 적분을 양수로 만들 수 있으므로 모순이다. 음수인 경우도 마찬가지다. 국소적분 가능한 $$g$$에 대해서는 거의 모든 곳에서 0이라는 결론이 성립한다.
 
-만약 $\eta=g$가 허용되는 상황이라면 $\int g^2dt=0$으로 더 간단히 이해할 수 있다. 하지만 $g$가 경계조건이나 매끄러움 조건을 만족하지 않을 수 있으므로 일반적인 증명은 국소 시험 함수를 이용한다.
+만약 $$\eta=g$$가 허용되는 상황이라면 $$\int g^2dt=0$$으로 더 간단히 이해할 수 있다. 하지만 $$g$$가 경계조건이나 매끄러움 조건을 만족하지 않을 수 있으므로 일반적인 증명은 국소 시험 함수를 이용한다.
 
 $$
 \boxed{
@@ -986,9 +986,9 @@ f'(x^*)=0
 }
 $$
 
-**그러므로 $\eta(t)$를 실제로 계산할 필요가 없다.** 모든 방향이라는 조건이 핵심이다. 단, $\int\eta\,dt=0$처럼 허용 방향이 제한되어 있으면 $g$ 자체가 0이라는 결론은 일반적으로 성립하지 않는다. 예를 들어 상수 $g=c$는 모든 평균 0인 방향과 직교한다. 이때는 라그랑주 승수 등으로 제약을 처리해야 한다.
+**그러므로 $$\eta(t)$$를 실제로 계산할 필요가 없다.** 모든 방향이라는 조건이 핵심이다. 단, $$\int\eta\,dt=0$$처럼 허용 방향이 제한되어 있으면 $$g$$ 자체가 0이라는 결론은 일반적으로 성립하지 않는다. 예를 들어 상수 $$g=c$$는 모든 평균 0인 방향과 직교한다. 이때는 라그랑주 승수 등으로 제약을 처리해야 한다.
 
-또한 정상조건은 극값의 필요조건이지 충분조건이 아니다. 2차 변분 $\left.d^2J[p+\epsilon\eta]/d\epsilon^2\right|_0$, 볼록성 또는 다른 전역 부등식으로 최적성을 확인해야 한다.
+또한 정상조건은 극값의 필요조건이지 충분조건이 아니다. 2차 변분 $$\left.d^2J[p+\epsilon\eta]/d\epsilon^2\right|_0$$, 볼록성 또는 다른 전역 부등식으로 최적성을 확인해야 한다.
 
 ### A.8 Euler–Lagrange equation: 함수 최적화에서 미분방정식으로
 
@@ -1012,7 +1012,7 @@ DJ[p](\eta)=
 \int_a^b\left(F_p-\frac{d}{dt}F_{p'}\right)\eta\,dt.
 $$
 
-양 끝점이 고정된 경우 $\eta(a)=\eta(b)=0$이므로 경계항이 사라진다. 따라서
+양 끝점이 고정된 경우 $$\eta(a)=\eta(b)=0$$이므로 경계항이 사라진다. 따라서
 
 $$
 \boxed{
@@ -1026,21 +1026,21 @@ $$
 
 ### A.9 응용 1 — Chapter 4의 maximum entropy 직접 유도
 
-이제 본문 4.1절의 문제로 돌아가자. 뉴런의 반응 $r\in[0,R]$, $R=r_{\max}>0$에서
+이제 본문 4.1절의 문제로 돌아가자. 뉴런의 반응 $$r\in[0,R]$$, $$R=r_{\max}>0$$에서
 
 $$
 \max_p H[p]=-\int_0^R p(r)\ln p(r)\,dr,\qquad
 \int_0^R p(r)dr=1,\quad p(r)\geq0.
 $$
 
-정규화에 대한 라그랑주 승수 $\lambda$를 도입한다.
+정규화에 대한 라그랑주 승수 $$\lambda$$를 도입한다.
 
 $$
 \mathcal L[p,\lambda]=-\int_0^R p\ln p\,dr
 -\lambda\left(\int_0^R p\,dr-1\right).
 $$
 
-양의 밀도 주변에서 $p_\epsilon=p+\epsilon\eta$를 대입하고 $\epsilon$에 대해 미분하면
+양의 밀도 주변에서 $$p_\epsilon=p+\epsilon\eta$$를 대입하고 $$\epsilon$$에 대해 미분하면
 
 $$
 \begin{aligned}
@@ -1058,7 +1058,7 @@ $$
 =-(\ln p(r)+1)-\lambda=0.
 $$
 
-따라서 $p(r)=e^{-1-\lambda}$는 $r$에 무관한 상수이고, $\partial\mathcal L/\partial\lambda=0$ 즉 정규화 조건에서
+따라서 $$p(r)=e^{-1-\lambda}$$는 $$r$$에 무관한 상수이고, $$\partial\mathcal L/\partial\lambda=0$$ 즉 정규화 조건에서
 
 $$
 1=Re^{-1-\lambda}
@@ -1066,7 +1066,7 @@ $$
 \boxed{p(r)=\frac1R.}
 $$
 
-전역 최댓값인지도 확인할 수 있다. 균일밀도 $q(r)=1/R$에 대해 앞의 KL divergence 부록을 이용하면
+전역 최댓값인지도 확인할 수 있다. 균일밀도 $$q(r)=1/R$$에 대해 앞의 KL divergence 부록을 이용하면
 
 $$
 D_{\mathrm{KL}}(p\Vert q)
@@ -1074,15 +1074,15 @@ D_{\mathrm{KL}}(p\Vert q)
 =-H[p]+\ln R\geq0.
 $$
 
-따라서 $H[p]\leq\ln R$이며, 등호는 거의 모든 곳에서 $p=q$일 때 성립한다. 자연로그를 사용했으므로 단위는 nats이고, bits로 나타내려면 $\ln 2$로 나눈다.
+따라서 $$H[p]\leq\ln R$$이며, 등호는 거의 모든 곳에서 $$p=q$$일 때 성립한다. 자연로그를 사용했으므로 단위는 nats이고, bits로 나타내려면 $$\ln 2$$로 나눈다.
 
-여기서 주의할 점은 $I(S;R)=H(R)-H(R\mid S)$이므로 response entropy를 최대화한다고 항상 mutual information까지 최대화되는 것은 아니라는 것이다. 본문에서와 같이 noise entropy가 무시할 만큼 작거나 비교하는 인코딩 사이에서 일정하다고 가정할 때 이 최적화가 정당화된다. 실제 신경계의 평균 firing rate나 대사 비용 등의 추가 제약은 최적 분포를 바꿀 수 있다.
+여기서 주의할 점은 $$I(S;R)=H(R)-H(R\mid S)$$이므로 response entropy를 최대화한다고 항상 mutual information까지 최대화되는 것은 아니라는 것이다. 본문에서와 같이 noise entropy가 무시할 만큼 작거나 비교하는 인코딩 사이에서 일정하다고 가정할 때 이 최적화가 정당화된다. 실제 신경계의 평균 firing rate나 대사 비용 등의 추가 제약은 최적 분포를 바꿀 수 있다.
 
-예를 들어 $r\geq0$에서 평균 $\mu>0$만 추가로 고정하고 위쪽 경계가 없다면 지수분포 $p(r)=\mu^{-1}e^{-r/\mu}$가, 실수 전체에서 평균과 양의 분산을 고정하면 Gaussian 분포가 maximum entropy 해가 된다.
+예를 들어 $$r\geq0$$에서 평균 $$\mu>0$$만 추가로 고정하고 위쪽 경계가 없다면 지수분포 $$p(r)=\mu^{-1}e^{-r/\mu}$$가, 실수 전체에서 평균과 양의 분산을 고정하면 Gaussian 분포가 maximum entropy 해가 된다.
 
 ### A.10 응용 2 — 최단 경로와 고전역학
 
-두 점을 잇는 그래프 $y(x)$의 길이는
+두 점을 잇는 그래프 $$y(x)$$의 길이는
 
 $$
 J[y]=\int_a^b\sqrt{1+y'(x)^2}\,dx.
@@ -1104,7 +1104,7 @@ $$
 S[q]=\int_{t_0}^{t_1}\left(\frac12m\dot q^2-\frac12kq^2\right)dt
 $$
 
-을 정상화한다. Euler–Lagrange equation을 적용하면 $-kq-m\ddot q=0$, 즉
+을 정상화한다. Euler–Lagrange equation을 적용하면 $$-kq-m\ddot q=0$$, 즉
 
 $$
 \boxed{m\ddot q+kq=0}
@@ -1114,20 +1114,20 @@ $$
 
 ### A.11 응용 3 — PDE와 FEM: 무한차원 문제를 선형대수로
 
-영역 $\Omega$에서 에너지 범함수를 정의하자.
+영역 $$\Omega$$에서 에너지 범함수를 정의하자.
 
 $$
 J[u]=\int_\Omega\left(\frac12|\nabla u|^2-fu\right)dx.
 $$
 
-고정된 Dirichlet 경계에서 $\eta=0$으로 두면
+고정된 Dirichlet 경계에서 $$\eta=0$$으로 두면
 
 $$
 DJ[u](\eta)=\int_\Omega(\nabla u\cdot\nabla\eta-f\eta)dx
 =\int_\Omega(-\Delta u-f)\eta\,dx.
 $$
 
-따라서 $\delta J/\delta u=-\Delta u-f$이고 정상조건은 Poisson equation $-\Delta u=f$이다. 부분적분 전의 형태
+따라서 $$\delta J/\delta u=-\Delta u-f$$이고 정상조건은 Poisson equation $$-\Delta u=f$$이다. 부분적분 전의 형태
 
 $$
 \int_\Omega\nabla u\cdot\nabla\eta\,dx
@@ -1136,7 +1136,7 @@ $$
 
 가 weak form이다. 이는 2차 미분을 직접 계산할 필요가 없어 FEM에 특히 유용하다.
 
-예를 들어 동차 Dirichlet 조건에서 $u_N=\sum_i c_i\phi_i$로 근사하고 $\eta=\phi_j$를 대입하면
+예를 들어 동차 Dirichlet 조건에서 $$u_N=\sum_i c_i\phi_i$$로 근사하고 $$\eta=\phi_j$$를 대입하면
 
 $$
 K\boldsymbol c=\boldsymbol b,\qquad
@@ -1148,13 +1148,13 @@ $$
 
 ### A.12 응용 4 — Gradient flow와 최적 제어
 
-머신러닝의 gradient descent를 함수 공간에 적용하면, 적절한 $L^2$ gradient와 제약 처리 아래에서
+머신러닝의 gradient descent를 함수 공간에 적용하면, 적절한 $$L^2$$ gradient와 제약 처리 아래에서
 
 $$
 u_{k+1}(t)=u_k(t)-\alpha\frac{\delta J}{\delta u_k(t)}
 $$
 
-로 쓸 수 있다. 연속 최적화 시간 $\tau$를 도입하면 gradient flow $\partial_\tau u=-\delta J/\delta u$를 얻는다. 예를 들어
+로 쓸 수 있다. 연속 최적화 시간 $$\tau$$를 도입하면 gradient flow $$\partial_\tau u=-\delta J/\delta u$$를 얻는다. 예를 들어
 
 $$
 J[u]=\frac12\int_a^b u_x^2\,dx
@@ -1173,13 +1173,13 @@ $$
 
 이므로 함수의 기울기 에너지는 시간이 흐르면서 감소한다. 수치적인 gradient descent에서는 안정성을 위한 학습률 제한 등이 필요하다.
 
-최적 제어에서는 상태 $x(t)$가 $\dot x=f(x,u,t)$를 만족할 때
+최적 제어에서는 상태 $$x(t)$$가 $$\dot x=f(x,u,t)$$를 만족할 때
 
 $$
 J[u]=\Phi(x(T))+\int_0^T L(x,u,t)\,dt
 $$
 
-를 최소화한다. 동역학 제약을 시간에 따른 라그랑주 승수 $\lambda(t)$로 처리하고 Hamiltonian $\mathcal H=L+\lambda^\mathsf T f$를 도입하면, 매끄러운 내부 정상해에 대한 필요조건은
+를 최소화한다. 동역학 제약을 시간에 따른 라그랑주 승수 $$\lambda(t)$$로 처리하고 Hamiltonian $$\mathcal H=L+\lambda^\mathsf T f$$를 도입하면, 매끄러운 내부 정상해에 대한 필요조건은
 
 $$
 \dot x=\mathcal H_\lambda,\qquad
@@ -1187,24 +1187,24 @@ $$
 0=\mathcal H_u.
 $$
 
-초기 상태가 고정되고 최종 상태가 자유로우며 별도의 최종 제약이 없다면 $\lambda(T)=\nabla\Phi(x(T))$이다. 입력 제약이 있으면 허용된 입력에 대한 Hamiltonian 최소화 조건을 고려한다. 이는 Pontryagin 원리와 연결된다.
+초기 상태가 고정되고 최종 상태가 자유로우며 별도의 최종 제약이 없다면 $$\lambda(T)=\nabla\Phi(x(T))$$이다. 입력 제약이 있으면 허용된 입력에 대한 Hamiltonian 최소화 조건을 고려한다. 이는 Pontryagin 원리와 연결된다.
 
 ### A.13 정리: 공학자가 기억할 세 가지
 
 | 구분 | 유한차원 최적화 | 함수 공간의 최적화 |
 | --- | --- | --- |
-| 최적화 대상 | 벡터 $\boldsymbol p$ | 함수 $p(t)$ |
-| 목적함수 | $J(\boldsymbol p)$ | $J[p]$ |
-| 변화 방향 | 벡터 $\boldsymbol v$ | 함수 $\eta(t)$ |
-| 1차 변화율 | $\nabla J^\mathsf T\boldsymbol v$ | $\int (\delta J/\delta p)\eta\,dt$ |
-| 내부 정상조건 | $\nabla J=0$ | $\delta J/\delta p=0$ (충분한 방향 허용 시) |
+| 최적화 대상 | 벡터 $$\boldsymbol p$$ | 함수 $$p(t)$$ |
+| 목적함수 | $$J(\boldsymbol p)$$ | $$J[p]$$ |
+| 변화 방향 | 벡터 $$\boldsymbol v$$ | 함수 $$\eta(t)$$ |
+| 1차 변화율 | $$\nabla J^\mathsf T\boldsymbol v$$ | $$\int (\delta J/\delta p)\eta\,dt$$ |
+| 내부 정상조건 | $$\nabla J=0$$ | $$\delta J/\delta p=0$$ (충분한 방향 허용 시) |
 | 2차 변화 | Hessian | second variation |
 
 **첫째**, 범함수는 함수 전체를 평가하는 스칼라값 사상이다.
 
 **둘째**, 변분 미분은 함수의 모양을 바꿨을 때의 1차 변화율을 표현하는 gradient와 같은 역할을 한다. 적분 자체가 사라지는 것이 아니라 1차 변분의 피적분 계수를 추출하는 것이다.
 
-**셋째**, 임의의 허용 방향 $\eta$에서 1차 변화율이 0이라는 조건을 통해 미분방정식을 얻는다. $\eta$는 최적화할 대상이 아니라 방향을 검사하기 위한 도구다.
+**셋째**, 임의의 허용 방향 $$\eta$$에서 1차 변화율이 0이라는 조건을 통해 미분방정식을 얻는다. $$\eta$$는 최적화할 대상이 아니라 방향을 검사하기 위한 도구다.
 
 결국 변분법은 새로운 극값 원리를 발명한 것이 아니라, 기존 미적분학의 최적화 원리를 함수 공간으로 확장한 것이다.
 
@@ -1222,18 +1222,18 @@ $$
 
 | 개념 | 대표 수식 | 핵심 의미 |
 | --- | --- | --- |
-| Self-information | $-\log_2P(r)$ | 드문 사건일수록 놀라움이 큼 |
-| Shannon entropy | $H(R)=-\sum P(r)\log_2P(r)$ | 평균적인 불확실성 |
-| Mutual information | $I=H(R)-H(R\mid S)$ | 자극에 대한 정보만 추출 |
-| KL expression | $I=D_{\mathrm{KL}}(P_{SR}\|P_SP_R)$ | 독립 분포와의 차이 |
-| Binary symmetric channel | $I=1-H_2(p_e)$ | 오류율과 정보량 |
-| Uniform max-entropy output | $p(r)=1/r_{\max}$ | 제한된 출력 범위의 균등 활용 |
-| Histogram equalization | $f(s)=r_{\max}F_S(s)$ | 자극의 CDF에 맞춘 tuning |
-| Factorial code | $P(\boldsymbol R)=\prod_aP(R_a)$ | Population의 반응 독립성 |
-| Whitening | $|\widetilde D|=\sigma_L/\sqrt{S}$ | 주파수별 출력 power 균등화 |
-| Wiener noise filter | $\widetilde D_\eta=S/(S+N)$ | 낮은 SNR 대역의 noise 억제 |
-| Spike-word entropy rate | $\dot H=-\sum_BP(B)\log_2P(B)/T_s$ | 시간적 spike pattern의 entropy |
-| Information rate | $\mathcal I=\dot H_{\mathrm{total}}-\dot H_{\mathrm{noise}}$ | bits/s |
+| Self-information | $$-\log_2P(r)$$ | 드문 사건일수록 놀라움이 큼 |
+| Shannon entropy | $$H(R)=-\sum P(r)\log_2P(r)$$ | 평균적인 불확실성 |
+| Mutual information | $$I=H(R)-H(R\mid S)$$ | 자극에 대한 정보만 추출 |
+| KL expression | $$I=D_{\mathrm{KL}}(P_{SR}\Vert P_SP_R)$$ | 독립 분포와의 차이 |
+| Binary symmetric channel | $$I=1-H_2(p_e)$$ | 오류율과 정보량 |
+| Uniform max-entropy output | $$p(r)=1/r_{\max}$$ | 제한된 출력 범위의 균등 활용 |
+| Histogram equalization | $$f(s)=r_{\max}F_S(s)$$ | 자극의 CDF에 맞춘 tuning |
+| Factorial code | $$P(\boldsymbol R)=\prod_aP(R_a)$$ | Population의 반응 독립성 |
+| Whitening | $$\lvert\widetilde D\rvert=\sigma_L/\sqrt{S}$$ | 주파수별 출력 power 균등화 |
+| Wiener noise filter | $$\widetilde D_\eta=S/(S+N)$$ | 낮은 SNR 대역의 noise 억제 |
+| Spike-word entropy rate | $$\dot H=-\sum_BP(B)\log_2P(B)/T_s$$ | 시간적 spike pattern의 entropy |
+| Information rate | $$\mathcal I=\dot H_{\mathrm{total}}-\dot H_{\mathrm{noise}}$$ | bits/s |
 
 ---
 
@@ -1242,7 +1242,7 @@ $$
 <details markdown="1">
 <summary><strong>Q1. 뉴런이 무작위로 매우 자주 발화하면 반드시 정보량도 높을까?</strong></summary>
 
-아니다. 반응이 다양하면 $H(R)$는 커질 수 있지만, stimulus와 독립이면 $P(s,r)=P(s)P(r)$이므로
+아니다. 반응이 다양하면 $$H(R)$$는 커질 수 있지만, stimulus와 독립이면 $$P(s,r)=P(s)P(r)$$이므로
 
 $$
 I(S;R)=0.
@@ -1261,7 +1261,7 @@ $$
 \frac{\delta\mathcal L}{\delta p(r)}=-(\ln p(r)+1)-\lambda=0
 $$
 
-이므로 $\ln p(r)$가 상수다. 따라서 출력 구간 $[0,r_{\max}]$에 대해 $p(r)=1/r_{\max}$가 된다.
+이므로 $$\ln p(r)$$가 상수다. 따라서 출력 구간 $$[0,r_{\max}]$$에 대해 $$p(r)=1/r_{\max}$$가 된다.
 
 **이 결론은 오직 해당 제약과 모델 아래의 결과다.**
 
@@ -1276,7 +1276,7 @@ $$
 f'(s)=r_{\max}p(s)
 $$
 
-가 된다. 따라서 $p(s)$가 큰 자극 구간에서는 response range를 더 세밀하게 배분해, 자주 나타나는 자극의 차이를 출력값으로 구별하도록 만든다.
+가 된다. 따라서 $$p(s)$$가 큰 자극 구간에서는 response range를 더 세밀하게 배분해, 자주 나타나는 자극의 차이를 출력값으로 구별하도록 만든다.
 
 </details>
 
@@ -1289,7 +1289,7 @@ $$
 |\widetilde D(\boldsymbol k)|\propto1/\sqrt{S(\boldsymbol k)}
 $$
 
-이므로 자연자극이 약한 주파수를 크게 증폭한다. 그러나 그 주파수에서 noise가 signal보다 크면 유용한 정보가 아니라 noise를 증폭할 수 있다. 이를 막기 위해 $S/(S+N)$ 형태의 noise filter를 함께 사용한다.
+이므로 자연자극이 약한 주파수를 크게 증폭한다. 그러나 그 주파수에서 noise가 signal보다 크면 유용한 정보가 아니라 noise를 증폭할 수 있다. 이를 막기 위해 $$S/(S+N)$$ 형태의 noise filter를 함께 사용한다.
 
 </details>
 
@@ -1309,20 +1309,20 @@ $$
 <details markdown="1">
 <summary><strong>Q6. Spike-word 길이 Tₛ를 크게 하면 왜 entropy 추정이 어려워질까?</strong></summary>
 
-Bin 크기를 $\Delta t$로 고정하면 가능한 word 수는 최대
+Bin 크기를 $$\Delta t$$로 고정하면 가능한 word 수는 최대
 
 $$
 2^{T_s/\Delta t}
 $$
 
-개로 증가한다. 따라서 충분히 긴 시간 상관을 반영하려면 큰 $T_s$가 필요하지만, finite data에서 모든 word 확률을 추정하기에는 표본이 부족해진다. 교재는 $\dot H$를 $1/T_s\to0$으로 외삽해 문제를 완화한다.
+개로 증가한다. 따라서 충분히 긴 시간 상관을 반영하려면 큰 $$T_s$$가 필요하지만, finite data에서 모든 word 확률을 추정하기에는 표본이 부족해진다. 교재는 $$\dot H$$를 $$1/T_s\to0$$으로 외삽해 문제를 완화한다.
 
 </details>
 
 <details markdown="1">
 <summary><strong>Q7. 왜 동일한 자극의 여러 trial이 noise entropy 측정에 필요한가?</strong></summary>
 
-같은 stimulus와 같은 시작 시각에서 발생한 spike word들의 분포 $P(B\mid t)$를 구해야만 **자극 변화 때문이 아니라 trial 자체의 불규칙성 때문에 발생한 entropy**를 추정할 수 있기 때문이다.
+같은 stimulus와 같은 시작 시각에서 발생한 spike word들의 분포 $$P(B\mid t)$$를 구해야만 **자극 변화 때문이 아니라 trial 자체의 불규칙성 때문에 발생한 entropy**를 추정할 수 있기 때문이다.
 
 </details>
 
@@ -1339,12 +1339,12 @@ $$
 
 | Chapter | 중심 질문 | 대표 도구 |
 | --- | --- | --- |
-| 1 — Spike Statistics | 뉴런의 spike를 어떻게 기술하는가? | $\rho(t)$, STA, Poisson |
+| 1 — Spike Statistics | 뉴런의 spike를 어떻게 기술하는가? | $$\rho(t)$$, STA, Poisson |
 | 2 — Neural Encoding | 자극에서 반응을 어떻게 예측하는가? | Linear filter, LNP |
 | 3 — Neural Decoding | 반응에서 자극을 어떻게 복원하는가? | Bayesian inference, Fisher information |
 | 4 — Information Theory | 반응이 자극에 관해 **얼마나 많은 정보를 전달**하는가? | Entropy, MI, efficient coding |
 
-특히 **4.1의 $I(S;R)=H(R)-H(R\mid S)$**, **4.2의 $f(s)=r_{\max}F_S(s)$와 whitening**, **4.3의 spike-word direct method**를 따로 연습해 보자.
+특히 **4.1의 $$I(S;R)=H(R)-H(R\mid S)$$**, **4.2의 $$f(s)=r_{\max}F_S(s)$$와 whitening**, **4.3의 spike-word direct method**를 따로 연습해 보자.
 
 BCI에서는 decoding accuracy와 latency뿐 아니라 neural signal에 어떤 정보가 실려 있는지도 중요하다. 이 장의 정보이론은 관측한 spike train이 자극·행동 의도와 얼마나 관계있는지를 정량화하는 중요한 출발점이다.
 

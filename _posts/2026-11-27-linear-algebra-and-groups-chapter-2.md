@@ -23,7 +23,7 @@ toc:
 
 ### 2.1.1. Definition of a vector space
 
-이 글에서는 스칼라를 실수로 한정한다. 실수 벡터 공간 $V$는 두 연산
+이 글에서는 스칼라를 실수로 한정한다. 실수 벡터 공간 $$V$$는 두 연산
 
 $$
 +:V\times V\longrightarrow V,\qquad
@@ -93,7 +93,7 @@ $$
 
 ### 2.2.1. Definition and subspace criterion
 
-$V$가 실수 벡터 공간일 때, 부분집합 $$W\subseteq V$$가 기존의 연산을 그대로 사용하여 벡터 공간을 이루면 $$W$$를 $$V$$의 부분공간(subspace)이라 한다.
+$$V$$가 실수 벡터 공간일 때, 부분집합 $$W\subseteq V$$가 기존의 연산을 그대로 사용하여 벡터 공간을 이루면 $$W$$를 $$V$$의 부분공간(subspace)이라 한다.
 
 **정리.** 다음 세 조건은 부분공간이 되기 위한 필요충분조건이다.
 
@@ -228,7 +228,7 @@ $$
 
 ### 2.3.4. Function space and sequence space
 
-임의의 집합 $X$에 대해 함수 전체의 집합
+임의의 집합 $$X$$에 대해 함수 전체의 집합
 
 $$
 \mathbb R^X=\{f:X\longrightarrow \mathbb R\}

@@ -24,12 +24,12 @@ $$
 }
 $$
 
-이 장에서 추정 대상은 정적인 자극 변수 $s$일 수도 있고, 시간에 따라 변하는 전체 자극 $s(t)$일 수도 있다. 크게 다음의 네 절로 구성된다.
+이 장에서 추정 대상은 정적인 자극 변수 $$s$$일 수도 있고, 시간에 따라 변하는 전체 자극 $$s(t)$$일 수도 있다. 크게 다음의 네 절로 구성된다.
 
 | 원문 절 | 주요 내용 | 핵심 도구 |
 | --- | --- | --- |
 | 3.1 Encoding and Decoding | 조건부 확률을 뒤집기 | Bayes' theorem |
-| 3.2 Discrimination | 두 자극을 구별하기 | $d'$, ROC, likelihood-ratio test |
+| 3.2 Discrimination | 두 자극을 구별하기 | $$d'$$, ROC, likelihood-ratio test |
 | 3.3 Population Decoding | 여러 뉴런의 정보를 결합하기 | population vector, ML, MAP, Fisher information |
 | 3.4 Spike Train Decoding | 시간에 따라 변하는 자극을 복원하기 | reconstruction kernel, Wiener–Hopf, Fourier |
 
@@ -39,13 +39,13 @@ $$
 
 ### 1.1 우리가 아는 확률과 알고 싶은 확률
 
-Encoding model은 자극 $s$가 주어졌을 때 뉴런 반응 $\boldsymbol r$가 관측될 확률을 설명한다.
+Encoding model은 자극 $$s$$가 주어졌을 때 뉴런 반응 $$\boldsymbol r$$가 관측될 확률을 설명한다.
 
 $$
 \boxed{p(\boldsymbol r\mid s)}
 $$
 
-Decoding에서는 반응 $\boldsymbol r$를 관측한 상태에서 원래 자극에 대한 확률을 구하고 싶다.
+Decoding에서는 반응 $$\boldsymbol r$$를 관측한 상태에서 원래 자극에 대한 확률을 구하고 싶다.
 
 $$
 \boxed{p(s\mid\boldsymbol r)}
@@ -65,10 +65,10 @@ $$
 
 | 항 | 의미 |
 | --- | --- |
-| $p(\boldsymbol r\mid s)$ | **Likelihood**: 이 자극이 주어졌을 때 관측한 반응이 얼마나 그럴듯한가 |
-| $p(s)$ | **Prior**: 뉴런 반응을 보기 전 자극이 등장할 가능성 |
-| $p(s\mid\boldsymbol r)$ | **Posterior**: 관측한 신경 반응을 고려한 자극의 분포 |
-| $p(\boldsymbol r)$ | **Evidence**: 가능한 모든 자극을 종합한 반응의 주변확률 |
+| $$p(\boldsymbol r\mid s)$$ | **Likelihood**: 이 자극이 주어졌을 때 관측한 반응이 얼마나 그럴듯한가 |
+| $$p(s)$$ | **Prior**: 뉴런 반응을 보기 전 자극이 등장할 가능성 |
+| $$p(s\mid\boldsymbol r)$$ | **Posterior**: 관측한 신경 반응을 고려한 자극의 분포 |
+| $$p(\boldsymbol r)$$ | **Evidence**: 가능한 모든 자극을 종합한 반응의 주변확률 |
 
 연속적인 stimulus라면 분모는
 
@@ -78,7 +78,7 @@ p(\boldsymbol r)
 \int p(\boldsymbol r\mid s)p(s)\,ds
 $$
 
-로 계산한다. 여기서 $p$는 변수가 연속이면 확률**밀도**이고 이산이면 확률질량함수로 이해한다.
+로 계산한다. 여기서 $$p$$는 변수가 연속이면 확률**밀도**이고 이산이면 확률질량함수로 이해한다.
 
 **중요:** Likelihood가 높아도 prior가 매우 작으면 posterior가 크지 않을 수 있다. Decoding은 encoding model만 뒤집으면 끝나는 작업이 아니다.
 
@@ -92,7 +92,7 @@ N\mid A\sim\operatorname{Poisson}(5),
 N\mid B\sim\operatorname{Poisson}(15).
 $$
 
-실제로 $N=12$개를 관측했다면 likelihood ratio는
+실제로 $$N=12$$개를 관측했다면 likelihood ratio는
 
 $$
 \begin{aligned}
@@ -126,7 +126,7 @@ $$
 
 따라서 뉴런 하나의 반응만으로도 판별을 수행할 수 있는지 알아볼 수 있다.
 
-### 2.2 두 분포 사이의 거리 $d'$
+### 2.2 두 분포 사이의 거리 $$d'$$
 
 선호 방향(+)과 반대 방향(−)의 반응이 **동일 분산**의 Gaussian이라고 가정하자.
 
@@ -145,13 +145,13 @@ d'=\frac{\mu_+-\mu_-}{\sigma_r}
 \tag{3.4}
 $$
 
-로 정의한다($\mu_+>\mu_-$ 가정).
+로 정의한다($$\mu_+>\mu_-$$ 가정).
 
-**왜 평균 차이를 표준편차로 나눌까?** 평균이 10 Hz 차이 나더라도 trial 간 변동이 1 Hz인 경우와 20 Hz인 경우의 판별 난이도는 전혀 다르다. $d'$는 **평균의 차이를 noise의 크기로 정규화**한 값이다.
+**왜 평균 차이를 표준편차로 나눌까?** 평균이 10 Hz 차이 나더라도 trial 간 변동이 1 Hz인 경우와 20 Hz인 경우의 판별 난이도는 전혀 다르다. $$d'$$는 **평균의 차이를 noise의 크기로 정규화**한 값이다.
 
 ### 2.3 Threshold에서 ROC curve로
 
-뉴런의 spike-count firing rate가 $z$ 이상이면 +, 미만이면 −라고 판단하자.
+뉴런의 spike-count firing rate가 $$z$$ 이상이면 +, 미만이면 −라고 판단하자.
 
 $$
 \hat s=
@@ -161,7 +161,7 @@ $$
 \end{cases}
 $$
 
-Threshold $z$에 따라 두 비율이 변한다.
+Threshold $$z$$에 따라 두 비율이 변한다.
 
 $$
 \mathrm{TPR}(z)=P(r\ge z\mid+),
@@ -169,9 +169,9 @@ $$
 \mathrm{FPR}(z)=P(r\ge z\mid-).
 $$
 
-여러 threshold의 점 $(\mathrm{FPR},\mathrm{TPR})$을 연결하면 **ROC curve**가 된다. ROC가 대각선 근처면 판별력이 낮고, 왼쪽 위 모서리에 가까우면 판별력이 높다.
+여러 threshold의 점 $$(\mathrm{FPR},\mathrm{TPR})$$을 연결하면 **ROC curve**가 된다. ROC가 대각선 근처면 판별력이 낮고, 왼쪽 위 모서리에 가까우면 판별력이 높다.
 
-**AUC와 2AFC의 연결**은 특히 중요하다. + 자극의 반응 $r_+$ 하나와 − 자극의 반응 $r_-$ 하나를 독립적으로 뽑아 비교하는 *two-alternative forced choice* 과제에서는
+**AUC와 2AFC의 연결**은 특히 중요하다. + 자극의 반응 $$r_+$$ 하나와 − 자극의 반응 $$r_-$$ 하나를 독립적으로 뽑아 비교하는 *two-alternative forced choice* 과제에서는
 
 $$
 \boxed{
@@ -180,9 +180,9 @@ $$
 }
 $$
 
-이다. 연속 분포에서는 tie 확률이 0이어서 $\mathrm{AUC}=P(r_+>r_-)$가 된다.
+이다. 연속 분포에서는 tie 확률이 0이어서 $$\mathrm{AUC}=P(r_+>r_-)$$가 된다.
 
-동일 분산 Gaussian이라면 $r_+-r_-$의 분산이 $2\sigma_r^2$이므로
+동일 분산 Gaussian이라면 $$r_+-r_-$$의 분산이 $$2\sigma_r^2$$이므로
 
 $$
 \boxed{
@@ -191,9 +191,9 @@ P(\text{correct in 2AFC})
 }
 $$
 
-이다. $\Phi$는 표준정규분포 CDF다.
+이다. $$\Phi$$는 표준정규분포 CDF다.
 
-| $d'$ | 2AFC 정답 확률 (AUC) |
+| $$d'$$ | 2AFC 정답 확률 (AUC) |
 | --- | --- |
 | 0 | 50.0% |
 | 1 | 약 76.0% |
@@ -202,7 +202,7 @@ $$
 
 ### 2.4 왜 likelihood-ratio test가 더 일반적인가?
 
-Firing-rate threshold는 두 Gaussian 분포를 비교할 때 직관적이지만, 일반적인 분포에서는 최적의 판별 경계가 단순한 $r$의 threshold가 아닐 수 있다.
+Firing-rate threshold는 두 Gaussian 분포를 비교할 때 직관적이지만, 일반적인 분포에서는 최적의 판별 경계가 단순한 $$r$$의 threshold가 아닐 수 있다.
 
 Likelihood ratio를 사용하면
 
@@ -210,7 +210,7 @@ $$
 \boxed{\Lambda(r)=\frac{p(r\mid+)}{p(r\mid-)}}
 $$
 
-라고 정의할 수 있다. 양쪽 prior와 오분류 비용이 같을 때는 $\Lambda(r)>1$이면 +로 판단한다. Prior와 비용이 다르면 판정 임계값이 바뀐다.
+라고 정의할 수 있다. 양쪽 prior와 오분류 비용이 같을 때는 $$\Lambda(r)>1$$이면 +로 판단한다. Prior와 비용이 다르면 판정 임계값이 바뀐다.
 
 **핵심:** 좋은 판별기는 단순히 평균 firing rate를 비교하는 것이 아니라 반응이 나타날 **전체 확률분포**를 고려한다.
 
@@ -224,13 +224,13 @@ $$
 \boldsymbol r=(r_1,r_2,\ldots,r_M)
 $$
 
-로 쓰자. 여기서 $M$은 뉴런 수다.
+로 쓰자. 여기서 $$M$$은 뉴런 수다.
 
 ### 3.1 Population vector
 
 원문은 귀뚜라미 cercal system의 공기 흐름 방향 추정과 운동피질의 방향 선택성을 예제로 다룬다.
 
-뉴런 $a$의 preferred direction을 단위벡터 $\boldsymbol c_a$라 하고, 그 뉴런의 반응을 $r_a$라 하자. 단순한 population vector는
+뉴런 $$a$$의 preferred direction을 단위벡터 $$\boldsymbol c_a$$라 하고, 그 뉴런의 반응을 $$r_a$$라 하자. 단순한 population vector는
 
 $$
 \boxed{
@@ -239,7 +239,7 @@ $$
 }
 $$
 
-로 만들 수 있다. $w_a$는 뉴런별 firing-rate scale을 정규화하는 가중치다. 예를 들어 $w_a=1/r_{\max,a}$로 선택하면 뉴런별 최대 반응을 기준으로 정규화할 수 있다.
+로 만들 수 있다. $$w_a$$는 뉴런별 firing-rate scale을 정규화하는 가중치다. 예를 들어 $$w_a=1/r_{\max,a}$$로 선택하면 뉴런별 최대 반응을 기준으로 정규화할 수 있다.
 
 결과 벡터의 방향
 
@@ -259,13 +259,13 @@ $$
 
 ### 4.1 Encoding distribution을 이용해 원래 자극 찾기
 
-뉴런 $a$의 tuning curve를 $f_a(s)$라 하고, 길이 $T$인 trial에서 spike count $n_a$를 관측했다고 하자.
+뉴런 $$a$$의 tuning curve를 $$f_a(s)$$라 하고, 길이 $$T$$인 trial에서 spike count $$n_a$$를 관측했다고 하자.
 
 $$
 n_a\mid s\sim\operatorname{Poisson}(Tf_a(s)).
 $$
 
-자극 $s$가 주어졌을 때 뉴런 사이의 spike count가 조건부 독립이라면
+자극 $$s$$가 주어졌을 때 뉴런 사이의 spike count가 조건부 독립이라면
 
 $$
 \boxed{
@@ -276,7 +276,7 @@ e^{-Tf_a(s)}
 }.
 $$
 
-Decoding에서는 $\boldsymbol n$을 이미 관측했다. 따라서 가장 그럴듯한 $s$를 구하면 된다.
+Decoding에서는 $$\boldsymbol n$$을 이미 관측했다. 따라서 가장 그럴듯한 $$s$$를 구하면 된다.
 
 $$
 \boxed{
@@ -298,7 +298,7 @@ n_a\log(Tf_a(s))
 \right].
 $$
 
-$t$가 아닌 **자극 변수 $s$**로 미분하면
+$$t$$가 아닌 **자극 변수 $$s$$**로 미분하면
 
 $$
 \boxed{
@@ -311,7 +311,7 @@ n_a\frac{f_a'(s)}{f_a(s)}
 }.
 $$
 
-이를 0으로 놓고 후보해들을 비교하면 maximum likelihood estimate를 찾을 수 있다. 최대점이 경계에 있거나 여러 극값이 존재할 수 있으므로 미분식 $=0$만으로 언제나 해가 정해지는 것은 아니다.
+이를 0으로 놓고 후보해들을 비교하면 maximum likelihood estimate를 찾을 수 있다. 최대점이 경계에 있거나 여러 극값이 존재할 수 있으므로 미분식 $$=0$$만으로 언제나 해가 정해지는 것은 아니다.
 
 ### 4.3 Gaussian tuning curve의 특별한 경우
 
@@ -327,7 +327,7 @@ $$
 =-\frac{s-s_a}{\sigma_a^2}.
 $$
 
-뉴런들의 선호 자극이 충분히 조밀하고 균등하게 배치되어 $\sum_a f_a(s)$가 거의 일정하다면 $\sum_a Tf_a'(s)\approx0$이다. 이 **추가 가정** 아래
+뉴런들의 선호 자극이 충분히 조밀하고 균등하게 배치되어 $$\sum_a f_a(s)$$가 거의 일정하다면 $$\sum_a Tf_a'(s)\approx0$$이다. 이 **추가 가정** 아래
 
 $$
 \boxed{
@@ -351,7 +351,7 @@ $$
 
 이다. 뉴런의 preferred stimulus를 **발화량으로 가중평균**한 것이므로 population vector와 연결되는 직관을 준다.
 
-> 이 간단한 가중평균 공식은 보편적인 MLE 공식이 아니다. 특히 자극의 경계 근처에서 $\sum_a f_a(s)$가 크게 변하면 원래 log-likelihood 전체를 최적화해야 한다.
+> 이 간단한 가중평균 공식은 보편적인 MLE 공식이 아니다. 특히 자극의 경계 근처에서 $$\sum_a f_a(s)$$가 크게 변하면 원래 log-likelihood 전체를 최적화해야 한다.
 
 ---
 
@@ -368,14 +368,14 @@ $$
 
 라는 posterior 전체를 고려한다.
 
-- **MLE:** $\hat s_{\mathrm{ML}}=\arg\max_s P(\boldsymbol n\mid s)$
-- **MAP:** $\hat s_{\mathrm{MAP}}=\arg\max_s P(\boldsymbol n\mid s)p(s)$
+- **MLE:** $$\hat s_{\mathrm{ML}}=\arg\max_s P(\boldsymbol n\mid s)$$
+- **MAP:** $$\hat s_{\mathrm{MAP}}=\arg\max_s P(\boldsymbol n\mid s)p(s)$$
 
 Prior가 균일하면 둘은 같지만, 그렇지 않으면 MLE보다 흔한 자극 쪽으로 MAP 추정값이 이동할 수 있다.
 
 ### 5.2 제곱오차를 최소화하는 추정량은 무엇인가?
 
-Bayesian decision theory에서는 **어떤 loss를 최소화하느냐**가 중요하다. 관측된 응답 $\boldsymbol n$에서 제곱오차 loss를 사용하는 경우
+Bayesian decision theory에서는 **어떤 loss를 최소화하느냐**가 중요하다. 관측된 응답 $$\boldsymbol n$$에서 제곱오차 loss를 사용하는 경우
 
 $$
 R(\hat s\mid\boldsymbol n)
@@ -418,7 +418,7 @@ Posterior가 비대칭이면 MAP와 mean이 달라질 수 있다. 그러므로 '
 
 앞에서는 decoding 방법을 만들었다. 이제 **어떤 decoder를 쓰더라도 neural response의 불확실성 때문에 남는 추정 오차의 하한**을 생각해 보자.
 
-자극 $s$에 대한 Fisher information은
+자극 $$s$$에 대한 Fisher information은
 
 $$
 \boxed{
@@ -435,7 +435,7 @@ $$
 
 로 정의한다. 괄호 안의 미분을 **score function**이라 한다.
 
-Likelihood가 $s$에 민감하게 변할수록 서로 가까운 두 자극을 잘 구분할 수 있다. Fisher information은 이 **국소적 구분 가능성**을 정량화한다.
+Likelihood가 $$s$$에 민감하게 변할수록 서로 가까운 두 자극을 잘 구분할 수 있다. Fisher information은 이 **국소적 구분 가능성**을 정량화한다.
 
 ### 6.2 Poisson population의 Fisher information 직접 유도
 
@@ -458,7 +458,7 @@ $$
 \end{aligned}
 $$
 
-Poisson distribution의 평균과 분산은 모두 $Tf_a(s)$이므로
+Poisson distribution의 평균과 분산은 모두 $$Tf_a(s)$$이므로
 
 $$
 \mathbb E[n_a-Tf_a(s)\mid s]=0,
@@ -481,7 +481,7 @@ T\sum_{a=1}^{M}\frac{[f_a'(s)]^2}{f_a(s)}
 \tag{3.44}
 $$
 
-**해석:** 각 뉴런의 정보 기여는 **tuning-curve 기울기의 제곱**에 비례하고 그 시점의 **평균 발화율**에 반비례한다. 이 결과는 $f_a(s)>0$이고 Poisson 독립 가정이 적용되는 지점에서 해석한다.
+**해석:** 각 뉴런의 정보 기여는 **tuning-curve 기울기의 제곱**에 비례하고 그 시점의 **평균 발화율**에 반비례한다. 이 결과는 $$f_a(s)>0$$이고 Poisson 독립 가정이 적용되는 지점에서 해석한다.
 
 ### 6.3 가장 많이 발화하는 지점이 가장 많은 정보를 주는 것은 아니다
 
@@ -491,7 +491,7 @@ $$
 f(s)=f_{\max}\exp[-(s-s_0)^2/(2\sigma^2)]
 $$
 
-를 생각하자. 최고 발화율은 $s=s_0$에서 나타나지만
+를 생각하자. 최고 발화율은 $$s=s_0$$에서 나타나지만
 
 $$
 f'(s_0)=0
@@ -532,30 +532,30 @@ $$
 
 이다. Fisher information이 클수록 가능한 추정 분산의 이론적 하한이 낮아진다.
 
-Estimator에 bias $b(s)=\mathbb E[\hat s\mid s]-s$가 있다면 일반화된 bound는
+Estimator에 bias $$b(s)=\mathbb E[\hat s\mid s]-s$$가 있다면 일반화된 bound는
 
 $$
 \operatorname{Var}(\hat s\mid s)\ge
 \frac{[1+b'(s)]^2}{I_F(s)}
 $$
 
-의 형태다. **모든 biased decoder의 MSE가 무조건 $1/I_F$보다 크다는 뜻은 아니다.**
+의 형태다. **모든 biased decoder의 MSE가 무조건 $$1/I_F$$보다 크다는 뜻은 아니다.**
 
 ### 6.5 Tuning 폭과 stimulus 차원
 
-균일하고 조밀한 Gaussian tuning-curve population 등 특정 모델에서는 tuning 폭 $\sigma$에 대한 Fisher information이 대략
+균일하고 조밀한 Gaussian tuning-curve population 등 특정 모델에서는 tuning 폭 $$\sigma$$에 대한 Fisher information이 대략
 
 $$
 I_F\propto \sigma^{D-2}
 $$
 
-로 스케일한다. $D$는 stimulus 공간의 차원이다.
+로 스케일한다. $$D$$는 stimulus 공간의 차원이다.
 
-| Stimulus 차원 | 폭 $\sigma$를 줄였을 때 |
+| Stimulus 차원 | 폭 $$\sigma$$를 줄였을 때 |
 | --- | --- |
-| $D=1$ | 정보가 증가 |
-| $D=2$ | 폭에 대한 의존성이 거의 사라짐 |
-| $D>2$ | 정보가 감소 |
+| $$D=1$$ | 정보가 증가 |
+| $$D=2$$ | 폭에 대한 의존성이 거의 사라짐 |
+| $$D>2$$ | 정보가 감소 |
 
 이것은 개별 뉴런의 높은 기울기와 충분히 많은 뉴런이 활성화되는 **population coverage** 사이의 절충을 보여 준다. 모든 신경회로에 보편적인 정리는 아니다.
 
@@ -565,13 +565,13 @@ $$
 
 ### 7.1 Spike count만으로는 시간 구조를 복원하기 어렵다
 
-위의 population decoding은 주로 정적 자극 $s$를 추정했다. 하지만 시각적 운동 속도 같은 자극은 계속 변한다.
+위의 population decoding은 주로 정적 자극 $$s$$를 추정했다. 하지만 시각적 운동 속도 같은 자극은 계속 변한다.
 
 $$
 s(t).
 $$
 
-전체 spike 수 $N$만 사용하면 언제 반응이 일어났는지 정보를 잃는다. 따라서 Chapter 1의
+전체 spike 수 $$N$$만 사용하면 언제 반응이 일어났는지 정보를 잃는다. 따라서 Chapter 1의
 
 $$
 \rho(t)=\sum_i\delta(t-t_i)
@@ -579,7 +579,7 @@ $$
 
 를 사용해 각 spike 발생 시각에 decoding kernel을 적용한다.
 
-### 7.2 Reconstruction kernel $K$
+### 7.2 Reconstruction kernel $$K$$
 
 평균이 0인 stimulus를 복원할 때, 다음과 같은 **선형 decoder**를 생각한다.
 
@@ -592,9 +592,9 @@ K(\tau)[\rho(t-\tau)-\bar r]\,d\tau
 \tag{3.51}
 $$
 
-- $K(\tau)$: spike train을 stimulus로 변환하는 decoding filter
-- $\bar r$: 평균 firing rate
-- $\tau_0$: **decoding delay**. 지금까지의 spike로 시각 $t-\tau_0$의 자극을 복원한다.
+- $$K(\tau)$$: spike train을 stimulus로 변환하는 decoding filter
+- $$\bar r$$: 평균 firing rate
+- $$\tau_0$$: **decoding delay**. 지금까지의 spike로 시각 $$t-\tau_0$$의 자극을 복원한다.
 
 Spike train을 대입하면 각 spike 위치에 kernel을 한 번씩 더하는 계산으로 볼 수 있다. 평균 firing-rate 보정항도 함께 적용된다.
 
@@ -608,7 +608,7 @@ E[K]=\left\langle
 \right\rangle_t.
 $$
 
-필터 $K$를 조금 변경하는 변분 계산을 수행하면 다음의 **Wiener–Hopf equation**을 얻는다.
+필터 $$K$$를 조금 변경하는 변분 계산을 수행하면 다음의 **Wiener–Hopf equation**을 얻는다.
 
 $$
 \boxed{
@@ -619,9 +619,9 @@ Q_{\rho\rho}(\tau-\tau')K(\tau')\,d\tau'
 \tag{3.53}
 $$
 
-왼쪽의 $Q_{\rho\rho}$는 **중심화된 spike train의 autocorrelation**, 오른쪽의 $Q_{rs}$는 rate–stimulus cross-correlation이다.
+왼쪽의 $$Q_{\rho\rho}$$는 **중심화된 spike train의 autocorrelation**, 오른쪽의 $$Q_{rs}$$는 rate–stimulus cross-correlation이다.
 
-이는 Chapter 2의 $Q_{ss}*D=Q_{rs}$와 구조적으로 같다. 다만 **입력과 출력을 뒤바꾸었다**는 점이 중요하다.
+이는 Chapter 2의 $$Q_{ss}*D=Q_{rs}$$와 구조적으로 같다. 다만 **입력과 출력을 뒤바꾸었다**는 점이 중요하다.
 
 ### 7.4 Spike train의 시간 상관이 없다고 가정하면
 
@@ -642,7 +642,7 @@ K(\tau)
 \tag{3.57}
 $$
 
-가 된다. $C$는 Chapter 1의 spike-triggered average다.
+가 된다. $$C$$는 Chapter 1의 spike-triggered average다.
 
 따라서 이 단순화된 모델에서는 **spike 한 번마다 그 주변의 평균 stimulus 패턴을 더하는 방식**으로 복원할 수 있다. 일반적인 spike train에는 autocorrelation이 있어서 이보다 복잡한 보정이 필요하다.
 
@@ -665,13 +665,13 @@ $$
 
 가 된다. 분모는 spike train의 autocorrelation을 보정한다. 실제로는 분모가 작아지는 주파수에서 계산이 불안정할 수 있으므로 regularization 등을 고려할 수 있다.
 
-**주의:** 위 식은 **인과성 제약이 없는 최적 선형 해**다. 정말 시각 $t$ 이전의 spike만 사용하려면 $K(\tau)=0$ for $\tau<0$인 **causal filter**를 구해야 하며, 단순히 acausal 해를 잘라내는 것이 항상 엄밀한 최적해는 아니다.
+**주의:** 위 식은 **인과성 제약이 없는 최적 선형 해**다. 정말 시각 $$t$$ 이전의 spike만 사용하려면 $$K(\tau)=0$$ for $$\tau<0$$인 **causal filter**를 구해야 하며, 단순히 acausal 해를 잘라내는 것이 항상 엄밀한 최적해는 아니다.
 
 ### 7.6 왜 decoding delay가 필요한가?
 
-Spike는 원인 자극보다 늦게 발생한다. 따라서 **시각 $t$까지의 spike만 사용해서 바로 그 시각 $t$의 변화하는 자극을 복원**하려 하면 충분한 증거가 아직 도착하지 않았을 수 있다.
+Spike는 원인 자극보다 늦게 발생한다. 따라서 **시각 $$t$$까지의 spike만 사용해서 바로 그 시각 $$t$$의 변화하는 자극을 복원**하려 하면 충분한 증거가 아직 도착하지 않았을 수 있다.
 
-그래서 과거의 자극 $s(t-\tau_0)$를 복원한다. 이때
+그래서 과거의 자극 $$s(t-\tau_0)$$를 복원한다. 이때
 
 $$
 \boxed{
@@ -689,17 +689,17 @@ $$
 
 | 주제 | 핵심 관계 | 기억할 해석 |
 | --- | --- | --- |
-| Bayesian decoding | $p(s\mid\boldsymbol r)\propto p(\boldsymbol r\mid s)p(s)$ | Likelihood와 prior를 함께 고려 |
-| Discriminability | $d'=(\mu_+-\mu_-)/\sigma_r$ | 평균 차이 / noise |
-| ROC / 2AFC | $\mathrm{AUC}=P(r_+>r_-)$ | 독립 연속 반응에서의 비교 성공률 |
-| Population vector | $\boldsymbol v=\sum_a w_ar_a\boldsymbol c_a$ | 뉴런들의 방향별 가중 투표 |
-| Poisson ML | $\hat s=\arg\max_sP(\boldsymbol n\mid s)$ | 관측한 count가 가장 그럴듯한 자극 |
-| MAP | $\hat s=\arg\max_sP(\boldsymbol n\mid s)p(s)$ | Prior까지 반영한 최대점 |
-| Bayes squared error | $\hat s=\mathbb E[s\mid\boldsymbol n]$ | Posterior mean |
-| Poisson Fisher | $I_F=T\sum_a f_a'^2/f_a$ | Tuning curve의 **기울기**가 중요 |
-| Cramér–Rao | $\operatorname{Var}(\hat s)\ge 1/I_F$ | Unbiased 추정의 분산 하한 |
-| Spike-train decoder | $\hat s=K*(\rho-\bar r)$ | Spike 시각을 써서 시간 신호 복원 |
-| Fourier decoder | $\widetilde K=\widetilde Q_{rs}e^{i\omega\tau_0}/\widetilde Q_{\rho\rho}$ | Spike autocorrelation 보정 |
+| Bayesian decoding | $$p(s\mid\boldsymbol r)\propto p(\boldsymbol r\mid s)p(s)$$ | Likelihood와 prior를 함께 고려 |
+| Discriminability | $$d'=(\mu_+-\mu_-)/\sigma_r$$ | 평균 차이 / noise |
+| ROC / 2AFC | $$\mathrm{AUC}=P(r_+>r_-)$$ | 독립 연속 반응에서의 비교 성공률 |
+| Population vector | $$\boldsymbol v=\sum_a w_ar_a\boldsymbol c_a$$ | 뉴런들의 방향별 가중 투표 |
+| Poisson ML | $$\hat s=\arg\max_sP(\boldsymbol n\mid s)$$ | 관측한 count가 가장 그럴듯한 자극 |
+| MAP | $$\hat s=\arg\max_sP(\boldsymbol n\mid s)p(s)$$ | Prior까지 반영한 최대점 |
+| Bayes squared error | $$\hat s=\mathbb E[s\mid\boldsymbol n]$$ | Posterior mean |
+| Poisson Fisher | $$I_F=T\sum_a f_a'^2/f_a$$ | Tuning curve의 **기울기**가 중요 |
+| Cramér–Rao | $$\operatorname{Var}(\hat s)\ge 1/I_F$$ | Unbiased 추정의 분산 하한 |
+| Spike-train decoder | $$\hat s=K*(\rho-\bar r)$$ | Spike 시각을 써서 시간 신호 복원 |
+| Fourier decoder | $$\widetilde K=\widetilde Q_{rs}e^{i\omega\tau_0}/\widetilde Q_{\rho\rho}$$ | Spike autocorrelation 보정 |
 
 ---
 
@@ -715,7 +715,7 @@ p(s\mid\boldsymbol r)
 =\frac{p(\boldsymbol r\mid s)p(s)}{p(\boldsymbol r)}
 $$
 
-에서 **stimulus prior** $p(s)$도 필요하다. Likelihood는 자극을 조건으로 한 response의 분포이고 posterior는 response를 조건으로 한 자극의 분포다.
+에서 **stimulus prior** $$p(s)$$도 필요하다. Likelihood는 자극을 조건으로 한 response의 분포이고 posterior는 response를 조건으로 한 자극의 분포다.
 
 </details>
 
@@ -726,7 +726,7 @@ $$
 d'=\frac{\mu_+-\mu_-}{\sigma_r}
 $$
 
-이므로 $\sigma_r$가 커지면 $d'$가 감소한다. 반응 분포가 더 많이 겹쳐 ROC AUC도 0.5 쪽으로 가까워진다. **Noise 크기**를 제외한 평균 차이만으로 판별력을 판단하면 안 된다.
+이므로 $$\sigma_r$$가 커지면 $$d'$$가 감소한다. 반응 분포가 더 많이 겹쳐 ROC AUC도 0.5 쪽으로 가까워진다. **Noise 크기**를 제외한 평균 차이만으로 판별력을 판단하면 안 된다.
 
 </details>
 
@@ -740,13 +740,13 @@ $$
 <details markdown="1">
 <summary><strong>Q4. Gaussian tuning curve의 정점에서 Fisher information이 0인 이유는?</strong></summary>
 
-정점에서 $f'(s)=0$이므로 작은 자극 변화가 firing rate에 일차 변화를 거의 주지 않는다. 독립 Poisson 모델에서는
+정점에서 $$f'(s)=0$$이므로 작은 자극 변화가 firing rate에 일차 변화를 거의 주지 않는다. 독립 Poisson 모델에서는
 
 $$
 I_F(s)=T\frac{[f'(s)]^2}{f(s)}
 $$
 
-이므로 $f(s)>0$인 정점에서 $I_F=0$이다. **발화율이 가장 큰 곳이 언제나 가장 informative한 곳은 아니다.**
+이므로 $$f(s)>0$$인 정점에서 $$I_F=0$$이다. **발화율이 가장 큰 곳이 언제나 가장 informative한 곳은 아니다.**
 
 </details>
 
@@ -755,24 +755,24 @@ $$
 
 두 문제 모두 **최소제곱오차를 최소화하는 선형 필터**를 구한다.
 
-- **Chapter 2:** Stimulus $s$를 입력으로 firing rate $r$를 예측한다.
-- **Chapter 3:** Spike train $\rho$를 입력으로 stimulus $s$를 복원한다.
+- **Chapter 2:** Stimulus $$s$$를 입력으로 firing rate $$r$$를 예측한다.
+- **Chapter 3:** Spike train $$\rho$$를 입력으로 stimulus $$s$$를 복원한다.
 
-따라서 입력 신호의 autocorrelation이 Chapter 2에서는 $Q_{ss}$, Chapter 3에서는 $Q_{\rho\rho}$가 된다.
+따라서 입력 신호의 autocorrelation이 Chapter 2에서는 $$Q_{ss}$$, Chapter 3에서는 $$Q_{\rho\rho}$$가 된다.
 
 </details>
 
 <details markdown="1">
 <summary><strong>Q6. Spike-train decoding에서 $\tau_0$가 필요한 이유는?</strong></summary>
 
-뉴런의 spike는 자극보다 지연되어 발생한다. $\tau_0>0$로 두면 현재까지의 spike 정보를 이용해 **조금 과거의 자극**을 재구성한다. 큰 delay는 더 많은 반응 정보를 사용할 여지를 주지만 복원 결과를 늦게 얻는다는 단점이 있다.
+뉴런의 spike는 자극보다 지연되어 발생한다. $$\tau_0>0$$로 두면 현재까지의 spike 정보를 이용해 **조금 과거의 자극**을 재구성한다. 큰 delay는 더 많은 반응 정보를 사용할 여지를 주지만 복원 결과를 늦게 얻는다는 단점이 있다.
 
 </details>
 
 <details markdown="1">
 <summary><strong>Q7. Poisson population의 Fisher information을 계산할 때 '독립' 가정이 중요한 이유는?</strong></summary>
 
-Score $\ell'(s)$는 뉴런별 항의 합이다. 뉴런들이 조건부 독립이면 서로 다른 뉴런의 score 항에 대한 공분산이 0이 되므로 Fisher information이 각 뉴런 기여도의 합
+Score $$\ell'(s)$$는 뉴런별 항의 합이다. 뉴런들이 조건부 독립이면 서로 다른 뉴런의 score 항에 대한 공분산이 0이 되므로 Fisher information이 각 뉴런 기여도의 합
 
 $$
 I_F(s)=T\sum_a\frac{[f_a'(s)]^2}{f_a(s)}
