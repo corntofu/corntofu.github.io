@@ -292,7 +292,7 @@ $
 =-(\ln p(r)+1)-\lambda=0.
 $
 
-여기서 적분 기호가 사라지는 이유와 변분 미분의 정의는 [추가 부록: 변분 미분](#functional-derivative)에서 자세히 유도한다.
+여기서 적분 기호가 사라지는 이유와 변분 미분의 정의는 [추가 부록 A: 공학자를 위한 범함수와 변분 미분](#functional-derivative)에서 자세히 유도한다.
 
 따라서 $\ln p(r)$가 상수이므로 $p(r)$는 균일하다.
 
@@ -752,293 +752,469 @@ $$
 
 ---
 
-## 10-A. 추가 부록: 변분 미분(Functional derivative) — 적분 기호는 왜 사라질까? {#functional-derivative}
+## 10-A. 추가 부록: 공학자를 위한 범함수와 변분 미분 {#functional-derivative}
 
-이 절은 원문의 부록이 아니라, 앞의 **식 (4.22)의 maximum entropy 유도**를 이해하기 위한 수학적 보충이다. 핵심은 일반적인 편미분을 무한차원의 함수 공간으로 확장하는 데 있다.
+이 절은 교재의 원래 부록이 아니라, 4.1절의 maximum entropy 유도를 이해하기 위한 보충 글이다. 미적분학, 선형대수, 다변수 최적화를 알고 있는 공학자를 대상으로 한다. 핵심 질문은 **숫자나 벡터가 아니라 함수 자체를 최적화하려면 어떻게 해야 하는가?**이다.
 
-### A.1 Function과 functional의 차이
+### A.1 함수에서 범함수로: 최적화 대상이 달라진다
 
-일반 함수 $f(x)$는 숫자를 입력받아 숫자를 반환하지만, 범함수(functional) $J[p]$는 **함수 전체를 입력받아 하나의 숫자를 반환**한다.
+일반적인 최적화에서는 숫자 $x$나 벡터 $\boldsymbol x$를 선택하여 비용 $f(x)$ 또는 $f(\boldsymbol x)$를 최소화한다. 그러나 로봇의 제어 입력, 전위의 공간 분포, 뉴런의 반응 확률밀도처럼 최적화 대상이 함수 전체인 경우도 있다.
 
-$
-f:\mathbb R\to\mathbb R,\qquad
-J:p(\cdot)\mapsto\mathbb R.
-$
+범함수(functional)는 함수 공간 $\mathcal X$의 원소를 입력받아 스칼라를 반환하는 사상이다.
 
-예를 들어 response entropy는 확률밀도함수 $p(r)$의 범함수다.
+$$
+J:\mathcal X\longrightarrow\mathbb R,\qquad p(\cdot)\longmapsto J[p].
+$$
 
-$
-H[p]=-\int_0^{r_{\max}}p(r)\ln p(r)\,dr.
-$
+예를 들어 $p(t)$가 시각 $t$에서의 순간 비용이라면 누적 비용은
 
-우리는 하나의 숫자 $r$을 변화시키는 것이 아니라, 확률밀도함수 $p(r)$의 **모양 전체**를 변화시켜 entropy를 최대화하고 싶다. 이때 사용하는 것이 변분 미분 $\delta H/\delta p(r)$이다.
+$$
+J[p]=\int_0^T p(t)\,dt
+$$
 
-### A.2 이산적인 경우: 왜 합 기호가 사라지는가?
+이다. $p(t)=t$와 $p(t)=t^2$를 각각 $T=1$에서 대입하면 $J[t]=1/2$, $J[t^2]=1/3$이다. $p(t)$는 확률밀도일 필요가 없다. 신호, 궤적, 제어 입력, 순간 비용 등 무엇이든 적절한 함수 공간의 원소가 될 수 있다. 최적 제어에서는 보통 순간 비용 자체보다 그 비용을 결정하는 제어 함수 $u(t)$를 최적화한다. 예를 들어 $J[u]=\int_0^T u(t)^2dt$이다.
 
-먼저 $n$개의 이산적인 반응에 대한 확률벡터 $\boldsymbol p=(p_1,\ldots,p_n)$를 생각하자.
+| 분야 | 최적화 대상 | 범함수의 예 |
+| --- | --- | --- |
+| 신호처리 | 신호 $s(t)$ | 에너지 $\int \lvert s(t)\rvert^2dt$ |
+| 정보이론 | 확률밀도 $p(r)$ | differential entropy $-\int p\ln p\,dr$ |
+| 역학 | 운동 궤적 $q(t)$ | 작용 $\int (T-V)dt$ |
+| 최적 제어 | 제어 입력 $u(t)$ | 누적 비용 $\int L(x,u,t)dt$ |
 
-$
-H(\boldsymbol p)=-\sum_{i=1}^np_i\ln p_i,
-\qquad \sum_{i=1}^np_i=1.
-$
+범함수는 반드시 적분 형태일 필요도, 선형일 필요도 없다. 예를 들어 $J[p]=p(1/2)$도 연속함수 공간에서는 범함수다.
 
-라그랑주 승수 $\lambda$를 도입하면
+### A.2 함수 공간은 무한차원 벡터 공간이다
 
-$
-\mathcal L(\boldsymbol p,\lambda)
-=-\sum_{i=1}^np_i\ln p_i
--\lambda\left(\sum_{i=1}^np_i-1\right).
-$
+함수 공간의 가장 간단한 예는 다항함수 공간이다.
 
-특정 성분 $p_k$에 대해 편미분한다. 이때 $p_i$들은 라그랑주 범함수에서 독립적인 변수로 취급한다.
+$$
+\mathcal P=\operatorname{span}\{1,t,t^2,\ldots\}.
+$$
 
-$
+기저 $\{1,t,t^2,\ldots\}$에 대해
+
+$$
+p(t)=3+2t+5t^2\quad\longleftrightarrow\quad
+(3,2,5,0,0,\ldots)
+$$
+
+로 생각할 수 있다. 즉 함수도 벡터처럼 더하거나 스칼라를 곱할 수 있다. 이 기저는 다항함수 공간의 대수적 기저이며, 모든 연속함수가 유한 선형결합으로 표현된다는 뜻은 아니다. 그러나 닫힌 유계구간에서는 Weierstrass 근사 정리에 의해 연속함수를 다항식으로 임의의 정확도까지 균등근사할 수 있다.
+
+정확히 말하면 $\{1,t,t^2,\ldots\}$를 부분집합으로 가지는 것은 범함수 자체가 아니라, 다항식을 포함하도록 선택한 범함수의 정의역이다.
+
+실수값 함수에 대한 $L^2$ 내적은 유한차원 내적의 자연스러운 대응물이다.
+
+$$
+\boldsymbol a^\mathsf T\boldsymbol b=\sum_i a_ib_i,
+\qquad
+\langle u,v\rangle_{L^2}=\int_a^b u(t)v(t)\,dt.
+$$
+
+격자에서 이산화할 때는 $\Delta t\sum_i u_iv_i$가 적분에 대응한다. 푸리에 기저, Legendre 다항식, 유한요소의 piecewise linear basis 등도 문제에 맞게 사용할 수 있다. 확률밀도처럼 정규화와 비음수 조건이 있는 집합은 그 자체로 벡터 공간은 아니며, 함수 공간 내부의 허용 가능한 집합으로 보아야 한다.
+
+### A.3 연쇄법칙: 왜 새로운 변수 $\epsilon$을 도입하는가?
+
+우리가 알고 있는 일반적인 연쇄법칙은 $f(p(t))$에 대해
+
+$$
+\frac{d}{dt}f(p(t))=f'(p(t))\frac{dp}{dt}
+$$
+
+이다. 그러나 범함수 $J[p]$는 $t$의 함수값 하나가 아니라 $p(\cdot)$ 전체에 의존한다. $t$는 이미 함수 내부의 독립변수이므로, 함수 자체의 모양을 바꾸기 위한 별도의 실수 매개변수 $\epsilon$을 도입한다.
+
+$$
+p_\epsilon(t)=p(t)+\epsilon\eta(t).
+$$
+
+여기서 $\eta(t)$는 변화 방향, $\epsilon$은 변화 크기다. 따라서
+
+$$
+\frac{\partial p_\epsilon(t)}{\partial\epsilon}=\eta(t).
+$$
+
+다변수 연쇄법칙부터 생각하면 적분이 등장하는 이유도 명확하다. $\boldsymbol p_\epsilon=(p_1(\epsilon),\ldots,p_n(\epsilon))$에 대해
+
+$$
+\frac{dJ(\boldsymbol p_\epsilon)}{d\epsilon}
+=\sum_{i=1}^n\frac{\partial J}{\partial p_i}
+\frac{dp_i}{d\epsilon}.
+$$
+
+함수 공간에서는 이에 대응하는 연쇄법칙이
+
+$$
+\boxed{
+\frac{dJ[p_\epsilon]}{d\epsilon}
+=\int_a^b
+\frac{\delta J}{\delta p_\epsilon(t)}
+\frac{\partial p_\epsilon(t)}{\partial\epsilon}\,dt
+}
+$$
+
+이다. 이 식은 미분과 적분 교환 및 함수 공간의 연쇄법칙이 정당화되는 경우에 성립한다. 중요한 차이는 $dp/dt$가 아니라 **함수 자체의 변화율 $\partial p_\epsilon/\partial\epsilon$**을 사용한다는 것이다.
+
+### A.4 $\eta(t)$는 어떻게 정의하는가?
+
+$\eta$는 원래 함수로부터 계산하는 미지함수가 아니다. 허용되는 방향을 임의로 선택하기 위해 도입하는 variation function 또는 test function이다. 유한차원에서 $\boldsymbol p+\epsilon\boldsymbol v$의 방향벡터 $\boldsymbol v$와 같은 역할을 한다.
+
+예를 들어 $p(t)=t$, $t\in[0,1]$에서 양 끝점 $p(0)=0$, $p(1)=1$을 유지하고 싶다면 $\eta(0)=\eta(1)=0$이어야 한다. 가능한 교란 함수는
+
+$$
+\eta(t)=\sin(\pi t),\qquad
+\eta(t)=t(1-t),\qquad
+\eta(t)=\sin(2\pi t)
+$$
+
+등 무수히 많다. 다항식 기저를 사용하여 $\eta(t)=t(1-t)\sum_{k=0}^N c_kt^k$로 만들 수도 있다.
+
+| 제약조건 | 허용되는 변화 방향의 조건 |
+| --- | --- |
+| 끝점 고정 | $\eta(a)=\eta(b)=0$ |
+| 주기 조건 | $\eta(0)=\eta(T)$ |
+| 확률밀도 정규화 | $\int_a^b\eta(t)dt=0$ |
+| 평균까지 고정 | $\int_a^b t\eta(t)dt=0$ 추가 |
+
+확률밀도에서는 $p+\epsilon\eta\geq 0$도 만족해야 한다. 특히 $p=0$인 지점에서는 양방향 교란이 제한될 수 있다. 아래의 정상조건은 충분히 작은 양수와 음수 $\epsilon$에 대해 허용되는 방향에 적용한다.
+
+### A.5 First variation과 functional derivative의 정의
+
+함수 공간에서의 방향미분, 즉 1차 변분(first variation)은
+
+$$
+\boxed{
+DJ[p](\eta)=
+\left.\frac{d}{d\epsilon}J[p+\epsilon\eta]\right|_{\epsilon=0}
+=\lim_{\epsilon\to0}\frac{J[p+\epsilon\eta]-J[p]}{\epsilon}.
+}
+$$
+
+이다. 이 값은 특정 방향 $\eta$에 대한 변화율인 스칼라다. 이 방향미분이 모든 허용된 시험 함수에 대해 다음 형태로 표현될 때,
+
+$$
+\boxed{
+DJ[p](\eta)=\int_a^b
+\underbrace{\frac{\delta J}{\delta p(t)}}_{g(t)}\eta(t)\,dt,
+}
+$$
+
+$g(t)$를 변분 미분(functional derivative)이라고 부른다. 적절한 $L^2$ 공간에서는 함수 공간의 gradient로 해석할 수 있다. 일반적으로 미분은 선형 범함수로 나타나며, 그 표현은 내적에 따라 달라진다. 점 평가와 같이 Dirac delta 등의 분포가 필요한 경우도 있다.
+
+유한차원에서 $Df(\boldsymbol x)(\boldsymbol v)=\nabla f(\boldsymbol x)^\mathsf T\boldsymbol v$인 것과 같은 구조다.
+
+### A.6 적분 기호는 왜 사라질까?
+
+직접 계산해 보자.
+
+$$
+J[p]=\int_0^1p(t)^2\,dt.
+$$
+
+교란을 가하고 전개하면
+
+$$
 \begin{aligned}
-\frac{\partial\mathcal L}{\partial p_k}
-&=-\sum_{i=1}^n(\ln p_i+1)\frac{\partial p_i}{\partial p_k}
--\lambda\sum_{i=1}^n\frac{\partial p_i}{\partial p_k}\\
-&=-\sum_{i=1}^n(\ln p_i+1)\delta_{ik}
--\lambda\sum_{i=1}^n\delta_{ik}\\
-&=\boxed{-(\ln p_k+1)-\lambda}.
+J[p+\epsilon\eta]
+&=\int_0^1(p+\epsilon\eta)^2\,dt\\
+&=J[p]+2\epsilon\int_0^1p\eta\,dt
++\epsilon^2\int_0^1\eta^2\,dt.
 \end{aligned}
-$
-
-여기서 $\delta_{ik}$는 $i=k$일 때만 1이고 나머지는 0인 Kronecker delta다. 따라서 **편미분은 전체 합에서 관심 있는 성분의 변화율만 추출**한다.
-
-연속적인 경우도 이와 같은 구조를 갖는다. 다만 $p(r)$는 확률질량이 아니라 확률밀도이므로, 이산화할 때 구간의 폭 $\Delta r$을 포함해야 한다.
-
-$
-J[p]=\int_a^b F(r,p(r))\,dr
-\approx J_\Delta(\boldsymbol p)
-=\sum_i F(r_i,p_i)\Delta r.
-$
+$$
 
 따라서
 
-$
-\frac{\partial J_\Delta}{\partial p_k}
-=F_p(r_k,p_k)\Delta r.
-$
+$$
+DJ[p](\eta)=\int_0^1 2p(t)\eta(t)\,dt.
+$$
 
-여기서 $\Delta r$로 나눈 값이 연속적인 변분 미분에 대응한다. 변분 미분을 단순히 이산 편미분의 극한이라고 부를 때 이 구간 폭을 빠뜨리지 않도록 주의하자.
+변분 미분의 정의와 비교하면
 
-### A.3 변분 미분의 정의: 함수에 작은 교란을 가한다
+$$
+\boxed{\frac{\delta J}{\delta p(t)}=2p(t).}
+$$
 
-일반적인 미분에서 $x+\epsilon$을 생각하듯, 함수 $p(r)$에 작은 교란을 가하자.
+**적분 기호와 미분 기호가 상쇄된 것이 아니다.** 1차 변분은 여전히 적분이지만, 변분 미분은 적분 내부에서 $\eta(t)$에 곱해지는 함수이기 때문에 적분 기호 없이 표현된다.
 
-$
-p_\epsilon(r)=p(r)+\epsilon\eta(r).
-$
+이산화로도 확인할 수 있다.
 
-$\eta(r)$는 함수의 모양을 어느 방향으로 변화시킬지를 나타내고, $\epsilon$은 변화의 크기를 결정하는 실수다. 양의 밀도에서 충분히 작은 $\epsilon$과 적절한 시험 함수(test function) $\eta$를 생각한다.
+$$
+J_N(\boldsymbol p)=\Delta t\sum_i p_i^2,
+\qquad
+\frac{\partial J_N}{\partial p_j}=2p_j\Delta t.
+$$
 
-먼저 $\epsilon$에 대한 일반적인 미분으로 방향미분(first variation)을 정의한다.
+격자에서의 편미분을 $\Delta t$로 나누면 연속적인 변분 미분 $2p(t_j)$에 대응한다. 형식적으로 Kronecker delta의 연속판인 Dirac delta를 사용하면
 
-$
-DJ[p](\eta)
-=\left.\frac{d}{d\epsilon}J[p+\epsilon\eta]\right|_{\epsilon=0}.
-$
+$$
+\frac{\delta p(t)}{\delta p(s)}=\delta(t-s),\qquad
+\frac{\delta J}{\delta p(s)}
+=\int_0^1 2p(t)\delta(t-s)dt=2p(s)
+$$
 
-이 방향미분이 모든 시험 함수 $\eta$에 대해 다음 형태로 표현된다면, 그 적분 안에서 $\eta(r)$에 곱해지는 함수가 변분 미분이다.
+로도 이해할 수 있다.
 
-$
+### A.7 왜 모든 방향의 1차 변화율이 0이어야 하는가?
+
+일변수 함수 $f(x)=x^2$는 $x=0$에서 극솟값을 갖는다. 작은 $\epsilon$에 대해 $f(\epsilon)-f(0)=\epsilon^2$이므로 변화량 자체는 0이 아니지만, **1차 변화율**은 0이다.
+
+다변수에서도 내부 극값 $\boldsymbol x^*$에서는
+
+$$
+\forall\boldsymbol v,\qquad
+\nabla f(\boldsymbol x^*)^\mathsf T\boldsymbol v=0
+\quad\Longrightarrow\quad
+\nabla f(\boldsymbol x^*)=\boldsymbol 0
+$$
+
+이다. 함수 공간에서도 같은 논리가 성립한다. 내부 극값 $p^*$를 통과하는 각 허용된 직선 경로 $p^*+\epsilon\eta$에 대해 실수 함수 $h_\eta(\epsilon)=J[p^*+\epsilon\eta]$는 $\epsilon=0$에서 극값을 갖는다. 따라서
+
+$$
+\forall\eta,\qquad
+h_\eta'(0)=\int_a^b g(t)\eta(t)\,dt=0.
+$$
+
+$g$가 연속이고 모든 매끄러운 내부 시험 함수를 허용한다면, 변분법의 기본 보조정리(fundamental lemma)에 의해 $g(t)=0$이다. 직관적으로 $g(t_0)>0$인 지점이 있다면 그 주변에서만 양수인 매끄러운 시험 함수를 선택해 적분을 양수로 만들 수 있으므로 모순이다. 음수인 경우도 마찬가지다. 국소적분 가능한 $g$에 대해서는 거의 모든 곳에서 0이라는 결론이 성립한다.
+
+만약 $\eta=g$가 허용되는 상황이라면 $\int g^2dt=0$으로 더 간단히 이해할 수 있다. 하지만 $g$가 경계조건이나 매끄러움 조건을 만족하지 않을 수 있으므로 일반적인 증명은 국소 시험 함수를 이용한다.
+
+$$
 \boxed{
-DJ[p](\eta)
-=\int_a^b\frac{\delta J}{\delta p(r)}\eta(r)\,dr
+f'(x^*)=0
+\quad\longrightarrow\quad
+\nabla f(\boldsymbol x^*)=0
+\quad\longrightarrow\quad
+\frac{\delta J}{\delta p^*(t)}=0.
 }
-$
+$$
 
-유한차원에서 방향미분이 $\nabla J(\boldsymbol p)\cdot\boldsymbol\eta$인 것과 비교해 보자.
+**그러므로 $\eta(t)$를 실제로 계산할 필요가 없다.** 모든 방향이라는 조건이 핵심이다. 단, $\int\eta\,dt=0$처럼 허용 방향이 제한되어 있으면 $g$ 자체가 0이라는 결론은 일반적으로 성립하지 않는다. 예를 들어 상수 $g=c$는 모든 평균 0인 방향과 직교한다. 이때는 라그랑주 승수 등으로 제약을 처리해야 한다.
 
-$
-\underbrace{\sum_i
-\frac{\partial J}{\partial p_i}\eta_i}_{\text{벡터의 내적}}
-\qquad\longleftrightarrow\qquad
-\underbrace{\int_a^b
-\frac{\delta J}{\delta p(r)}\eta(r)\,dr}_{\text{함수의 내적 형태}}.
-$
+또한 정상조건은 극값의 필요조건이지 충분조건이 아니다. 2차 변분 $\left.d^2J[p+\epsilon\eta]/d\epsilon^2\right|_0$, 볼록성 또는 다른 전역 부등식으로 최적성을 확인해야 한다.
 
-**방향미분은 숫자지만, 변분 미분은 각 $r$에서의 변화율을 담고 있는 함수다.**
+### A.8 Euler–Lagrange equation: 함수 최적화에서 미분방정식으로
 
-### A.4 Maximum entropy 문제에 직접 적용하기
+실제 공학에서는 함수값뿐 아니라 도함수에도 비용이 의존한다.
 
-앞의 라그랑주 범함수를 다시 쓰자. $r_{\max}>0$이고, 적분은 모두 $[0,r_{\max}]$에서 수행한다. 여기서는 계산의 편의를 위해 자연로그를 사용하므로 entropy의 단위는 nat이며, bit로 바꾸어도 최적 분포는 동일하다.
+$$
+J[p]=\int_a^b F(t,p(t),p'(t))\,dt.
+$$
 
-$
-\mathcal L[p,\lambda]
-=-\int p(r)\ln p(r)\,dr
--\lambda\left(\int p(r)\,dr-1\right).
-$
+교란을 대입하고 연쇄법칙을 적용하면
 
-**Step 1.** $p+\epsilon\eta$를 대입하고 $\lambda$는 고정한다.
+$$
+DJ[p](\eta)=\int_a^b\left(F_p\eta+F_{p'}\eta'\right)dt.
+$$
 
-$
-\begin{aligned}
-\mathcal L[p+\epsilon\eta,\lambda]
-={}&-\int(p+\epsilon\eta)\ln(p+\epsilon\eta)\,dr\\
-&-\lambda\left(\int(p+\epsilon\eta)\,dr-1\right).
-\end{aligned}
-$
+두 번째 항에 부분적분을 적용하면
 
-**Step 2.** 연쇄법칙을 적용한다.
+$$
+DJ[p](\eta)=
+[F_{p'}\eta]_a^b+
+\int_a^b\left(F_p-\frac{d}{dt}F_{p'}\right)\eta\,dt.
+$$
 
-$
-\begin{aligned}
-\frac{d}{d\epsilon}
-\big[(p+\epsilon\eta)\ln(p+\epsilon\eta)\big]
-&=\eta\ln(p+\epsilon\eta)
-+(p+\epsilon\eta)\frac{\eta}{p+\epsilon\eta}\\
-&=\eta\big[\ln(p+\epsilon\eta)+1\big].
-\end{aligned}
-$
+양 끝점이 고정된 경우 $\eta(a)=\eta(b)=0$이므로 경계항이 사라진다. 따라서
 
-적분과 미분을 교환할 수 있는 조건에서 $\epsilon=0$을 대입하면
-
-$
+$$
 \boxed{
-D_p\mathcal L[p,\lambda](\eta)
-=\int_0^{r_{\max}}
-\big[-(\ln p(r)+1)-\lambda\big]\eta(r)\,dr.
+\frac{\delta J}{\delta p(t)}
+=\frac{\partial F}{\partial p}
+-\frac{d}{dt}\frac{\partial F}{\partial p'}.
 }
-$
+$$
 
-**Step 3.** 변분 미분의 정의와 비교한다.
+내부 정상점에서는 이 값이 0이 되어 Euler–Lagrange equation을 얻는다. 끝점이 자유로운 경우에는 경계항을 별도로 고려하여 natural boundary condition을 얻을 수 있다. 이 공식은 충분히 매끄러운 함수에 대한 것이며, 약한 미분과 weak form으로도 확장된다.
 
-$
-\int_0^{r_{\max}}
-\frac{\delta\mathcal L}{\delta p(r)}\eta(r)\,dr
-=
-\int_0^{r_{\max}}
-\big[-(\ln p(r)+1)-\lambda\big]\eta(r)\,dr.
-$
+### A.9 응용 1 — Chapter 4의 maximum entropy 직접 유도
 
-임의의 시험 함수 $\eta(r)$에 대해 이 관계가 성립하므로
+이제 본문 4.1절의 문제로 돌아가자. 뉴런의 반응 $r\in[0,R]$, $R=r_{\max}>0$에서
 
-$
-\boxed{
+$$
+\max_p H[p]=-\int_0^R p(r)\ln p(r)\,dr,\qquad
+\int_0^R p(r)dr=1,\quad p(r)\geq0.
+$$
+
+정규화에 대한 라그랑주 승수 $\lambda$를 도입한다.
+
+$$
+\mathcal L[p,\lambda]=-\int_0^R p\ln p\,dr
+-\lambda\left(\int_0^R p\,dr-1\right).
+$$
+
+양의 밀도 주변에서 $p_\epsilon=p+\epsilon\eta$를 대입하고 $\epsilon$에 대해 미분하면
+
+$$
+\begin{aligned}
+\left.\frac{d}{d\epsilon}\mathcal L[p_\epsilon,\lambda]\right|_0
+&=-\int_0^R(\ln p+1)\eta\,dr
+-\lambda\int_0^R\eta\,dr\\
+&=\int_0^R[-(\ln p+1)-\lambda]\eta\,dr.
+\end{aligned}
+$$
+
+라그랑주 승수로 등식 제약을 처리하였으므로 내부에서 임의의 시험 함수에 대해 정상조건을 적용한다.
+
+$$
 \frac{\delta\mathcal L}{\delta p(r)}
-=-(\ln p(r)+1)-\lambda
-}
-$
+=-(\ln p(r)+1)-\lambda=0.
+$$
 
-이다.
+따라서 $p(r)=e^{-1-\lambda}$는 $r$에 무관한 상수이고, $\partial\mathcal L/\partial\lambda=0$ 즉 정규화 조건에서
 
-**왜 적분 기호가 사라졌는가?** 적분과 미분이 서로 상쇄된 것이 아니다. 방향미분을 계산한 결과에는 여전히 적분 기호가 있다. 변분 미분은 그 적분 안에서 시험 함수 $\eta(r)$에 곱해지는 계수로 정의되므로, 최종 결과에는 적분 기호가 남지 않는다.
+$$
+1=Re^{-1-\lambda}
+\quad\Longrightarrow\quad
+\boxed{p(r)=\frac1R.}
+$$
 
-### A.5 왜 모든 $r$에서 변분 미분을 0으로 놓을까?
+전역 최댓값인지도 확인할 수 있다. 균일밀도 $q(r)=1/R$에 대해 앞의 KL divergence 부록을 이용하면
 
-정규화 조건은 라그랑주 승수로 처리했으므로, 양의 밀도인 내부 정상점에서는 임의의 시험 함수에 대해
+$$
+D_{\mathrm{KL}}(p\Vert q)
+=\int_0^R p\ln\frac{p}{q}\,dr
+=-H[p]+\ln R\geq0.
+$$
 
-$
-D_p\mathcal L[p,\lambda](\eta)=0
-$
+따라서 $H[p]\leq\ln R$이며, 등호는 거의 모든 곳에서 $p=q$일 때 성립한다. 자연로그를 사용했으므로 단위는 nats이고, bits로 나타내려면 $\ln 2$로 나눈다.
 
-이어야 한다. 즉,
+여기서 주의할 점은 $I(S;R)=H(R)-H(R\mid S)$이므로 response entropy를 최대화한다고 항상 mutual information까지 최대화되는 것은 아니라는 것이다. 본문에서와 같이 noise entropy가 무시할 만큼 작거나 비교하는 인코딩 사이에서 일정하다고 가정할 때 이 최적화가 정당화된다. 실제 신경계의 평균 firing rate나 대사 비용 등의 추가 제약은 최적 분포를 바꿀 수 있다.
 
-$
-\int_0^{r_{\max}}g(r)\eta(r)\,dr=0,
-\qquad g(r)=-(\ln p(r)+1)-\lambda.
-$
+예를 들어 $r\geq0$에서 평균 $\mu>0$만 추가로 고정하고 위쪽 경계가 없다면 지수분포 $p(r)=\mu^{-1}e^{-r/\mu}$가, 실수 전체에서 평균과 양의 분산을 고정하면 Gaussian 분포가 maximum entropy 해가 된다.
 
-만약 연속인 $g$가 어떤 점에서 양수라면, 그 주변에서만 양수인 $\eta$를 택해 적분을 양수로 만들 수 있다. 음수인 경우도 마찬가지다.
+### A.10 응용 2 — 최단 경로와 고전역학
 
-따라서 모든 매끄러운 시험 함수에 대해 위 적분이 0이라면 $g(r)=0$이어야 한다(일반적인 국소적분가능 함수의 경우 거의 모든 곳에서). 이것이 **변분법의 기본 보조정리(Fundamental lemma of calculus of variations)**다.
+두 점을 잇는 그래프 $y(x)$의 길이는
 
-$
-\begin{aligned}
--(\ln p(r)+1)-\lambda&=0,\\
-p(r)&=e^{-1-\lambda}=C.
-\end{aligned}
-$
+$$
+J[y]=\int_a^b\sqrt{1+y'(x)^2}\,dx.
+$$
 
-$\lambda$에 대한 정상조건은 원래의 정규화 제약이다.
+Euler–Lagrange equation으로부터
 
-$
-\frac{\partial\mathcal L}{\partial\lambda}
-=-\left(\int_0^{r_{\max}}p(r)\,dr-1\right)=0.
-$
+$$
+\frac{d}{dx}\frac{y'}{\sqrt{1+y'^2}}=0
+\quad\Longrightarrow\quad y'=C
+\quad\Longrightarrow\quad y=Ax+B.
+$$
 
-따라서 $Cr_{\max}=1$이고
+즉 최단 경로는 직선이다. 실제 전역 최소임은 곡선의 길이가 두 끝점의 직선거리 이상이라는 사실로 확인된다.
 
-$
-\boxed{p(r)=\frac1{r_{\max}}}
-$
+용수철의 운동에서는 작용
 
-를 얻는다.
+$$
+S[q]=\int_{t_0}^{t_1}\left(\frac12m\dot q^2-\frac12kq^2\right)dt
+$$
 
-### A.6 이것이 실제로 전역 최댓값인가?
+을 정상화한다. Euler–Lagrange equation을 적용하면 $-kq-m\ddot q=0$, 즉
 
-변분 미분을 0으로 놓는 것은 정상점을 찾는 과정이다. 정상점이 반드시 최대라는 보장은 없으므로, 별도로 확인할 필요가 있다.
+$$
+\boxed{m\ddot q+kq=0}
+$$
 
-균일밀도 $u(r)=1/r_{\max}$에 대해, 앞의 KL divergence 부록을 연속분포와 자연로그로 확장하면
+을 얻는다. 물리 법칙을 처음부터 미분방정식으로 가정하는 대신 변분 원리에서 유도할 수 있다. 작용은 항상 최소일 필요는 없으며 stationary action이라는 표현이 더 정확하다.
 
-$
-\begin{aligned}
-D_{\mathrm{KL}}(p\|u)
-&=\int_0^{r_{\max}}p(r)
-\ln\frac{p(r)}{u(r)}\,dr\\
-&=\ln r_{\max}-H[p]\ge0.
-\end{aligned}
-$
+### A.11 응용 3 — PDE와 FEM: 무한차원 문제를 선형대수로
 
-따라서 모든 허용된 확률밀도에 대해
+영역 $\Omega$에서 에너지 범함수를 정의하자.
 
-$
-\boxed{H[p]\le\ln r_{\max}}
-$
+$$
+J[u]=\int_\Omega\left(\frac12|\nabla u|^2-fu\right)dx.
+$$
 
-이고, 등호는 $p=u$일 때(거의 모든 곳에서) 성립한다. 즉, 식 (4.22)의 균일분포는 단순한 정상점이 아니라 유일한 전역 최적 밀도다.
+고정된 Dirichlet 경계에서 $\eta=0$으로 두면
 
-이는 **response entropy**에 대한 결과다. Noise entropy가 모델에 따라 변하거나 평균 발화율 같은 추가 제약이 존재하면 mutual information의 최적 분포는 달라질 수 있다.
+$$
+DJ[u](\eta)=\int_\Omega(\nabla u\cdot\nabla\eta-f\eta)dx
+=\int_\Omega(-\Delta u-f)\eta\,dx.
+$$
 
-### A.7 일반화: Euler–Lagrange equation
+따라서 $\delta J/\delta u=-\Delta u-f$이고 정상조건은 Poisson equation $-\Delta u=f$이다. 부분적분 전의 형태
 
-함수의 값뿐 아니라 도함수에도 의존하는 범함수를 생각하자.
+$$
+\int_\Omega\nabla u\cdot\nabla\eta\,dx
+=\int_\Omega f\eta\,dx\qquad(\forall\eta)
+$$
 
-$
-J[y]=\int_a^b F(x,y(x),y'(x))\,dx.
-$
+가 weak form이다. 이는 2차 미분을 직접 계산할 필요가 없어 FEM에 특히 유용하다.
 
-$y_\epsilon=y+\epsilon\eta$를 대입해 미분하면
+예를 들어 동차 Dirichlet 조건에서 $u_N=\sum_i c_i\phi_i$로 근사하고 $\eta=\phi_j$를 대입하면
 
-$
-\begin{aligned}
-DJ[y](\eta)
-&=\int_a^b\left(
-\frac{\partial F}{\partial y}\eta+
-\frac{\partial F}{\partial y'}\eta'
-\right)\,dx\\
-&=\left[\frac{\partial F}{\partial y'}\eta\right]_a^b
-+\int_a^b\left(
-\frac{\partial F}{\partial y}
--\frac{d}{dx}\frac{\partial F}{\partial y'}
-\right)\eta\,dx.
-\end{aligned}
-$
+$$
+K\boldsymbol c=\boldsymbol b,\qquad
+K_{ji}=\int_\Omega\nabla\phi_j\cdot\nabla\phi_i\,dx,\qquad
+b_j=\int_\Omega f\phi_j\,dx.
+$$
 
-두 번째 줄은 부분적분의 결과다. 양 끝점이 고정되어 $\eta(a)=\eta(b)=0$인 경우처럼 경계항이 사라지는 조건에서는
+이제 함수 공간의 최적화 문제가 컴퓨터에서 풀 수 있는 선형연립방정식이 된다. 다항식 기저에 관한 A.2의 발상이 실제 수치해석으로 이어지는 지점이다.
 
-$
-\boxed{
-\frac{\delta J}{\delta y(x)}
-=\frac{\partial F}{\partial y}
--\frac{d}{dx}\frac{\partial F}{\partial y'}
-}
-$
+### A.12 응용 4 — Gradient flow와 최적 제어
 
-이고, 이를 0으로 놓은 것이 Euler–Lagrange equation이다.
+머신러닝의 gradient descent를 함수 공간에 적용하면, 적절한 $L^2$ gradient와 제약 처리 아래에서
 
-이번 entropy 문제에서는 $F(r,p,p')=-p\ln p-\lambda p$가 $p'$에 의존하지 않으므로 두 번째 항이 0이다. 따라서 피적분함수를 $p$에 대해 편미분하는 것만으로 동일한 결과를 얻는다.
+$$
+u_{k+1}(t)=u_k(t)-\alpha\frac{\delta J}{\delta u_k(t)}
+$$
 
-| 구분 | 유한차원 최적화 | 함수 공간에서의 최적화 |
+로 쓸 수 있다. 연속 최적화 시간 $\tau$를 도입하면 gradient flow $\partial_\tau u=-\delta J/\delta u$를 얻는다. 예를 들어
+
+$$
+J[u]=\frac12\int_a^b u_x^2\,dx
+\quad\Longrightarrow\quad
+\frac{\delta J}{\delta u}=-u_{xx}
+\quad\Longrightarrow\quad
+\boxed{\partial_\tau u=u_{xx}}.
+$$
+
+이것은 열 방정식이다. 적절한 경계조건에서
+
+$$
+\frac{dJ}{d\tau}
+=-\int_a^b\left|\frac{\delta J}{\delta u}\right|^2dx\leq0
+$$
+
+이므로 함수의 기울기 에너지는 시간이 흐르면서 감소한다. 수치적인 gradient descent에서는 안정성을 위한 학습률 제한 등이 필요하다.
+
+최적 제어에서는 상태 $x(t)$가 $\dot x=f(x,u,t)$를 만족할 때
+
+$$
+J[u]=\Phi(x(T))+\int_0^T L(x,u,t)\,dt
+$$
+
+를 최소화한다. 동역학 제약을 시간에 따른 라그랑주 승수 $\lambda(t)$로 처리하고 Hamiltonian $\mathcal H=L+\lambda^\mathsf T f$를 도입하면, 매끄러운 내부 정상해에 대한 필요조건은
+
+$$
+\dot x=\mathcal H_\lambda,\qquad
+\dot\lambda=-\mathcal H_x,\qquad
+0=\mathcal H_u.
+$$
+
+초기 상태가 고정되고 최종 상태가 자유로우며 별도의 최종 제약이 없다면 $\lambda(T)=\nabla\Phi(x(T))$이다. 입력 제약이 있으면 허용된 입력에 대한 Hamiltonian 최소화 조건을 고려한다. 이는 Pontryagin 원리와 연결된다.
+
+### A.13 정리: 공학자가 기억할 세 가지
+
+| 구분 | 유한차원 최적화 | 함수 공간의 최적화 |
 | --- | --- | --- |
-| 최적화 대상 | 벡터 $\boldsymbol p$ | 함수 $p(r)$ |
-| 목적함수 | $\sum_i f(p_i)$ | $\int f(p(r))\,dr$ |
-| 변화 방향 | 벡터 $\boldsymbol\eta$ | 함수 $\eta(r)$ |
-| 미분 | $\partial J/\partial p_i$ | $\delta J/\delta p(r)$ |
-| 정상조건 | 모든 성분의 편미분이 0 | 변분 미분이 거의 모든 곳에서 0 |
+| 최적화 대상 | 벡터 $\boldsymbol p$ | 함수 $p(t)$ |
+| 목적함수 | $J(\boldsymbol p)$ | $J[p]$ |
+| 변화 방향 | 벡터 $\boldsymbol v$ | 함수 $\eta(t)$ |
+| 1차 변화율 | $\nabla J^\mathsf T\boldsymbol v$ | $\int (\delta J/\delta p)\eta\,dt$ |
+| 내부 정상조건 | $\nabla J=0$ | $\delta J/\delta p=0$ (충분한 방향 허용 시) |
+| 2차 변화 | Hessian | second variation |
 
-**핵심:** 변분법은 편미분과 gradient를 함수 공간으로 확장하는 방법이다. 단, 피적분함수를 바로 미분하는 간단한 규칙은 도함수에 의존하지 않는 이번 문제의 특수한 경우임을 기억하자.
+**첫째**, 범함수는 함수 전체를 평가하는 스칼라값 사상이다.
+
+**둘째**, 변분 미분은 함수의 모양을 바꿨을 때의 1차 변화율을 표현하는 gradient와 같은 역할을 한다. 적분 자체가 사라지는 것이 아니라 1차 변분의 피적분 계수를 추출하는 것이다.
+
+**셋째**, 임의의 허용 방향 $\eta$에서 1차 변화율이 0이라는 조건을 통해 미분방정식을 얻는다. $\eta$는 최적화할 대상이 아니라 방향을 검사하기 위한 도구다.
+
+결국 변분법은 새로운 극값 원리를 발명한 것이 아니라, 기존 미적분학의 최적화 원리를 함수 공간으로 확장한 것이다.
+
+**추가 참고 자료**
+
+- Gilbert Strang, MIT OCW 18.086, [Lecture 23: Calculus of Variations / Weak Form](https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/resources/lecture-23-calculus-of-variations-weak-form/) — 변분법, weak form, FEM의 연결.
+- UCL MATH0043, [Calculus of Variations](https://www.homepages.ucl.ac.uk/~ucahmto/latex_html/pandoc_chapter2.html) — 시험 함수, 기본 보조정리, Euler–Lagrange 유도.
+- MIT 6.441, [Information Theory lecture notes](https://people.seas.harvard.edu/~madhusudan/MIT/ST06/scribe/all.pdf) — differential entropy와 maximum entropy.
+
+이 글은 공학적 계산과 직관을 중심으로 작성하였다. Fréchet 미분, Sobolev 공간, 해의 존재성과 정칙성에 관한 일반 이론은 다루지 않는다.
 
 ---
 
