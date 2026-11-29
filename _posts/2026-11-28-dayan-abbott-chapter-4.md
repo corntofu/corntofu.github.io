@@ -287,10 +287,12 @@ $$
 
 변분을 취하면
 
-$$
+$
 \frac{\delta\mathcal L}{\delta p(r)}
 =-(\ln p(r)+1)-\lambda=0.
-$$
+$
+
+여기서 적분 기호가 사라지는 이유와 변분 미분의 정의는 [추가 부록: 변분 미분](#functional-derivative)에서 자세히 유도한다.
 
 따라서 $\ln p(r)$가 상수이므로 $p(r)$는 균일하다.
 
@@ -747,6 +749,296 @@ $$
 $$
 
 라는 성질이 바로 따라온다.
+
+---
+
+## 10-A. 추가 부록: 변분 미분(Functional derivative) — 적분 기호는 왜 사라질까? {#functional-derivative}
+
+이 절은 원문의 부록이 아니라, 앞의 **식 (4.22)의 maximum entropy 유도**를 이해하기 위한 수학적 보충이다. 핵심은 일반적인 편미분을 무한차원의 함수 공간으로 확장하는 데 있다.
+
+### A.1 Function과 functional의 차이
+
+일반 함수 $f(x)$는 숫자를 입력받아 숫자를 반환하지만, 범함수(functional) $J[p]$는 **함수 전체를 입력받아 하나의 숫자를 반환**한다.
+
+$
+f:\mathbb R\to\mathbb R,\qquad
+J:p(\cdot)\mapsto\mathbb R.
+$
+
+예를 들어 response entropy는 확률밀도함수 $p(r)$의 범함수다.
+
+$
+H[p]=-\int_0^{r_{\max}}p(r)\ln p(r)\,dr.
+$
+
+우리는 하나의 숫자 $r$을 변화시키는 것이 아니라, 확률밀도함수 $p(r)$의 **모양 전체**를 변화시켜 entropy를 최대화하고 싶다. 이때 사용하는 것이 변분 미분 $\delta H/\delta p(r)$이다.
+
+### A.2 이산적인 경우: 왜 합 기호가 사라지는가?
+
+먼저 $n$개의 이산적인 반응에 대한 확률벡터 $\boldsymbol p=(p_1,\ldots,p_n)$를 생각하자.
+
+$
+H(\boldsymbol p)=-\sum_{i=1}^np_i\ln p_i,
+\qquad \sum_{i=1}^np_i=1.
+$
+
+라그랑주 승수 $\lambda$를 도입하면
+
+$
+\mathcal L(\boldsymbol p,\lambda)
+=-\sum_{i=1}^np_i\ln p_i
+-\lambda\left(\sum_{i=1}^np_i-1\right).
+$
+
+특정 성분 $p_k$에 대해 편미분한다. 이때 $p_i$들은 라그랑주 범함수에서 독립적인 변수로 취급한다.
+
+$
+\begin{aligned}
+\frac{\partial\mathcal L}{\partial p_k}
+&=-\sum_{i=1}^n(\ln p_i+1)\frac{\partial p_i}{\partial p_k}
+-\lambda\sum_{i=1}^n\frac{\partial p_i}{\partial p_k}\\
+&=-\sum_{i=1}^n(\ln p_i+1)\delta_{ik}
+-\lambda\sum_{i=1}^n\delta_{ik}\\
+&=\boxed{-(\ln p_k+1)-\lambda}.
+\end{aligned}
+$
+
+여기서 $\delta_{ik}$는 $i=k$일 때만 1이고 나머지는 0인 Kronecker delta다. 따라서 **편미분은 전체 합에서 관심 있는 성분의 변화율만 추출**한다.
+
+연속적인 경우도 이와 같은 구조를 갖는다. 다만 $p(r)$는 확률질량이 아니라 확률밀도이므로, 이산화할 때 구간의 폭 $\Delta r$을 포함해야 한다.
+
+$
+J[p]=\int_a^b F(r,p(r))\,dr
+\approx J_\Delta(\boldsymbol p)
+=\sum_i F(r_i,p_i)\Delta r.
+$
+
+따라서
+
+$
+\frac{\partial J_\Delta}{\partial p_k}
+=F_p(r_k,p_k)\Delta r.
+$
+
+여기서 $\Delta r$로 나눈 값이 연속적인 변분 미분에 대응한다. 변분 미분을 단순히 이산 편미분의 극한이라고 부를 때 이 구간 폭을 빠뜨리지 않도록 주의하자.
+
+### A.3 변분 미분의 정의: 함수에 작은 교란을 가한다
+
+일반적인 미분에서 $x+\epsilon$을 생각하듯, 함수 $p(r)$에 작은 교란을 가하자.
+
+$
+p_\epsilon(r)=p(r)+\epsilon\eta(r).
+$
+
+$\eta(r)$는 함수의 모양을 어느 방향으로 변화시킬지를 나타내고, $\epsilon$은 변화의 크기를 결정하는 실수다. 양의 밀도에서 충분히 작은 $\epsilon$과 적절한 시험 함수(test function) $\eta$를 생각한다.
+
+먼저 $\epsilon$에 대한 일반적인 미분으로 방향미분(first variation)을 정의한다.
+
+$
+DJ[p](\eta)
+=\left.\frac{d}{d\epsilon}J[p+\epsilon\eta]\right|_{\epsilon=0}.
+$
+
+이 방향미분이 모든 시험 함수 $\eta$에 대해 다음 형태로 표현된다면, 그 적분 안에서 $\eta(r)$에 곱해지는 함수가 변분 미분이다.
+
+$
+\boxed{
+DJ[p](\eta)
+=\int_a^b\frac{\delta J}{\delta p(r)}\eta(r)\,dr
+}
+$
+
+유한차원에서 방향미분이 $\nabla J(\boldsymbol p)\cdot\boldsymbol\eta$인 것과 비교해 보자.
+
+$
+\underbrace{\sum_i
+\frac{\partial J}{\partial p_i}\eta_i}_{\text{벡터의 내적}}
+\qquad\longleftrightarrow\qquad
+\underbrace{\int_a^b
+\frac{\delta J}{\delta p(r)}\eta(r)\,dr}_{\text{함수의 내적 형태}}.
+$
+
+**방향미분은 숫자지만, 변분 미분은 각 $r$에서의 변화율을 담고 있는 함수다.**
+
+### A.4 Maximum entropy 문제에 직접 적용하기
+
+앞의 라그랑주 범함수를 다시 쓰자. $r_{\max}>0$이고, 적분은 모두 $[0,r_{\max}]$에서 수행한다. 여기서는 계산의 편의를 위해 자연로그를 사용하므로 entropy의 단위는 nat이며, bit로 바꾸어도 최적 분포는 동일하다.
+
+$
+\mathcal L[p,\lambda]
+=-\int p(r)\ln p(r)\,dr
+-\lambda\left(\int p(r)\,dr-1\right).
+$
+
+**Step 1.** $p+\epsilon\eta$를 대입하고 $\lambda$는 고정한다.
+
+$
+\begin{aligned}
+\mathcal L[p+\epsilon\eta,\lambda]
+={}&-\int(p+\epsilon\eta)\ln(p+\epsilon\eta)\,dr\\
+&-\lambda\left(\int(p+\epsilon\eta)\,dr-1\right).
+\end{aligned}
+$
+
+**Step 2.** 연쇄법칙을 적용한다.
+
+$
+\begin{aligned}
+\frac{d}{d\epsilon}
+\big[(p+\epsilon\eta)\ln(p+\epsilon\eta)\big]
+&=\eta\ln(p+\epsilon\eta)
++(p+\epsilon\eta)\frac{\eta}{p+\epsilon\eta}\\
+&=\eta\big[\ln(p+\epsilon\eta)+1\big].
+\end{aligned}
+$
+
+적분과 미분을 교환할 수 있는 조건에서 $\epsilon=0$을 대입하면
+
+$
+\boxed{
+D_p\mathcal L[p,\lambda](\eta)
+=\int_0^{r_{\max}}
+\big[-(\ln p(r)+1)-\lambda\big]\eta(r)\,dr.
+}
+$
+
+**Step 3.** 변분 미분의 정의와 비교한다.
+
+$
+\int_0^{r_{\max}}
+\frac{\delta\mathcal L}{\delta p(r)}\eta(r)\,dr
+=
+\int_0^{r_{\max}}
+\big[-(\ln p(r)+1)-\lambda\big]\eta(r)\,dr.
+$
+
+임의의 시험 함수 $\eta(r)$에 대해 이 관계가 성립하므로
+
+$
+\boxed{
+\frac{\delta\mathcal L}{\delta p(r)}
+=-(\ln p(r)+1)-\lambda
+}
+$
+
+이다.
+
+**왜 적분 기호가 사라졌는가?** 적분과 미분이 서로 상쇄된 것이 아니다. 방향미분을 계산한 결과에는 여전히 적분 기호가 있다. 변분 미분은 그 적분 안에서 시험 함수 $\eta(r)$에 곱해지는 계수로 정의되므로, 최종 결과에는 적분 기호가 남지 않는다.
+
+### A.5 왜 모든 $r$에서 변분 미분을 0으로 놓을까?
+
+정규화 조건은 라그랑주 승수로 처리했으므로, 양의 밀도인 내부 정상점에서는 임의의 시험 함수에 대해
+
+$
+D_p\mathcal L[p,\lambda](\eta)=0
+$
+
+이어야 한다. 즉,
+
+$
+\int_0^{r_{\max}}g(r)\eta(r)\,dr=0,
+\qquad g(r)=-(\ln p(r)+1)-\lambda.
+$
+
+만약 연속인 $g$가 어떤 점에서 양수라면, 그 주변에서만 양수인 $\eta$를 택해 적분을 양수로 만들 수 있다. 음수인 경우도 마찬가지다.
+
+따라서 모든 매끄러운 시험 함수에 대해 위 적분이 0이라면 $g(r)=0$이어야 한다(일반적인 국소적분가능 함수의 경우 거의 모든 곳에서). 이것이 **변분법의 기본 보조정리(Fundamental lemma of calculus of variations)**다.
+
+$
+\begin{aligned}
+-(\ln p(r)+1)-\lambda&=0,\\
+p(r)&=e^{-1-\lambda}=C.
+\end{aligned}
+$
+
+$\lambda$에 대한 정상조건은 원래의 정규화 제약이다.
+
+$
+\frac{\partial\mathcal L}{\partial\lambda}
+=-\left(\int_0^{r_{\max}}p(r)\,dr-1\right)=0.
+$
+
+따라서 $Cr_{\max}=1$이고
+
+$
+\boxed{p(r)=\frac1{r_{\max}}}
+$
+
+를 얻는다.
+
+### A.6 이것이 실제로 전역 최댓값인가?
+
+변분 미분을 0으로 놓는 것은 정상점을 찾는 과정이다. 정상점이 반드시 최대라는 보장은 없으므로, 별도로 확인할 필요가 있다.
+
+균일밀도 $u(r)=1/r_{\max}$에 대해, 앞의 KL divergence 부록을 연속분포와 자연로그로 확장하면
+
+$
+\begin{aligned}
+D_{\mathrm{KL}}(p\|u)
+&=\int_0^{r_{\max}}p(r)
+\ln\frac{p(r)}{u(r)}\,dr\\
+&=\ln r_{\max}-H[p]\ge0.
+\end{aligned}
+$
+
+따라서 모든 허용된 확률밀도에 대해
+
+$
+\boxed{H[p]\le\ln r_{\max}}
+$
+
+이고, 등호는 $p=u$일 때(거의 모든 곳에서) 성립한다. 즉, 식 (4.22)의 균일분포는 단순한 정상점이 아니라 유일한 전역 최적 밀도다.
+
+이는 **response entropy**에 대한 결과다. Noise entropy가 모델에 따라 변하거나 평균 발화율 같은 추가 제약이 존재하면 mutual information의 최적 분포는 달라질 수 있다.
+
+### A.7 일반화: Euler–Lagrange equation
+
+함수의 값뿐 아니라 도함수에도 의존하는 범함수를 생각하자.
+
+$
+J[y]=\int_a^b F(x,y(x),y'(x))\,dx.
+$
+
+$y_\epsilon=y+\epsilon\eta$를 대입해 미분하면
+
+$
+\begin{aligned}
+DJ[y](\eta)
+&=\int_a^b\left(
+\frac{\partial F}{\partial y}\eta+
+\frac{\partial F}{\partial y'}\eta'
+\right)\,dx\\
+&=\left[\frac{\partial F}{\partial y'}\eta\right]_a^b
++\int_a^b\left(
+\frac{\partial F}{\partial y}
+-\frac{d}{dx}\frac{\partial F}{\partial y'}
+\right)\eta\,dx.
+\end{aligned}
+$
+
+두 번째 줄은 부분적분의 결과다. 양 끝점이 고정되어 $\eta(a)=\eta(b)=0$인 경우처럼 경계항이 사라지는 조건에서는
+
+$
+\boxed{
+\frac{\delta J}{\delta y(x)}
+=\frac{\partial F}{\partial y}
+-\frac{d}{dx}\frac{\partial F}{\partial y'}
+}
+$
+
+이고, 이를 0으로 놓은 것이 Euler–Lagrange equation이다.
+
+이번 entropy 문제에서는 $F(r,p,p')=-p\ln p-\lambda p$가 $p'$에 의존하지 않으므로 두 번째 항이 0이다. 따라서 피적분함수를 $p$에 대해 편미분하는 것만으로 동일한 결과를 얻는다.
+
+| 구분 | 유한차원 최적화 | 함수 공간에서의 최적화 |
+| --- | --- | --- |
+| 최적화 대상 | 벡터 $\boldsymbol p$ | 함수 $p(r)$ |
+| 목적함수 | $\sum_i f(p_i)$ | $\int f(p(r))\,dr$ |
+| 변화 방향 | 벡터 $\boldsymbol\eta$ | 함수 $\eta(r)$ |
+| 미분 | $\partial J/\partial p_i$ | $\delta J/\delta p(r)$ |
+| 정상조건 | 모든 성분의 편미분이 0 | 변분 미분이 거의 모든 곳에서 0 |
+
+**핵심:** 변분법은 편미분과 gradient를 함수 공간으로 확장하는 방법이다. 단, 피적분함수를 바로 미분하는 간단한 규칙은 도함수에 의존하지 않는 이번 문제의 특수한 경우임을 기억하자.
 
 ---
 
