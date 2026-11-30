@@ -53,7 +53,7 @@ $$
 =\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2
 $$
 
-이므로 기댓값은 $$(n-1)\sigma^2$$이다. 따라서 $$E[S^2]=\sigma^2$$이다. 분모가 $$n$$인 분산 추정량은 편향이 있지만, 뒤에서 볼 것처럼 일치추정량일 수 있다.
+이므로 기댓값은 $$(n-1)\sigma^2$$이다. 따라서 $$E[S^2]=\sigma^2$$이다. 분모가 $n$인 분산 추정량의 기댓값은 $(n-1)\sigma^2/n$이다(교재 p. 229의 오기는 공식 정오표에서 수정되었다). 따라서 편향이 있지만, 뒤에서 볼 것처럼 일치추정량일 수 있다.
 
 ---
 
@@ -64,7 +64,7 @@ $$
 
 ---
 
-## 4.2. Confidence Interval (신뢰구간)
+## 4.2. Confidence Intervals (신뢰구간)
 
 **Definition.** 통계량 $$L(\mathbf X),U(\mathbf X)$$가
 
@@ -110,7 +110,7 @@ $$
 ---
 
 
-### 4.2.1–4.2.2. Difference in Means and Proportions
+### 4.2.1. Confidence Intervals for Difference in Means
 
 독립 정규 표본에서 공통 분산을 가정하면 $S_p^2=[(n_1-1)S_1^2+(n_2-1)S_2^2]/(n_1+n_2-2)$이고 평균차 신뢰구간은
 
@@ -118,7 +118,9 @@ $
 \bar X-\bar Y\pm t_{n_1+n_2-2,1-\alpha/2} S_p\sqrt{1/n_1+1/n_2}.
 $
 
-등분산을 가정하지 않을 때에는 Welch 근사를 사용할 수 있다. 독립 이항 표본의 비율차는 큰 표본에서
+등분산을 가정하지 않을 때에는 Welch 근사를 사용할 수 있다. ### 4.2.2. Confidence Interval for Difference in Proportions
+
+독립 이항 표본의 비율차는 큰 표본에서
 
 $
 \hat p_1-\hat p_2\pm z_{1-\alpha/2}
@@ -225,7 +227,9 @@ $$
 
 ---
 
-## 4.6. Additional Comments: p-value
+## 4.6. Additional Comments About Statistical Tests
+
+### 4.6.1. Observed Significance Level, p-value
 
 p-value는 귀무가설 아래에서 관측된 검정통계량과 같거나 더 극단적인 결과를 얻을 확률이다(극단성은 대립가설에 따라 정한다).
 
@@ -241,7 +245,7 @@ $$
 
 ---
 
-## 4.7. Chi-square Test
+## 4.7. Chi-Square Tests
 
 독립인 표준정규변수 $$Z_1,\ldots,Z_\nu$$의 제곱합
 
@@ -271,6 +275,18 @@ $$
 CLT에 의해 괄호 안은 표준정규분포로, 제곱은 자유도 1인 카이제곱분포로 수렴한다.
 
 예를 들어 공정한 동전을 100번 던져 앞면 60번, 뒷면 40번이 나오면 $$Q=4$$이고 점근적 p-value는 약 0.0455이다. 기대도수가 너무 작을 때는 카이제곱 근사 대신 정확검정이나 시뮬레이션을 고려한다.
+
+---
+
+### 4.7.2. Independence in Contingency Tables
+
+두 범주형 변수의 분할표에서 관측도수 $O_{ij}$와 행·열 합계 $O_{i\cdot},O_{\cdot j}$를 생각하자. 독립성 가설 아래의 추정 기대도수는 $E_{ij}=O_{i\cdot}O_{\cdot j}/n$이며
+
+$
+Q=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\overset D\longrightarrow \chi^2_{(r-1)(c-1)}
+$
+
+이다. 모든 셀의 참확률이 양수이고 표본 크기가 충분히 크다는 정칙 조건에서 성립한다.
 
 ---
 
