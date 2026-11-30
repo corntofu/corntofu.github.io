@@ -538,7 +538,7 @@ CRLB는 정칙모형에서 분산의 하한을 제시한다. Rao–Blackwell과 
 
 Chapter 4에서 시작한 통계적 추론의 기본 문제는 Chapter 5의 점근이론, Chapter 6의 우도 기반 추정, Chapter 7의 충분성과 유한 표본 최적성으로 이어진다.
 
-[이전: Chapter 6]({{ '/blog/2026/mathematical-statistics-chapter-6/' | relative_url }}) · [처음: Chapter 4]({{ '/blog/2026/mathematical-statistics-chapter-4/' | relative_url }})
+[이전: Chapter 6]({{ '/blog/2026/mathematical-statistics-chapter-6/' | relative_url }}) · [다음 학습 노트: Chapter 9]({{ '/blog/2026/mathematical-statistics-chapter-9/' | relative_url }}) · [처음: Chapter 4]({{ '/blog/2026/mathematical-statistics-chapter-4/' | relative_url }})
 
 ## References
 
