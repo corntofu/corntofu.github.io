@@ -1,0 +1,309 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> 수리통계학 4장 - 통계적 추론 (Statistical Inference) | HyeonTaek Kang </title> <meta name="author" content="HyeonTaek Kang"> <meta name="description" content="표본과 통계량, 신뢰구간, 순서통계량, 가설검정, 카이제곱 검정, Monte Carlo"> <meta name="keywords" content="HyeonTaek Kang, Pusan National University, computational neuroscience, reinforcement learning, graph algorithms, spiking neural networks, BCI, time series analysis"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8E%93&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://corntofu.github.io/blog/2026/mathematical-statistics-chapter-4/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">HyeonTaek</span> Kang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <style type="text/css">
+    /* Make Markdown heading levels visually distinct throughout the blog. */
+.post .post-content #markdown-content h1,
+.post .post-content #markdown-content h2,
+.post .post-content #markdown-content h3 {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+}
+
+.post .post-content #markdown-content h1 {
+  font-size: 2.15rem;
+  margin-top: 2.6rem;
+  margin-bottom: 1.45rem;
+}
+
+.post .post-content #markdown-content h2 {
+  font-size: 1.75rem;
+  margin-top: 2.3rem;
+  margin-bottom: 1.3rem;
+}
+
+.post .post-content #markdown-content h3 {
+  font-size: 1.38rem;
+  margin-top: 1.9rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Avoid an oversized gap when a post already places an HR before a title. */
+.post .post-content #markdown-content hr + h1,
+.post .post-content #markdown-content hr + h2,
+.post .post-content #markdown-content hr + h3 {
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .post .post-content #markdown-content h1 { font-size: 1.9rem; }
+  .post .post-content #markdown-content h2 { font-size: 1.55rem; }
+  .post .post-content #markdown-content h3 { font-size: 1.25rem; }
+}
+
+  </style> <div class="post"> <header class="post-header"> <h1 class="post-title">수리통계학 4장 - 통계적 추론 (Statistical Inference)</h1> <p class="post-meta"> Created on November 30, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/math"> <i class="fa-solid fa-hashtag fa-sm"></i> math</a>   <a href="/blog/tag/statistics"> <i class="fa-solid fa-hashtag fa-sm"></i> statistics</a>   <a href="/blog/tag/mathematical-statistics"> <i class="fa-solid fa-hashtag fa-sm"></i> mathematical-statistics</a>   ·   <a href="/blog/category/mathematics"> <i class="fa-solid fa-tag fa-sm"></i> mathematics</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <h1 id="4-statistical-inference">4. Statistical Inference</h1> <p>확률론에서는 분포를 알 때 관측값의 성질을 연구한다. 통계학에서는 반대로 관측값으로부터 미지의 분포 혹은 모수를 추론한다. 이 장의 세 가지 질문은 무엇으로 추정할 것인가, 추정의 불확실성을 어떻게 표현할 것인가, 가설과 데이터가 얼마나 양립하는가이다.</p> <p>이 글은 수리통계학 개인 학습 노트의 4.1, 4.2, 4.4–4.8절을 바탕으로 정리했다. 원본에 없는 4.3절은 임의로 번호를 붙여 추가하지 않았다. 증명과 예제는 텍스트 내용을 중심으로 재구성하였다.</p> <hr> <h2 id="41-sampling-and-statistics">4.1. Sampling and Statistics</h2> <p>분포의 형태 자체가 미지인 경우와 분포족은 알려져 있지만 모수 \(\theta\in\Omega\)가 미지인 경우를 구분한다. 후자의 모수적 통계학에서는 \(f(x;\theta)\) 또는 \(p(x;\theta)\)로 모델을 표현한다.</p> <p><strong>Definition.</strong> 동일한 분포를 따르며 서로 독립인 확률변수 \(X_1,\ldots,X_n\)을 크기 \(n\)의 random sample이라 한다. 결합 밀도 또는 질량함수는</p> \[f_\theta(\mathbf x)=\prod_{i=1}^n f(x_i;\theta).\] <p><strong>Statistic.</strong> 통계량 \(T=T(X_1,\ldots,X_n)\)은 미지의 모수를 직접 사용하지 않는 표본의 함수이다. 관측 전에는 확률변수이고 관측 후에는 구체적인 수치가 된다.</p> <h3 id="411-point-estimators">4.1.1. Point Estimators</h3> <p>\(T\)를 모수 \(\theta\)의 점추정량으로 사용한다고 하자. 모든 \(\theta\in\Omega\)에 대하여 \(E_\theta[T]=\theta\)이면 불편추정량(unbiased estimator)이다.</p> <p>표본평균과 표본분산을 생각해 보자.</p> \[\bar X=\frac1n\sum_{i=1}^nX_i,\qquad S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2.\] <p>모평균이 \(\mu\), 모분산이 \(\sigma^2&lt;\infty\)이면 독립성에 의해</p> \[E[\bar X]=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}.\] <p>또한</p> \[\sum_i(X_i-\bar X)^2 =\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2\] <p>이므로 기댓값은 \((n-1)\sigma^2\)이다. 따라서 \(E[S^2]=\sigma^2\)이다. 분모가 \(n\)인 분산 추정량은 편향이 있지만, 뒤에서 볼 것처럼 일치추정량일 수 있다.</p> <hr> <h2 id="42-confidence-interval-신뢰구간">4.2. Confidence Interval (신뢰구간)</h2> <p><strong>Definition.</strong> 통계량 \(L(\mathbf X),U(\mathbf X)\)가</p> \[P_\theta(L(\mathbf X)\leq\theta\leq U(\mathbf X))=1-\alpha\] <p>를 만족하면 정확한 신뢰수준 \(1-\alpha\)의 신뢰구간이라고 한다. 이산 모형 등에서는 포함 확률이 적어도 \(1-\alpha\)인 구간도 사용한다.</p> <p>여기서 확률의 대상은 고정된 모수 자체가 아니라 표본에 따라 달라지는 구간이다. 95% 신뢰구간이란 같은 절차로 반복하여 구간을 구성하면 그중 95%가 참모수를 포함한다는 뜻이다.</p> <h3 id="421-pivot과-평균의-신뢰구간">4.2.1. Pivot과 평균의 신뢰구간</h3> <p>\(X_i\sim N(\mu,\sigma^2)\)이고 \(\sigma\)가 알려져 있으면</p> \[Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1).\] <p>\(z_p=\Phi^{-1}(p)\)라 정의하면</p> \[P\left(-z_{1-\alpha/2}\leq Z\leq z_{1-\alpha/2}\right)=1-\alpha.\] <p>부등식을 \(\mu\)에 대해 풀면</p> \[\boxed{\bar X\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}}\] <p>을 얻는다. 예를 들어 \(n=100,\bar x=10,\sigma=2\)이면 95% 구간은 \(10\pm1.96(0.2)=[9.608,10.392]\)이다.</p> <p>정규모집단에서 분산이 미지라면</p> \[T=\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1},\qquad \bar X\pm t_{n-1,1-\alpha/2}\frac{S}{\sqrt n}.\] <p>정규모집단이 아니더라도 유한한 양의 분산을 가진 iid 표본이면 중심극한정리로 표본평균의 표준화가 점근적으로 표준정규분포에 수렴한다. 이때 위의 정규 근사 구간은 일반적으로 유한 표본에서 정확하지 않다.</p> <hr> <h2 id="44-order-statistics-순서통계량">4.4. Order Statistics (순서통계량)</h2> <p>표본을 오름차순으로 정렬한 \(X_{(1)}\leq\cdots\leq X_{(n)}\)을 순서통계량이라 한다. 연속분포에서는 동점이 발생할 확률이 0이다.</p> <p><strong>Theorem.</strong> 공통 밀도 \(f\)와 지지집합 \((a,b)\)를 가진 연속 iid 표본에 대해</p> \[g(y_1,\ldots,y_n)= \begin{cases} n!\prod_{i=1}^n f(y_i),&amp;a&lt;y_1&lt;\cdots&lt;y_n&lt;b,\\ 0,&amp;\text{otherwise}. \end{cases}\] <p><strong>Proof.</strong> 정렬된 한 점에 대응하는 원래 표본은 \(n!\)개의 순열이다. 각 순열은 절댓값이 1인 Jacobian을 가지며, iid이므로 결합밀도는 순열에 따라 달라지지 않는다. 따라서 모든 경우의 밀도를 합하면 위의 식을 얻는다.</p> <p>\(k\)번째 순서통계량의 주변밀도는</p> \[f_{X_{(k)}}(y)= \frac{n!}{(k-1)!(n-k)!} F(y)^{k-1}[1-F(y)]^{n-k}f(y).\] <p>이는 \(k-1\)개가 \(y\)보다 작고, 하나가 \([y,y+dy]\)에 있으며, 나머지가 \(y\)보다 큰 경우의 수를 센 결과이다.</p> <p>특히 최댓값 \(M=X_{(n)}\)은</p> \[P(M\leq y)=F(y)^n.\] <p>예를 들어 \(X_i\sim U(0,\theta)\)이면 \(0&lt;y&lt;\theta\)에서 \(f_M(y)=ny^{n-1}/\theta^n\)이고 \(E[M]=n\theta/(n+1)\)이다. 이 결과는 Chapter 7의 충분통계량 및 MVUE에서 다시 등장한다.</p> <h3 id="441-quantiles">4.4.1. Quantiles</h3> <p>\(p\in(0,1)\)에 대해 \(\xi_p=F^{-1}(p)=\inf\{x:F(x)\geq p\}\)를 \(p\)-분위수라 한다. \(p=0.5\)이면 중앙값이다. 일반화된 역함수를 사용하면 CDF가 엄격히 증가하지 않아도 정의할 수 있다.</p> <hr> <h2 id="45-introduction-to-hypothesis-testing">4.5. Introduction to Hypothesis Testing</h2> <p>모수공간을 서로 겹치지 않는 \(\Omega_0,\Omega_1\)로 나누고</p> \[H_0:\theta\in\Omega_0,\qquad H_1:\theta\in\Omega_1\] <p>을 각각 귀무가설과 대립가설이라 한다. 관측값이 기각역 \(C\)에 속하면 \(H_0\)를 기각한다.</p> <table> <thead> <tr> <th>결정</th> <th>귀무가설이 참</th> <th>대립가설이 참</th> </tr> </thead> <tbody> <tr> <td>귀무가설 기각</td> <td>Type I error</td> <td>올바른 결정</td> </tr> <tr> <td>귀무가설 기각 실패</td> <td>올바른 결정</td> <td>Type II error</td> </tr> </tbody> </table> <p>검정의 크기(size)와 검정력 함수(power function)는</p> \[\alpha=\sup_{\theta\in\Omega_0}P_\theta(\mathbf X\in C),\qquad \pi(\theta)=P_\theta(\mathbf X\in C).\] <p>대립가설 아래의 제2종 오류 확률은 \(\beta(\theta)=1-\pi(\theta)\)이다. 유의수준을 제한하면서 검정력을 높이는 것이 검정 설계의 목표이다.</p> <p><strong>Example.</strong> 두 조건에서 동일한 대상의 측정값을 짝지어 \(D_i=X_i-Y_i\)를 만든다. 차이가 정규분포를 따르는 독립 표본이라고 가정하면</p> \[H_0:\mu_D=0,\qquad H_1:\mu_D\ne0,\qquad T=\frac{\bar D}{S_D/\sqrt n}.\] <p>귀무가설 아래 \(T\sim t_{n-1}\)이므로 \(\lvert T\rvert&gt;t_{n-1,1-\alpha/2}\)일 때 기각한다.</p> <hr> <h2 id="46-additional-comments-p-value">4.6. Additional Comments: p-value</h2> <p>p-value는 귀무가설 아래에서 관측된 검정통계량과 같거나 더 극단적인 결과를 얻을 확률이다(극단성은 대립가설에 따라 정한다).</p> <p>위의 양측 t 검정에서 관측값이 \(t_{\rm obs}\)이면</p> \[p=2[1-F_{t_{n-1}}(\lvert t_{\rm obs}\rvert)].\] <p>상측 단측 검정이면 \(p=1-F_{t_{n-1}}(t_{\rm obs})\)이다. \(p\leq\alpha\)이면 해당 유의수준에서 기각한다. p-value는 귀무가설이 참일 확률이 아니다. 기각 실패 또한 귀무가설을 증명하지 않는다.</p> <p>이산 검정에서는 정확한 크기 \(\alpha\)를 맞추기 위해 경계에서 무작위화할 수 있지만, 동일 데이터에 대해 동일 결론을 원하는 실무에서는 보수적인 비무작위 검정을 흔히 사용한다.</p> <hr> <h2 id="47-chi-square-test">4.7. Chi-square Test</h2> <p>독립인 표준정규변수 \(Z_1,\ldots,Z_\nu\)의 제곱합</p> \[Q=\sum_{i=1}^\nu Z_i^2\sim\chi^2_\nu\] <p>이 카이제곱분포의 정의이다. 정규변수의 결합밀도 자체가 카이제곱분포인 것은 아니다.</p> <h3 id="471-pearson-적합도-검정">4.7.1. Pearson 적합도 검정</h3> <p>\(k\)개 범주에 대한 관측도수를 \(O_i\), 귀무가설의 확률을 \(p_i&gt;0\), 기대도수를 \(E_i=np_i\)라 하자. Pearson 통계량은</p> \[Q=\sum_{i=1}^k\frac{(O_i-E_i)^2}{E_i}.\] <p>확률들이 사전에 지정되고 \(n\to\infty\)이면 \(Q\overset D\longrightarrow\chi^2_{k-1}\)이다. 자유도가 하나 줄어드는 이유는 \(\sum_i O_i=n\)이라는 제약 때문이다. 모수를 자료로부터 적절히 추정하는 정칙 모형에서는 추정한 독립 모수의 수만큼 자유도가 더 줄어든다.</p> <p>두 범주일 때 \(O_1\sim\operatorname{Bin}(n,p)\)이고 \(O_2=n-O_1\)이므로</p> \[Q=\frac{(O_1-np)^2}{np}+\frac{(O_2-n(1-p))^2}{n(1-p)} =\left(\frac{O_1-np}{\sqrt{np(1-p)}}\right)^2.\] <p>CLT에 의해 괄호 안은 표준정규분포로, 제곱은 자유도 1인 카이제곱분포로 수렴한다.</p> <p>예를 들어 공정한 동전을 100번 던져 앞면 60번, 뒷면 40번이 나오면 \(Q=4\)이고 점근적 p-value는 약 0.0455이다. 기대도수가 너무 작을 때는 카이제곱 근사 대신 정확검정이나 시뮬레이션을 고려한다.</p> <hr> <h2 id="48-the-method-of-monte-carlo">4.8. The Method of Monte Carlo</h2> <h3 id="481-inverse-transform-sampling">4.8.1. Inverse Transform Sampling</h3> <p><strong>Theorem.</strong> \(U\sim U(0,1)\)이고 \(F\)가 CDF이면 일반화된 역함수 \(X=F^{-1}(U)\)는 CDF \(F\)를 갖는다.</p> <p><strong>Proof.</strong></p> \[P(X\leq x)=P(F^{-1}(U)\leq x)=P(U\leq F(x))=F(x).\] <p>예를 들어 지수분포 \(F(x)=1-e^{-\lambda x}\)를 역으로 풀면</p> \[X=-\frac{\log(1-U)}{\lambda}\] <p>이다. 균등난수만으로 원하는 분포에서 표본을 얻을 수 있다.</p> <h3 id="482-monte-carlo-integration">4.8.2. Monte Carlo Integration</h3> <p>\(X_i\)가 iid이고 \(E[\lvert h(X)\rvert]&lt;\infty\)이면 대수의 법칙에 의해</p> \[\hat I_n=\frac1n\sum_{i=1}^n h(X_i)\longrightarrow E[h(X)].\] <p>유한분산에서는 표준오차가 \(\sqrt{\operatorname{Var}(h(X))/n}\)이므로 오차는 대략 \(n^{-1/2}\)의 속도로 감소한다. 표준오차를 절반으로 줄이려면 표본을 네 배로 늘려야 한다.</p> <p>아래 코드는 \(\int_0^1 e^{-x^2}\,dx\)를 추정하는 예제이다.</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">100_000</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">estimate</span> <span class="o">=</span> <span class="n">y</span><span class="p">.</span><span class="nf">mean</span><span class="p">()</span>
+<span class="n">se</span> <span class="o">=</span> <span class="n">y</span><span class="p">.</span><span class="nf">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">estimate</span><span class="p">,</span> <span class="p">(</span><span class="n">estimate</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="n">estimate</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">))</span>
+</code></pre></div></div> <hr> <h2 id="summary">Summary</h2> <p>표본은 분포에 대한 정보를 제공하고 통계량은 이를 요약한다. 신뢰구간은 반복 표집에 따른 불확실성을, 가설검정은 가설 아래에서 데이터의 극단성을 정량화한다. 이 절차들의 큰 표본 근사를 이해하려면 확률수렴과 분포수렴을 구분해야 한다.</p> <p>다음 글: <a href="/blog/2026/mathematical-statistics-chapter-5/">Chapter 5 — Consistency and Limiting Distributions</a>.</p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-4/">선형대수와 군 4장 - 선형사상 (Linear Map)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-3/">선형대수와 군 3장 - 기저와 차원 (Basis and Dimension)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/dayan-abbott-chapter-4/">Dayan &amp; Abbott Chapter 4 — Information Theory</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/dayan-abbott-chapter-3/">Dayan &amp; Abbott Chapter 3 — Neural Decoding</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-2/">선형대수와 군 2장 - 벡터 공간 (Vector Spaces)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/dayan-abbott-chapter-2/">Dayan &amp; Abbott Chapter 2 — Neural Encoding II: Reverse Correlation and Visual Receptive Fields</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/dayan-abbott-chapter-1/">Dayan &amp; Abbott Chapter 1 — Neural Encoding I: Firing Rates and Spike Statistics</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/equivalence-classes-and-partitions/">선형대수와 군 1장: 동치류와 분할</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/boj-22029/">BOJ 22029 풀이</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-1-2/">공학수학 24일 학습 — Day 1–2: ODE의 구조와 풀이법 선택</a> </li> </ul> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 HyeonTaek Kang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "My GitHub profile and website source code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-수리통계학-4장-통계적-추론-statistical-inference",
+        
+          title: "수리통계학 4장 - 통계적 추론 (Statistical Inference)",
+        
+        description: "표본과 통계량, 신뢰구간, 순서통계량, 가설검정, 카이제곱 검정, Monte Carlo",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-4/";
+          
+        },
+      },{id: "post-선형대수와-군-4장-선형사상-linear-map",
+        
+          title: "선형대수와 군 4장 - 선형사상 (Linear Map)",
+        
+        description: "선형사상, Kernel과 Image, 선형확장정리, 차원정리, 행 랭크와 열 랭크의 일치",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-4/";
+          
+        },
+      },{id: "post-선형대수와-군-3장-기저와-차원-basis-and-dimension",
+        
+          title: "선형대수와 군 3장 - 기저와 차원 (Basis and Dimension)",
+        
+        description: "일차결합, 일차독립, 기저의 존재, 교환 보조정리, 차원과 RREF",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-3/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-4-information-theory",
+        
+          title: "Dayan &amp; Abbott Chapter 4 — Information Theory",
+        
+        description: "Shannon entropy, mutual information, KL divergence, histogram equalization, factorial coding, whitening과 Wiener filtering, spike-train direct method를 유도하고 인터랙티브 예제로 설명한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-4/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-3-neural-decoding",
+        
+          title: "Dayan &amp; Abbott Chapter 3 — Neural Decoding",
+        
+        description: "Neural encoding의 역문제: Bayesian decoding, signal detection(d′·ROC·AUC), population vector, Poisson MLE, Fisher information·Cramér–Rao bound, spike-train reconstruction을 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-3/";
+          
+        },
+      },{id: "post-선형대수와-군-2장-벡터-공간-vector-spaces",
+        
+          title: "선형대수와 군 2장 - 벡터 공간 (Vector Spaces)",
+        
+        description: "벡터 공간의 공리, 부분공간, 다양한 벡터 공간의 예시와 동형사상",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-2-neural-encoding-ii-reverse-correlation-and-visual-receptive-fields",
+        
+          title: "Dayan &amp; Abbott Chapter 2 — Neural Encoding II: Reverse Correlation and Visual...",
+        
+        description: "Optimal linear kernel과 STA의 관계, Wiener–Hopf equation, LNP 모델, V1의 Gabor receptive field, complex-cell energy model, retina·LGN의 DoG를 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-1-neural-encoding-i-firing-rates-and-spike-statistics",
+        
+          title: "Dayan &amp; Abbott Chapter 1 — Neural Encoding I: Firing Rates and Spike...",
+        
+        description: "스파이크열의 수학적 표현에서 firing rate, kernel smoothing, tuning curve, spike-triggered average, Poisson process와 neural coding까지 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-1/";
+          
+        },
+      },{id: "post-선형대수와-군-1장-동치류와-분할",
+        
+          title: "선형대수와 군 1장: 동치류와 분할",
+        
+        description: "동치관계가 집합을 분할하는 이유를 증명하고, 합동식과 선형사상의 핵, 군의 잉여류에 연결한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/equivalence-classes-and-partitions/";
+          
+        },
+      },{id: "post-boj-22029-풀이",
+        
+          title: "BOJ 22029 풀이",
+        
+        description: "철도",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-22029/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-1-2-ode의-구조와-풀이법-선택",
+        
+          title: "공학수학 24일 학습 — Day 1–2: ODE의 구조와 풀이법 선택",
+        
+        description: "선형 ODE의 일반해와 특수해, 변수분리법, 적분인자법, 특성방정식, 미정계수법과 공진을 문제 풀이 중심으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-1-2/";
+          
+        },
+      },{id: "post-boj-18192-풀이",
+        
+          title: "BOJ 18192 풀이",
+        
+        description: "보고 정렬",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-18192/";
+          
+        },
+      },{id: "post-boj-16656-풀이",
+        
+          title: "BOJ 16656 풀이",
+        
+        description: "Interactive Array Guessing",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-16656/";
+          
+        },
+      },{id: "post-boj-26001-풀이",
+        
+          title: "BOJ 26001 풀이",
+        
+        description: "Jagged Skyline",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-26001/";
+          
+        },
+      },{id: "post-a-post-with-marimo-snippets",
+        
+          title: "a post with marimo snippets",
+        
+        description: "running Python in the browser with marimoa",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/marimo/";
+          
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6B%61%6E%67%68%74%31%32%31%39@%70%75%73%61%6E.%61%63.%6B%72", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/corntofu", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
