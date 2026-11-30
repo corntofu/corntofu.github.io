@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Graph Theory & GNN·SNN(Neuromorphic)·NeuroAI·BCI 네 경로를 독립 선택하는 68노드 학습 지도. BCI 기초·신호처리·확률통계·리만기하·칼만 필터·EEG 디코딩, 반도체·회로·FPGA, 읽을거리 65편(교재 4권).">
-<title>Graph Theory & GNN · SNN(Neuromorphic) · NeuroAI · BCI — 학습 경로 지도</title>
+<meta name="description" content="Graph Theory & GNN·NeuroAI + SNN·BCI 세 경로 중 하나를 선택하는 68노드 학습 지도. BCI 기초·신호처리·확률통계·리만기하·칼만 필터·EEG 디코딩, 반도체·회로·FPGA, 읽을거리 65편(교재 4권).">
+<title>Graph Theory & GNN · NeuroAI + SNN · BCI — 학습 경로 지도</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -411,8 +411,7 @@ footer p{margin:0 0 6px;max-width:70ch}
     <a class="nl" href="#structure" data-nav="start">시작</a>
     <a class="nl" href="#curriculum" data-nav="map">학습 지도</a>
     <a class="nl" href="#path-graph" data-nav="graph" style="--c:#2563A6"><i></i>Graph</a>
-    <a class="nl" href="#path-snn" data-nav="snn" style="--c:#4338A8"><i></i>SNN</a>
-    <a class="nl" href="#path-neuroai" data-nav="neuroai" style="--c:#C41E6B"><i></i>NeuroAI</a>
+    <a class="nl" href="#path-snn" data-nav="snn" style="--c:#4338A8"><i></i>NeuroAI + SNN</a>
     <a class="nl" href="#path-bci" data-nav="bci" style="--c:#146A52"><i></i>BCI</a>
     <a class="nl" href="#papers" data-nav="refs">읽을거리·도구</a>
     <a class="nl" href="#verification" data-nav="audit">검증 기록</a>
@@ -421,15 +420,15 @@ footer p{margin:0 0 6px;max-width:70ch}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">Curriculum · rev.16 · 2026-11-14</p>
-    <h1>네 개의 경로,<br><em>하나의 학습 지도</em></h1>
-    <p class="lede">Graph Theory & GNN, SNN(Neuromorphic), NeuroAI, BCI를 목표별 경로로 나눴습니다. 필요한 수학부터 알고리즘·회로·실험까지 선수관계로 연결했습니다. 경로를 고르면 그 경로에 필요한 노드만 지도에 남고, 아래 심화 절도 경로별로 묶여 있습니다.</p>
+    <p class="eyebrow">Curriculum · rev.17 · 2026-11-30</p>
+    <h1>세 개의 경로,<br><em>하나의 학습 지도</em></h1>
+    <p class="lede">Graph Theory & GNN, NeuroAI + SNN, BCI를 목표별 경로로 나눴습니다. 필요한 수학부터 알고리즘·회로·실험까지 선수관계로 연결했습니다. 경로를 고르면 그 경로에 필요한 노드만 지도에 남고, 아래 심화 절도 경로별로 묶여 있습니다.</p>
     <svg class="trace" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true">
       <path class="base" d="M0 72 H1200"></path>
       <path class="anim" d="M0 72 C40 72 60 60 90 58 C110 57 118 20 122 8 C126 20 132 58 150 62 C180 68 200 66 240 64 C270 62 282 22 288 10 C294 24 300 60 320 64 C360 70 400 66 440 62 C468 59 480 18 486 7 C492 20 498 60 518 64 C560 70 600 68 650 66 C690 64 700 24 706 12 C712 26 718 62 740 66 C790 71 840 70 890 68 C925 66 934 20 940 9 C946 22 952 64 975 68 C1030 73 1090 72 1200 72"></path>
     </svg>
     <div class="meta-row">
-      <span><b>4</b> 학습 카테고리</span>
+      <span><b>3</b> 학습 카테고리</span>
       <span><b id="nodeCount">68</b> 학습 노드</span>
       <span><b>DAG</b> 선수과목 지도</span>
       <span>목표별 <b>선택 이수</b></span>
@@ -440,15 +439,14 @@ footer p{margin:0 0 6px;max-width:70ch}
 </header>
 
 <section data-nav-block="start" id="structure"><div class="wrap">
-<p class="eyebrow">Choose a learning path · 4 categories</p>
-<h2>네 개의 경로에서 출발하기</h2>
-<p class="lede">기본 화면에는 전체 노드와 연결선을 표시합니다. 카드를 눌러 경로를 하나 이상 고르면(다시 누르면 해제) 고른 경로들에 필요한 노드를 합쳐서 표시하며, 전체 노드 버튼으로 돌아올 수 있습니다. 여러 경로가 공유하는 수학·신경과학 기초는 각 경로에 함께 포함되며, 완료 기록도 공유됩니다.</p>
+<p class="eyebrow">Choose a learning path · 3 categories</p>
+<h2>세 개의 경로에서 출발하기</h2>
+<p class="lede">처음에는 Graph Theory & GNN 경로를 표시합니다. 카드를 누르면 해당 경로로 전환하며, 한 번에 하나의 경로만 볼 수 있습니다. 여러 경로가 공유하는 수학·신경과학 기초는 각 경로에 함께 포함되며, 완료 기록도 공유됩니다.</p>
 <div class="route-cards" aria-label="학습 경로 선택">
 <button class="route-card" data-route="graph" style="--route:#2563A6" aria-pressed="false"><span class="route-index">01 · GRAPH THEORY & GNN</span><strong>Graph Theory & GNN</strong><span>Random Graph Theory · Spectral Graph Theory · Temporal Graph Theory · GNN</span><small data-route-count="graph"></small><span class="pick">선택</span></button>
-<button class="route-card" data-route="snn" style="--route:#4338A8" aria-pressed="false"><span class="route-index">02 · NEUROMORPHIC</span><strong>SNN <small>(Neuromorphic)</small></strong><span>뉴런 동역학 · 스파이크 학습 · 반도체 · FPGA · 조합최적화</span><small data-route-count="snn"></small><span class="pick">선택</span></button>
-<button class="route-card" data-route="neuroai" style="--route:#C41E6B" aria-pressed="false"><span class="route-index">03 · NEUROAI</span><strong>NeuroAI</strong><span>신경 부호화 · 집단 동역학 · 다양체 수학 · 표현 · 학습 원리</span><small data-route-count="neuroai"></small><span class="pick">선택</span></button>
-<button class="route-card" data-route="bci" style="--route:#146A52" aria-pressed="false"><span class="route-index">04 · BRAIN–COMPUTER INTERFACE</span><strong>BCI</strong><span>EEG · 신호처리 · 추정 · 안정성 · 공동 적응 · Closed-loop BCI</span><small data-route-count="bci"></small><span class="pick">선택</span></button>
-</div><div class="route-go"><button type="button" id="routeGo">전체 지도 보기 ↓</button><span id="routeGoNote">여러 경로를 함께 고를 수 있습니다.</span></div><p class="route-small">카테고리는 목적별 경로, A·M·H·I 등의 코드는 세부 과목입니다. 예를 들어 H 반도체 트랙은 SNN 경로에, M1 선형대수는 여러 경로의 공통 기초에 들어갑니다.</p>
+<button class="route-card" data-route="snn" style="--route:#4338A8" aria-pressed="false"><span class="route-index">02 · NEUROAI & NEUROMORPHIC</span><strong>NeuroAI + SNN</strong><span>신경 부호화 · 집단 동역학 · 신경 다양체 · 스파이크 학습 · 반도체 · FPGA · 조합최적화</span><small data-route-count="snn"></small><span class="pick">선택</span></button>
+<button class="route-card" data-route="bci" style="--route:#146A52" aria-pressed="false"><span class="route-index">03 · BRAIN–COMPUTER INTERFACE</span><strong>BCI</strong><span>EEG · 신호처리 · 추정 · 안정성 · 공동 적응 · Closed-loop BCI</span><small data-route-count="bci"></small><span class="pick">선택</span></button>
+</div><div class="route-go"><button type="button" id="routeGo">선택 경로 지도 보기 ↓</button><span id="routeGoNote">한 번에 하나의 경로만 선택할 수 있습니다.</span></div><p class="route-small">카테고리는 목적별 경로, A·M·H·I 등의 코드는 세부 과목입니다. 예를 들어 H 반도체 트랙은 NeuroAI + SNN 경로에, M1 선형대수는 여러 경로의 공통 기초에 들어갑니다.</p>
 </div></section>
 
 <section data-nav-block="start" id="why">
@@ -516,17 +514,15 @@ footer p{margin:0 0 6px;max-width:70ch}
 <section data-nav-block="map" id="curriculum" class="dag-section">
   <div class="wrap" style="max-width:1440px">
     <p class="eyebrow">본과정 · 선수과목 DAG</p>
-    <h2>68개 노드를 경로로 읽기</h2>
-    <p class="lede">기본은 전체 노드입니다. 경로 버튼은 여러 개를 함께 켤 수 있고, 켠 경로들의 합집합이 표시됩니다. 전체 노드 버튼은 선택을 모두 해제합니다. 노드를 누르면 핵심 개념·자료·과제·선수관계와 함께 <b>이 과목이 필요한 경로</b>가 열리고, 각 노드 아래의 색 점도 같은 정보를 보여 줍니다. 검색·난이도는 노드를 숨기지 않고 일치하는 노드만 강조하므로 지도 배치가 바뀌지 않습니다. Enter를 누르면 첫 일치 노드로 이동합니다. 빈 배경을 드래그해 이동하고 작은 화면에서는 빠른 노드 선택 메뉴를 사용하세요.</p>
+    <h2>선택한 경로의 노드 읽기</h2>
+    <p class="lede">선택된 한 경로의 노드와 연결선만 표시합니다. 다른 경로 버튼을 누르면 기존 경로를 대체합니다. 노드를 누르면 핵심 개념·자료·과제·선수관계와 함께 <b>이 과목이 필요한 경로</b>가 열리고, 각 노드 아래의 색 점도 같은 정보를 보여 줍니다. 검색·난이도는 노드를 숨기지 않고 일치하는 노드만 강조하므로 지도 배치가 바뀌지 않습니다. Enter를 누르면 첫 일치 노드로 이동합니다. 빈 배경을 드래그해 이동하고 작은 화면에서는 빠른 노드 선택 메뉴를 사용하세요.</p>
 
     <div class="dag-toolbar">
       <div class="dag-route-row" aria-label="학습 경로 선택">
-        <button class="chip" data-route="all" aria-pressed="true">전체 노드</button>
         <button class="chip" data-route="graph">Graph Theory & GNN</button>
-        <button class="chip" data-route="snn">SNN (Neuromorphic)</button>
-        <button class="chip" data-route="neuroai">NeuroAI</button>
+        <button class="chip" data-route="snn">NeuroAI + SNN</button>
         <button class="chip" data-route="bci">BCI</button>
-        <span class="multi-hint">여러 개 선택 가능</span>
+        <span class="multi-hint">단일 경로 선택</span>
         <span class="ctrl-sep" aria-hidden="true"></span>
         <input class="dag-search" id="dagSearch" type="search" placeholder="현재 경로 검색: 예) CSP, Fourier, 반도체" aria-label="DAG 검색">
         <select class="dag-select" id="dagLevel" aria-label="난이도 필터">
@@ -540,7 +536,7 @@ footer p{margin:0 0 6px;max-width:70ch}
     </div>
 
     <div class="progress-bar">
-      <span id="progressLabel">0 / 68 노드 완료</span>
+      <span id="progressLabel">학습 진행도 계산 중</span>
       <span class="track-rail"><span class="track-fill dag-fill" id="progressFill"></span></span>
       <span class="dag-progress-note" id="readyLabel">시작 가능 0</span>
       <button class="chip" id="resetProgress">기록 지우기</button>
@@ -548,7 +544,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 
     <div class="dag-shell">
       <div class="dag-main">
-        <div class="dag-legend"><span><i class="ready"></i>선수조건 충족</span><span><i class="done"></i>완료</span><span><i class="locked"></i>선수조건 남음</span><span>실선: 권장 선수 · 파란 점선: 분야 간 연결</span><span><span class="rd"><b style="background:#2563A6"></b><b style="background:#4338A8"></b><b style="background:#C41E6B"></b><b style="background:#146A52"></b></span>노드 아래 점: 이 과목이 필요한 경로 (Graph·SNN·NeuroAI·BCI)</span><span>노드 전체 클릭 가능 · 더블클릭: 확대</span></div>
+        <div class="dag-legend"><span><i class="ready"></i>선수조건 충족</span><span><i class="done"></i>완료</span><span><i class="locked"></i>선수조건 남음</span><span>실선: 권장 선수 · 파란 점선: 분야 간 연결</span><span><span class="rd"><b style="background:#2563A6"></b><b style="background:#4338A8"></b><b style="background:#146A52"></b></span>노드 아래 점: 이 과목이 필요한 경로 (Graph·NeuroAI + SNN·BCI)</span><span>노드 전체 클릭 가능 · 더블클릭: 확대</span></div>
         <div class="dag-viewport" id="dagViewport">
           <svg id="dagSvg" role="group" aria-label="선택한 경로의 선수과목 방향 비순환 그래프 — 각 노드는 버튼으로 선택 가능"></svg>
           <div class="dag-zoom"><button id="dagZoomIn" aria-label="확대">+</button><button id="dagZoomOut" aria-label="축소">−</button><button id="dagFit" aria-label="전체 맞춤">□</button></div>
@@ -565,7 +561,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 
 <section data-nav-block="graph" id="graph-theory"><div class="wrap"><p class="eyebrow">Graph Theory & GNN · N1–N8</p><h2>구조·스펙트럼·시간·학습을 하나의 경로로</h2><p class="lede">네 분야를 하나의 카테고리로 묶되, 그래프 기초에서 각 분야로 분기한 뒤 통합 실험으로 연결합니다. N1–N8의 표시 시간은 <b id="graphHours">190</b>시간이고, 공유 선수노드(M1·F1·F3·I2·I3·I6)를 포함한 경로 전체는 <b id="graphRouteHours">계산 중</b>시간입니다. 모두 계획용 추정치입니다.</p><div class="dag-prereq-buttons" style="margin:18px 0 0"><button onclick="jumpNode('N1',true)">N1 그래프 기초</button><button onclick="jumpNode('N2',true)">N2 Random</button><button onclick="jumpNode('N3',true)">N3 Spectral</button><button onclick="jumpNode('N4',true)">N4 Temporal</button><button onclick="jumpNode('N5',true)">N5 GNN</button><button onclick="jumpNode('N6',true)">N6 스펙트럼×GNN</button><button onclick="jumpNode('N7',true)">N7 Temporal GNN</button><button onclick="jumpNode('N8',true)">N8 통합 실험</button></div><div class="complexity-grid"><div><h3>Random Graph Theory</h3><p>확률적 생성 모형으로 구조의 변동과 임계 현상을 분석한다.</p></div><div><h3>Spectral Graph Theory</h3><p>그래프의 연결·확산 구조를 고유값과 고유벡터로 해석한다.</p></div><div><h3>Temporal Graph Theory</h3><p>시간 순서를 보존하는 경로와 도달 가능성을 분석한다.</p></div><div><h3>GNN · 메시지 전달과 표현</h3><p>이웃 집계로 노드·간선·그래프 표현을 학습한다.</p></div></div><div class="split-note"><p><b>권장 순서</b> N1 기초 → N2 Random / N3 Spectral / N4 Temporal / N5 GNN → N6 스펙트럼·GNN / N7 Temporal GNN → N8 통합 실험. N5는 I6(최적화·통계적 학습)의 역전파·정규화를 선수로 둡니다. 세부 선수과목과 자료는 지도에서 확인하세요.</p></div><div class="split-note"><p><b>SNN·NeuroAI와 연결</b> 전체 지도에서 파란 점선으로 분야 간 연결을 표시합니다. 점선은 필수 선수조건이 아닌 선택 확장이며, 노드 상세에서 설명과 연결 노드를 확인할 수 있습니다.</p></div><div class="hw-table-wrap"><table class="complexity-table"><thead><tr><th>Graph Theory</th><th>SNN·NeuroAI 연결</th></tr></thead><tbody><tr><td>N2 ↔ C1</td><td><b>무작위 연결 구조</b><br>ER·차수 보존 귀무모형으로 SNN 연결 구조를 비교하고, 뉴런 모델·가중치·입력을 고정해 구조의 영향을 분리합니다.</td></tr><tr><td>N3 ↔ A3</td><td><b>연결행렬과 집단 동역학</b><br>그래프의 스펙트럼을 선형화된 집단 동역학과 연결합니다. 방향·부호가 있는 신경 연결에는 무방향 라플라시안 정리를 그대로 적용하지 않습니다.</td></tr><tr><td>N4 ↔ C5</td><td><b>시간 순서와 스파이크 전파</b><br>Time-respecting path로 이벤트의 도달 순서를 분석합니다. 경로 존재만으로 실제 발화를 보장하지 않으며 지연·누설·임계값을 함께 고려합니다.</td></tr><tr><td>N5 ↔ D3</td><td><b>그래프 인코더와 구성 정책</b><br>GNN으로 조합최적화 인스턴스를 표현하고 순차 정책으로 해를 구성합니다. SNN 이식 시 표현·학습 규칙의 제약을 따로 평가합니다.</td></tr><tr><td>N3 ↔ A5</td><td><b>스펙트럼 임베딩과 신경 다양체</b><br>신경활동 표본의 이웃 그래프에서 스펙트럼 임베딩을 구성합니다. 표본 유사도 그래프와 실제 시냅스 연결망을 구분합니다.</td></tr><tr><td>N6 ↔ B4</td><td><b>구조적 귀납 편향과 아키텍처</b><br>국소 메시지 전달·순열 등변성·확산을 NeuroAI 아키텍처의 설계 가정과 연결합니다. GNN의 이웃 집계를 생물학적 회로와 곧바로 동일시하지 않습니다.</td></tr><tr><td>N7 ↔ A5</td><td><b>시간 그래프와 집단 궤적</b><br>시간에 따라 변하는 상호작용 표현과 집단 상태 궤적을 함께 분석합니다. 기능적 연결성에서 인과적 연결을 단정하지 않습니다.</td></tr><tr><td>N8 ↔ B2</td><td><b>표현 비교와 귀무모형</b><br>그래프 구조·시간 순서의 교란 실험을 뇌–모델 표현 비교와 결합하고, 동일 평가 분할과 기준선으로 구조의 기여를 검증합니다.</td></tr></tbody></table></div></div></section>
 
-<div class="path-divider" id="path-snn" data-nav-block="snn" style="--route:#4338A8"><div class="wrap"><p class="route-index">경로 02 · NEUROMORPHIC</p><h2>SNN (Neuromorphic) 심화</h2><p>반도체·회로가 연산 비용을 어떻게 정하는지에서 출발해 계산복잡도, 이완·보상 기반 최적화, 측정 경계와 16주 입문 계획으로 이어집니다.</p><div class="path-toc"><a href="#hardware">반도체·회로</a><a href="#hardware-plan">하드웨어 실습</a><a href="#complexity">계산복잡도</a><a href="#demo">Max-Cut 데모</a><a href="#rstdp">R-STDP</a><a href="#benchmark-boundary">측정 경계</a><a href="#sprint">16주 계획</a><button class="chip" data-route="snn" data-scroll>지도에서 이 경로 보기 ↑</button></div></div></div>
+<div class="path-divider" id="path-snn" data-nav-block="snn" style="--route:#4338A8"><div class="wrap"><p class="route-index">경로 02 · NEUROAI & NEUROMORPHIC</p><h2>NeuroAI + SNN 심화</h2><p>반도체·회로가 연산 비용을 어떻게 정하는지에서 출발해 계산복잡도, 이완·보상 기반 최적화, 측정 경계와 16주 입문 계획으로 이어집니다.</p><div class="path-toc"><a href="#neural-manifold">Neural manifold</a><a href="#hardware">반도체·회로</a><a href="#hardware-plan">하드웨어 실습</a><a href="#complexity">계산복잡도</a><a href="#demo">Max-Cut 데모</a><a href="#rstdp">R-STDP</a><a href="#benchmark-boundary">측정 경계</a><a href="#sprint">16주 계획</a><button class="chip" data-route="snn" data-scroll>지도에서 이 경로 보기 ↑</button></div></div></div>
 
 <section data-nav-block="snn" id="hardware">
 <div class="wrap">
@@ -834,9 +830,9 @@ footer p{margin:0 0 6px;max-width:70ch}
   </div>
 </section>
 
-<div class="path-divider" id="path-neuroai" data-nav-block="neuroai" style="--route:#C41E6B"><div class="wrap"><p class="route-index">경로 03 · NEUROAI</p><h2>NeuroAI 심화</h2><p>집단 활동의 잠재 기하와 동역학을 계산 가설로 다루고, 차원·정렬 주장을 검증하는 방법을 정리합니다.</p><div class="path-toc"><a href="#neural-manifold">Neural manifold</a><button class="chip" data-route="neuroai" data-scroll>지도에서 이 경로 보기 ↑</button></div></div></div>
+<div class="path-divider" id="path-neuroai" data-nav-block="snn" style="--route:#C41E6B"><div class="wrap"><p class="route-index">경로 02 · NEUROAI / SNN</p><h2>NeuroAI 심화: 신경 다양체</h2><p>집단 활동의 잠재 기하와 동역학을 계산 가설로 다루고, 차원·정렬 주장을 검증하는 방법을 정리합니다.</p><div class="path-toc"><a href="#neural-manifold">Neural manifold</a><button class="chip" data-route="snn" data-scroll>지도에서 이 경로 보기 ↑</button></div></div></div>
 
-<section data-nav-block="neuroai" id="neural-manifold" class="manifold-section">
+<section data-nav-block="snn" id="neural-manifold" class="manifold-section">
   <div class="wrap">
     <p class="eyebrow">A5 · A × B 이론 다리</p>
     <h2>Neural Manifold Theory — 저차원 그림을 그리는 기술이 아니라 계산 가설</h2>
@@ -902,7 +898,7 @@ footer p{margin:0 0 6px;max-width:70ch}
   </div>
 </section>
 
-<div class="path-divider" id="path-bci" data-nav-block="bci" style="--route:#146A52"><div class="wrap"><p class="route-index">경로 04 · BRAIN–COMPUTER INTERFACE</p><h2>BCI 심화</h2><p>수학 기초와 EEG 처리에서 디코딩·평가 함정을 거쳐, 지연·제어·공동 적응을 포함한 Closed-loop BCI까지 이어집니다.</p><div class="path-toc"><a href="#bci-foundations">기초·수학</a><a href="#bci-data-check">평가 함정</a><a href="#closed-loop-bci">Closed-loop</a><button class="chip" data-route="bci" data-scroll>지도에서 이 경로 보기 ↑</button></div></div></div>
+<div class="path-divider" id="path-bci" data-nav-block="bci" style="--route:#146A52"><div class="wrap"><p class="route-index">경로 03 · BRAIN–COMPUTER INTERFACE</p><h2>BCI 심화</h2><p>수학 기초와 EEG 처리에서 디코딩·평가 함정을 거쳐, 지연·제어·공동 적응을 포함한 Closed-loop BCI까지 이어집니다.</p><div class="path-toc"><a href="#bci-foundations">기초·수학</a><a href="#bci-data-check">평가 함정</a><a href="#closed-loop-bci">Closed-loop</a><button class="chip" data-route="bci" data-scroll>지도에서 이 경로 보기 ↑</button></div></div></div>
 
 <section data-nav-block="bci" id="bci-foundations"><div class="wrap">
 <p class="eyebrow">BCI · Foundations → Decoding → Feedback</p>
@@ -1053,7 +1049,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 <section data-nav-block="audit" id="verification">
   <div class="wrap">
     <p class="eyebrow">검증 기록 · 2026-11-14</p>
-    <h2>검증과 구조 개정 기록</h2><div class="split-note"><p><b>rev.16 · 2026-11-14.</b> 경로를 여러 개 동시에 선택할 수 있게 했습니다(합집합 표시, 공통 노드 수 표시, 선택 상태 저장, 다시 누르면 해제). 노드 상세에는 그 과목이 필요한 경로와 각 경로에서 그 과목에 의존하는 후속 과목을 표시하고, 지도의 노드 아래에도 경로별 색 점을 붙였습니다. 이인석 「선형대수와 군」을 M1·N5와 읽을거리에 추가했고, 읽을거리에 교재 표시와 교재만 보기 필터를 넣었습니다. 읽을거리는 65편(교재 4권)입니다.</p></div>
+    <h2>검증과 구조 개정 기록</h2><div class="split-note"><p><b>rev.17 · 2026-11-30.</b> NeuroAI와 SNN을 하나의 경로로 통합하고 전체 노드 모드 및 다중 선택을 제거했습니다. 공통 선수과목의 경로 정보와 완료 기록은 유지합니다.</p></div><div class="split-note"><p><b>rev.16 · 2026-11-14.</b> 경로를 여러 개 동시에 선택할 수 있게 했습니다(합집합 표시, 공통 노드 수 표시, 선택 상태 저장, 다시 누르면 해제). 노드 상세에는 그 과목이 필요한 경로와 각 경로에서 그 과목에 의존하는 후속 과목을 표시하고, 지도의 노드 아래에도 경로별 색 점을 붙였습니다. 이인석 「선형대수와 군」을 M1·N5와 읽을거리에 추가했고, 읽을거리에 교재 표시와 교재만 보기 필터를 넣었습니다. 읽을거리는 65편(교재 4권)입니다.</p></div>
 <div class="split-note"><p><b>rev.15 · 2026-11-14.</b> 심화 절을 네 경로별로 다시 묶고 상단 내비를 추가했습니다. 내용 오류(존재하지 않는 F2 참조, T1·D4 목표 문장 중복, 상호작용증명 트랙 잔재인 F3 목표·MIP/IP 논문 2편·빈 Quantum 제안)를 고쳤고, GNN·QUBO 정식화·BCI 평가 자료 14편을 추가해 읽을거리는 64편입니다. N5의 선수조건을 B1에서 I6으로 바꿨습니다. 지연 데모에 정확한 안정 경계를 넣었고 수치 근으로 확인했습니다. 학습 지도에서는 검색·난이도 필터가 배치를 바꾸지 않도록 하고, 본문 노드 버튼이 지도까지 스크롤되게 했습니다.</p></div>
 <details style="margin-top:14px"><summary>rev.14 기록</summary><div class="split-note"><p><b>rev.14 · 2026-11-14.</b> Graph Theory &amp; GNN 통합 경로와 N1–N8 학습 노드를 추가했습니다. 총 68개 노드와 읽을거리 52편입니다. 신규 그래프 자료의 저자·출판사 페이지를 확인했으며, 기존 자료 전체를 이번에 재검증한 것은 아닙니다. 학습 시간은 계획용 추정치입니다.</p></div></details>
 <div class="hw-table-wrap"><table class="complexity-table"><thead><tr><th>항목</th><th>처리와 확인 결과</th><th>원 출처</th></tr></thead><tbody>
@@ -1117,7 +1113,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 <footer>
   <div class="wrap">
     <p>이 커리큘럼은 공개 접근 자료를 우선해 구성했습니다. 학술 문헌과 소프트웨어 저장소의 상태는 자주 바뀌므로, 특히 하드웨어·SDK 관련 항목은 시작 시점에 다시 확인하세요.</p>
-    <p style="margin-top:14px;font-family:var(--mono);font-size:11.5px">Updated 2026-11-14 · rev.16 — 다중 경로 선택 · 필요 경로 표시 · 총 68노드 · 읽을거리 65편(교재 4권)</p>
+    <p style="margin-top:14px;font-family:var(--mono);font-size:11.5px">Updated 2026-11-30 · rev.17 — 단일 경로 선택 · NeuroAI + SNN 통합 · 필요 경로 표시 · 총 68노드 · 읽을거리 65편(교재 4권)</p>
   </div>
 </footer>
 
@@ -4090,49 +4086,45 @@ function nodeStatus(m){
 }
 const ROUTES = {
  graph:{name:"Graph Theory & GNN",tracks:["N"],description:"Random · Spectral · Temporal Graph Theory · GNN"},
- snn:{name:"SNN (Neuromorphic)",tracks:["C","D","H"],description:"스파이크 모델·학습·반도체·아키텍처·최적화"},
- neuroai:{name:"NeuroAI",tracks:["A","B","M"],description:"신경과학·표현·다양체·학습 원리"},
+ snn:{name:"NeuroAI + SNN",tracks:["A","B","M","C","D","H"],description:"신경과학·표현·다양체·스파이크 학습·반도체·최적화"},
  bci:{name:"BCI",tracks:["I"],description:"기초 수학·EEG·디코딩·추정·온라인 폐루프"}
 };
-const ROUTE_KEYS=["graph","snn","neuroai","bci"];
-const ROUTE_SHORT={graph:"Graph",snn:"SNN",neuroai:"NeuroAI",bci:"BCI"};
-const ROUTE_COLOR={graph:"#2563A6",snn:"#4338A8",neuroai:"#C41E6B",bci:"#146A52"};
+const ROUTE_KEYS=["graph","snn","bci"];
+const ROUTE_SHORT={graph:"Graph",snn:"NeuroAI + SNN",bci:"BCI"};
+const ROUTE_COLOR={graph:"#2563A6",snn:"#4338A8",bci:"#146A52"};
 for(const route of Object.values(ROUTES)){
  const seeds=ALL_MODULES.filter(m=>route.tracks.includes(m.track));
  route.ids=new Set(seeds.map(m=>m.id));
  for(const m of seeds) for(const id of ancestorsOf(m.id)) route.ids.add(id);
 }
-ROUTES.all={name:"전체",description:"네 경로의 전체 학습 지도",ids:new Set(ALL_MODULES.map(m=>m.id))};
-/* 경로는 여러 개를 함께 고를 수 있다. 비어 있으면 전체 지도, 하나 이상이면 고른 경로들의 합집합. */
-const activeRoutes=new Set();
-let curRoute=ROUTES.all;
+/* Exactly one learning route is active at all times. */
+const activeRoutes=new Set(["graph"]);
+let curRoute=ROUTES.graph;
 function buildCurrentRoute(){
- const keys=ROUTE_KEYS.filter(k=>activeRoutes.has(k));
- if(!keys.length)return ROUTES.all;
- if(keys.length===1)return {...ROUTES[keys[0]],keys};
- const ids=new Set(),common=new Set(ROUTES[keys[0]].ids);
- for(const k of keys){ROUTES[k].ids.forEach(i=>ids.add(i));[...common].forEach(i=>{if(!ROUTES[k].ids.has(i))common.delete(i);});}
- return {name:keys.map(k=>ROUTE_SHORT[k]).join(" + "),description:keys.map(k=>ROUTES[k].name).join(" ∪ "),ids,keys,common};
+ const key=ROUTE_KEYS.find(k=>activeRoutes.has(k))||"graph";
+ activeRoutes.clear();activeRoutes.add(key);
+ const route=ROUTES[key];
+ const common=new Set([...route.ids].filter(id=>ROUTE_KEYS.some(k=>k!==key&&ROUTES[k].ids.has(id))));
+ return {...route,keys:[key],common};
 }
 function routeNodes(){return ALL_MODULES.filter(m=>curRoute.ids.has(m.id));}
 function clearSelection(){selectedId=null;document.getElementById("dagQuickSelect").value="";detailRoot.innerHTML='<p class="dag-detail-empty">현재 경로의 노드를 선택하면 목표·자료·과제·연결이 열립니다.</p>';}
 function setRoute(key,scroll=false){
- if(!ROUTES[key])return;
- activeRoutes.clear();if(key!=="all")activeRoutes.add(key);
+ if(!ROUTE_KEYS.includes(key))return;
+ activeRoutes.clear();activeRoutes.add(key);
  applyRoutes(scroll);
 }
 function toggleRoute(key){
- if(key==="all")activeRoutes.clear();else if(activeRoutes.has(key))activeRoutes.delete(key);else activeRoutes.add(key);
- applyRoutes(false);
+ setRoute(key,false);
 }
 function applyRoutes(scroll=false){
  curRoute=buildCurrentRoute();activeLevel="all";searchTerm="";
  document.getElementById("dagLevel").value="all";document.getElementById("dagSearch").value="";
  clearSelection();
- document.querySelectorAll("[data-route]:not([data-scroll])").forEach(b=>{const k=b.dataset.route;b.setAttribute("aria-pressed",String(k==="all"?activeRoutes.size===0:activeRoutes.has(k)));});
+ document.querySelectorAll("[data-route]:not([data-scroll])").forEach(b=>{const k=b.dataset.route;b.setAttribute("aria-pressed",String(activeRoutes.has(k)));});
  document.querySelectorAll("[data-route-count]").forEach(e=>e.textContent=`${ROUTES[e.dataset.routeCount].ids.size}개 학습 노드`);
- const go=document.getElementById("routeGo");if(go)go.textContent=activeRoutes.size?`${curRoute.name} · ${curRoute.ids.size}개 노드 지도 보기 ↓`:"전체 지도 보기 ↓";
- const gn=document.getElementById("routeGoNote");if(gn)gn.textContent=activeRoutes.size>1?`공통 노드 ${curRoute.common.size}개 · 다시 누르면 해제`:activeRoutes.size?"다른 경로를 더 눌러 함께 볼 수 있습니다.":"여러 경로를 함께 고를 수 있습니다.";
+ const go=document.getElementById("routeGo");if(go)go.textContent=`${curRoute.name} · ${curRoute.ids.size}개 노드 지도 보기 ↓`;
+ const gn=document.getElementById("routeGoNote");if(gn)gn.textContent=`공통 노드 ${curRoute.common.size}개 · 다른 경로를 누르면 전환됩니다.`;
  try{localStorage.setItem("neuroai-mipre-routes-v1",JSON.stringify([...activeRoutes]));}catch(e){}
  activeTracks.clear();routeNodes().forEach(m=>activeTracks.add(m.track));
  renderTrackFilters();renderDag(true);
@@ -4247,8 +4239,8 @@ function jumpNode(id,scroll=false){
  // 현재 선택에 없으면 그 노드가 필요한 경로(트랙을 직접 소유한 경로 우선)를 선택에 더한다.
  if(!curRoute.ids.has(id)){
   const key=ROUTE_KEYS.find(k=>ROUTES[k].tracks.includes(m.track))||ROUTE_KEYS.find(k=>ROUTES[k].ids.has(id));
-  if(key)activeRoutes.add(key);else activeRoutes.clear();
-  applyRoutes(false);
+  if(!key)return;
+  setRoute(key,false);
  }
  activeLevel="all";searchTerm="";document.getElementById("dagLevel").value="all";document.getElementById("dagSearch").value="";
  if(scroll)document.getElementById("curriculum").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
@@ -4259,16 +4251,16 @@ window.jumpNode=jumpNode;
 function routeNeedsHtml(id){
   const m=MODULE_BY_ID.get(id), des=[...descendantsOf(id)];
   const keys=ROUTE_KEYS.filter(k=>ROUTES[k].ids.has(id));
-  if(!keys.length)return `<h4>이 과목이 필요한 경로</h4><p class="need-none">네 경로 어디에도 선수로 쓰이지 않는 선택 과목입니다.</p>`;
+  if(!keys.length)return `<h4>이 과목이 필요한 경로</h4><p class="need-none">세 경로 어디에도 선수로 쓰이지 않는 선택 과목입니다.</p>`;
   const rows=keys.map(k=>{
     const r=ROUTES[k], core=r.tracks.includes(m.track), users=des.filter(x=>r.tracks.includes(MODULE_BY_ID.get(x).track));
     const ex=users.slice(0,4).join(", ")+(users.length>4?" …":"");
     const note=core?`<b>핵심 과목</b>${users.length?` <span class="muted">· 이 경로의 후속 ${users.length}개 (${ex})</span>`:""}`
                    :`공유 선수 <span class="muted">· 이 경로의 ${users.length}개 과목이 의존 (${ex})</span>`;
-    return `<li><button class="need-chip" style="--route:${ROUTE_COLOR[k]}" data-need="${k}" aria-pressed="${activeRoutes.has(k)}" title="지도 선택에 ${activeRoutes.has(k)?"서 제거":" 추가"}">${activeRoutes.has(k)?"✓ ":""}${ROUTE_SHORT[k]}</button><span>${note}</span></li>`;
+    return `<li><button class="need-chip" style="--route:${ROUTE_COLOR[k]}" data-need="${k}" aria-pressed="${activeRoutes.has(k)}" title="${ROUTE_SHORT[k]} 경로로 전환">${activeRoutes.has(k)?"✓ ":""}${ROUTE_SHORT[k]}</button><span>${note}</span></li>`;
   });
   const missing=ROUTE_KEYS.filter(k=>!keys.includes(k)).map(k=>ROUTE_SHORT[k]);
-  return `<h4>이 과목이 필요한 경로 · ${keys.length}/4</h4><ul class="need-list">${rows.join("")}</ul>${missing.length?`<p class="need-none">필요 없는 경로: ${missing.join(", ")}</p>`:""}`;
+  return `<h4>이 과목이 필요한 경로 · ${keys.length}/3</h4><ul class="need-list">${rows.join("")}</ul>${missing.length?`<p class="need-none">필요 없는 경로: ${missing.join(", ")}</p>`:""}`;
 }
 function renderDetail(id){
   const m=MODULE_BY_ID.get(id);if(!m)return;const meta=TRACK_META[m.track], prereq=m.deps||[], next=routeNodes().filter(x=>(x.deps||[]).includes(id)).map(x=>x.id);
@@ -4283,7 +4275,7 @@ function renderDetail(id){
   <div class="task"><b>자가 점검 과제</b>${esc(m.task)}</div><label class="dag-complete"><input id="detailDone" type="checkbox" ${done.has(id)?'checked':''}>이 노드 완료</label>`;
   document.getElementById("detailDone").addEventListener("change",e=>{e.target.checked?done.add(id):done.delete(id);persist();renderDag(false);renderDetail(id);});
   detailRoot.querySelectorAll("[data-need]").forEach(b=>b.addEventListener("click",()=>{
-    const k=b.dataset.need;activeRoutes.has(k)?activeRoutes.delete(k):activeRoutes.add(k);applyRoutes(false);
+    const k=b.dataset.need;setRoute(k,false);
     if(curRoute.ids.has(id)){selectNode(id);focusNode(id);}
   }));
 }
@@ -4303,7 +4295,7 @@ function updateProgress(){
  document.getElementById("progressFill").style.width=`${total?100*n/total:0}%`;
  document.getElementById("readyLabel").textContent=`${searchTerm||activeLevel!=="all"?`일치 ${visible.length} · `:""}시작 가능 ${ready}`;
  document.querySelector("#curriculum h2").textContent=`${curRoute.name} · ${total}개 노드`;
- document.getElementById("routeSummary").textContent=`${curRoute.description} · 공유 선수과목 포함${curRoute.common?` · 선택 경로 공통 ${curRoute.common.size}개`:""} · 검색/난이도 일치 ${visible.length}/${total}개 · ${activeRoutes.size?`전체 ${ALL_MODULES.length}개 중 선택 경로만 표시`:"전체 경로 표시"}`;
+ document.getElementById("routeSummary").textContent=`${curRoute.description} · 공유 선수과목 포함${curRoute.common?` · 다른 경로와 공통 ${curRoute.common.size}개`:""} · 검색/난이도 일치 ${visible.length}/${total}개 · 선택 경로만 표시`;
 }
 
 function persist(){try{localStorage.setItem("neuroai-mipre-dag-v10",JSON.stringify([...done]));}catch(e){}}
@@ -4314,7 +4306,7 @@ function setView(){dagSvg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} 
 function clampView(){const minW=Math.min(world.w,420),minH=Math.min(world.h,260);view.w=Math.max(minW,Math.min(view.w,world.w*1.4));view.h=Math.max(minH,Math.min(view.h,world.h*1.4));view.x=Math.max(-80,Math.min(view.x,world.w-view.w+80));view.y=Math.max(-80,Math.min(view.y,world.h-view.h+80));}
 function initialDagView(){
   const r=dagSvg.getBoundingClientRect(),narrow=r.width<700;
-  if((!activeRoutes.size||curRoute.ids.size>48)&&!narrow){fitDag();return;}
+  if((curRoute.ids.size>48)&&!narrow){fitDag();return;}
   /* 좁은 화면에서는 전체 맞춤 시 글자가 읽히지 않으므로 왼쪽(기초 노드)부터 읽을 수 있는 배율로 연다. */
   const aspect=narrow?r.width/Math.max(1,r.height):Math.max(.8,r.width/Math.max(1,r.height));
   const w=Math.min(world.w,narrow?Math.max(560,r.width*1.6):1800),h=Math.min(world.h,w/aspect);
@@ -4345,7 +4337,7 @@ function centerNode(id){const p=nodeCenter(id);if(!p)return;view.x=p.x-view.w/2;
 function focusNode(id){const p=nodeCenter(id);if(!p)return;const r=dagSvg.getBoundingClientRect(),aspect=Math.max(.8,r.width/Math.max(1,r.height));const targetW=Math.min(1250,world.w),targetH=Math.min(world.h,targetW/aspect);view={x:p.x-targetW/2,y:p.y-targetH/2,w:targetW,h:targetH};clampView();setView();}
 
 restore();
-try{JSON.parse(localStorage.getItem("neuroai-mipre-routes-v1")||"[]").forEach(k=>{if(ROUTE_KEYS.includes(k))activeRoutes.add(k);});}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("neuroai-mipre-routes-v1")||"[]");const key=Array.isArray(saved)?saved.map(k=>k==="neuroai"?"snn":k).find(k=>ROUTE_KEYS.includes(k)):null;if(key){activeRoutes.clear();activeRoutes.add(key);}}catch(e){}
 applyRoutes(false);
 document.getElementById("bciHours").textContent=BCI_MODULES.reduce((n,m)=>n+parseInt(m.hours),0);
 const bciCoreIds=new Set(["I11",...ancestorsOf("I11")]);
