@@ -594,7 +594,7 @@ $$
 
 - $$K(\tau)$$: spike train을 stimulus로 변환하는 decoding filter
 - $$\bar r$$: 평균 firing rate
-- $<span markdown="0">\(\tau_0\)</span>$: **decoding delay**. 지금까지의 spike로 시각 $$t-\tau_0$$의 자극을 복원한다.
+- $$\tau_0$$: **decoding delay**. 지금까지의 spike로 시각 $$t-\tau_0$$의 자극을 복원한다.
 
 Spike train을 대입하면 각 spike 위치에 kernel을 한 번씩 더하는 계산으로 볼 수 있다. 평균 firing-rate 보정항도 함께 적용된다.
 
@@ -763,7 +763,7 @@ $$
 </details>
 
 <details markdown="1">
-<summary><strong>Q6. Spike-train decoding에서 $\tau_0$가 필요한 이유는?</strong></summary>
+<summary><strong>Q6. Spike-train decoding에서 <span markdown="0">\(\tau_0\)</span>가 필요한 이유는?</strong></summary>
 
 뉴런의 spike는 자극보다 지연되어 발생한다. $$\tau_0>0$$로 두면 현재까지의 spike 정보를 이용해 **조금 과거의 자극**을 재구성한다. 큰 delay는 더 많은 반응 정보를 사용할 여지를 주지만 복원 결과를 늦게 얻는다는 단점이 있다.
 
