@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "수리통계학 7장 - 충분성과 최적 추정 (Sufficiency and Optimal Estimation)"
+title: "수리통계학 7장 - 충분성 (Sufficiency)"
 date: 2026-11-30 22:13:00 +0900
 description: "MVUE, 손실과 위험, 충분통계량, 인수분해 정리, Rao–Blackwell, 완비성, Lehmann–Scheffé, 지수족"
 tags: [math, statistics, mathematical-statistics]
@@ -9,11 +9,11 @@ toc:
   sidebar: left
 ---
 
-# 7. Sufficiency and Optimal Estimation
+# 7. Sufficiency
 
 [Chapter 6]({{ '/blog/2026/mathematical-statistics-chapter-6/' | relative_url }})에서는 최대우도추정과 Fisher information으로 추정량의 점근적 성질을 분석하였다. 이번 장의 목표는 유한 표본에서도 최적의 불편추정량을 구하는 것이다.
 
-이를 위해 관측값을 모수에 관한 정보를 잃지 않고 압축할 수 있는지, 그 압축을 통해 추정량을 개선할 수 있는지, 최적 추정량이 유일한지를 차례로 연구한다. 이 글은 수리통계학 개인 학습 노트의 7.1–7.7절을 바탕으로 한다.
+이를 위해 관측값을 모수에 관한 정보를 잃지 않고 압축할 수 있는지, 그 압축을 통해 추정량을 개선할 수 있는지, 최적 추정량이 유일한지를 차례로 연구한다. 이 글은 Hogg, McKean & Craig, *Introduction to Mathematical Statistics*, 8th ed. (Pearson, 2019), pp. 413–467와 개인 학습 노트를 바탕으로 재구성하였다. 교재의 모든 주요 절을 요약하되 예제와 증명은 독립적으로 서술한다.
 
 ---
 
@@ -385,7 +385,7 @@ $$
 
 하지만 완비충분통계량의 함수 중 불편한 것을 찾으면 Lehmann–Scheffé 정리를 적용할 수 있다.
 
-### 7.6.1. Example: Bernoulli Variance
+### Example: Bernoulli Variance
 
 $$X_i\sim\operatorname{Bernoulli}(p)$$이고 $$T=\sum_iX_i\sim\operatorname{Bin}(n,p)$$라 하자. 자연모수 $$\log(p/(1-p))$$가 실수 전체를 움직이므로 $$T$$는 완비충분통계량이다. 따라서 $$\hat p=T/n$$은 $$p$$의 UMVUE이다.
 
@@ -421,7 +421,7 @@ $$
 
 이다.
 
-### 7.6.2. Factorial Moments
+### Factorial Moments
 
 같은 모형에서 $$p^k$$를 추정하려면 이항분포의 계승적률을 사용할 수 있다.
 
@@ -438,6 +438,20 @@ $$
 $$
 
 은 $$p^k$$의 불편추정량이고 동시에 UMVUE이다. 이를 활용하여 모수의 다항식에 대한 추정량을 구성할 수 있다.
+
+---
+
+
+### 7.6.1. Bootstrap Standard Errors
+
+통계량 $T$의 분산을 해석적으로 구하기 어려울 때 원표본에서 복원추출한 $B$개의 크기 $n$ 표본으로 $T_1^*,\ldots,T_B^*$를 계산한다. Bootstrap 표준오차 추정치는
+
+$
+\widehat{\operatorname{se}}_{\rm boot}(T)
+=\sqrt{\frac1{B-1}\sum_{b=1}^B(T_b^*-\bar T^*)^2}.
+$
+
+이는 경험분포를 모집단 분포의 대용으로 사용하는 근사이며, 경계나 비정칙 통계량에서는 일관되지 않을 수도 있다.
 
 ---
 
@@ -496,6 +510,21 @@ $$
 
 ---
 
+
+## 7.8. Minimal Sufficiency and Ancillary Statistics
+
+최소충분통계량은 다른 모든 충분통계량의 함수로 표현되는 충분통계량이다. 지배모형에서 두 표본 $x,y$의 우도가 모수 전체에서 비례하는 것과 $T(x)=T(y)$가 동치라면 $T$는 최소충분통계량이다(영인 우도도 일관되게 처리한다).
+
+보조통계량(ancillary statistic)은 그 분포가 모수에 의존하지 않는 통계량이다. 위치모형 $X_i=\theta+W_i$에서 범위 $X_{(n)}-X_{(1)}$는 위치모수와 무관하다. 예를 들어 $U(\theta-1,\theta+1)$ 표본에서 최소값과 최대값의 쌍은 최소충분통계량이고 범위는 그 함수인 비퇴화 보조통계량이다. 따라서 이 최소충분통계량은 완비하지 않다.
+
+## 7.9. Sufficiency, Completeness, and Independence
+
+**Basu's theorem.** 완비충분통계량 $T$와 보조통계량 $A$는 독립이다. 임의의 가측집합 $B$에 대하여 충분성에 의해 $g_B(T)=P_\theta(A\in B\mid T)$는 모수에 무관한 함수로 선택할 수 있다. 보조성에 의해 $E_\theta[g_B(T)]=P_\theta(A\in B)=c_B$는 상수이다. 완비성을 적용하면 $g_B(T)=c_B$가 거의 확실하게 성립하므로 독립이다.
+
+분산이 알려진 정규모집단에서 $\bar X$는 평균에 대한 완비충분통계량이며 $S^2$의 분포는 평균에 의존하지 않는다. 따라서 Basu 정리로 표본평균과 표본분산의 독립성을 다시 얻을 수 있다.
+
+---
+
 ## Summary
 
 좋은 불편추정량을 구성하는 일반적인 순서는 다음과 같다.
@@ -510,3 +539,8 @@ CRLB는 정칙모형에서 분산의 하한을 제시한다. Rao–Blackwell과 
 Chapter 4에서 시작한 통계적 추론의 기본 문제는 Chapter 5의 점근이론, Chapter 6의 우도 기반 추정, Chapter 7의 충분성과 유한 표본 최적성으로 이어진다.
 
 [이전: Chapter 6]({{ '/blog/2026/mathematical-statistics-chapter-6/' | relative_url }}) · [처음: Chapter 4]({{ '/blog/2026/mathematical-statistics-chapter-4/' | relative_url }})
+
+## References
+
+- R. V. Hogg, J. W. McKean, A. T. Craig, *Introduction to Mathematical Statistics*, 8th ed., Pearson, 2019, pp. 413–467. [Publisher](https://www.pearson.com/en-us/subject-catalog/p/introduction-to-mathematical-statistics/P200000006211?view=educator).
+- [Author's errata](https://cs.wmich.edu/~mckean/hmchomepage/Errata/erratc.pdf).
