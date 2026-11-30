@@ -1,0 +1,378 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> 마르코프 부등식과 체비쇼프 부등식 (Markov and Chebyshev Inequalities) | HyeonTaek Kang </title> <meta name="author" content="HyeonTaek Kang"> <meta name="description" content="기댓값과 분산만으로 꼬리확률을 제한하는 원리, 지시함수를 이용한 증명, 등호 조건, 약한 대수의 법칙 및 Chernoff bound와의 관계"> <meta name="keywords" content="HyeonTaek Kang, Pusan National University, computational neuroscience, reinforcement learning, graph algorithms, spiking neural networks, BCI, time series analysis"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8E%93&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://corntofu.github.io/blog/2026/markov-and-chebyshev-inequalities/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">HyeonTaek</span> Kang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/curriculum/">learning map </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <style type="text/css">
+    /* Make Markdown heading levels visually distinct throughout the blog. */
+.post .post-content #markdown-content h1,
+.post .post-content #markdown-content h2,
+.post .post-content #markdown-content h3 {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+}
+
+.post .post-content #markdown-content h1 {
+  font-size: 2.15rem;
+  margin-top: 2.6rem;
+  margin-bottom: 1.45rem;
+}
+
+.post .post-content #markdown-content h2 {
+  font-size: 1.75rem;
+  margin-top: 2.3rem;
+  margin-bottom: 1.3rem;
+}
+
+.post .post-content #markdown-content h3 {
+  font-size: 1.38rem;
+  margin-top: 1.9rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Avoid an oversized gap when a post already places an HR before a title. */
+.post .post-content #markdown-content hr + h1,
+.post .post-content #markdown-content hr + h2,
+.post .post-content #markdown-content hr + h3 {
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .post .post-content #markdown-content h1 { font-size: 1.9rem; }
+  .post .post-content #markdown-content h2 { font-size: 1.55rem; }
+  .post .post-content #markdown-content h3 { font-size: 1.25rem; }
+}
+
+  </style> <div class="post"> <header class="post-header"> <h1 class="post-title">마르코프 부등식과 체비쇼프 부등식 (Markov and Chebyshev Inequalities)</h1> <p class="post-meta"> Created on November 30, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/math"> <i class="fa-solid fa-hashtag fa-sm"></i> math</a>   <a href="/blog/tag/probability"> <i class="fa-solid fa-hashtag fa-sm"></i> probability</a>   <a href="/blog/tag/statistics"> <i class="fa-solid fa-hashtag fa-sm"></i> statistics</a>   <a href="/blog/tag/mathematical-statistics"> <i class="fa-solid fa-hashtag fa-sm"></i> mathematical-statistics</a>   ·   <a href="/blog/category/mathematics"> <i class="fa-solid fa-tag fa-sm"></i> mathematics</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <h1 id="markov-and-chebyshev-inequalities">Markov and Chebyshev Inequalities</h1> <p>확률변수의 분포를 정확히 알지 못하더라도 기댓값이나 분산을 알고 있다면 극단적인 사건의 확률을 제한할 수 있다. 마르코프 부등식(Markov’s inequality)과 체비쇼프 부등식(Chebyshev’s inequality)은 이러한 distribution-free tail bound의 가장 기본적인 예이다.</p> <p>두 부등식의 공통 원리는 사건의 지시함수(indicator function)를 적절한 비음수 확률변수로 위에서 제한한 후 기댓값을 취하는 것이다. 이 관점에서 약한 대수의 법칙까지 유도해 보자.</p> <hr> <h2 id="1-indicator-function-and-probability">1. Indicator Function and Probability</h2> <p>확률공간 \((\Omega,\mathcal F,P)\)의 사건 \(A\in\mathcal F\)에 대해</p> \[\mathbf 1_A(\omega)= \begin{cases} 1,&amp;\omega\in A,\\ 0,&amp;\omega\notin A \end{cases}\] <p>라고 정의하면</p> \[E[\mathbf 1_A]=P(A).\] <p>따라서 어떤 비음수 확률변수 \(Y\)가 모든 결과에서 (또는 거의 확실하게) \(\mathbf 1_A\le Y\)를 만족한다면 기댓값의 단조성으로</p> \[P(A)\le E[Y]\] <p>를 얻는다. 확률에 관한 문제를 적절한 함수의 기댓값에 관한 문제로 변환하는 것이다.</p> <hr> <h2 id="2-markovs-inequality">2. Markov’s Inequality</h2> <p><strong>Theorem.</strong> \(X\ge0\) almost surely이고 \(E[X]&lt;\infty\)라고 하자. 모든 \(a&gt;0\)에 대해</p> \[\boxed{P(X\ge a)\le\frac{E[X]}a.}\] <h3 id="21-proof">2.1. Proof</h3> <p>모든 결과에 대해</p> \[X\ge a\mathbf1_{\{X\ge a\}}\] <p>이다. 실제로 \(X\ge a\)이면 우변은 \(a\)이고, 그렇지 않으면 우변은 0이다. 양변에 기댓값을 취하면</p> \[E[X]\ge aE[\mathbf1_{\{X\ge a\}}]=aP(X\ge a).\] <p>\(a&gt;0\)이므로 양변을 \(a\)로 나누면 증명이 끝난다.</p> <h3 id="22-interpretation-and-sharpness">2.2. Interpretation and Sharpness</h3> <p>기댓값은 큰 값이 등장할 수 있는 확률에 일종의 예산을 부과한다. 예를 들어 확률변수가 100 이상인 사건은 그 자체만으로 전체 기댓값에 최소한 \(100P(X\ge100)\)을 기여한다.</p> <p>\(E[X]=10\)인 비음수 확률변수라면 \(P(X\ge100)\le0.1\)이다. 이는 실제 확률이 10%라는 뜻이 아니라 10%를 넘을 수 없다는 의미이다.</p> <p>\(0\le m\le a\)일 때 다음 두 점 분포를 생각하자.</p> \[P(X=a)=\frac ma,\qquad P(X=0)=1-\frac ma.\] <p>그러면 \(E[X]=m\)이고 \(P(X\ge a)=m/a\)이다. 즉 평균과 비음수 조건만 주어지면 이 상한은 일반적으로 개선할 수 없다. 정확히는 \(\min\{1,E[X]/a\}\)가 자연스러운 상한이다.</p> <p>\(P(X\ge a)=E[X]/a\)가 성립할 필요충분조건은 \(X\in\{0,a\}\) almost surely이다. 이는 증명에서 사용한 비음수 차 \(X-a\mathbf1_{\{X\ge a\}}\)의 기댓값이 0일 조건으로 확인할 수 있다.</p> <h3 id="23-generalized-markov-inequality">2.3. Generalized Markov Inequality</h3> <table> <tbody> <tr> <td>실수값 확률변수 \(X\)에 대해 $$</td> <td>X</td> <td>^p\(는 비음수이다.\)p&gt;0\(이고\)E[</td> <td>X</td> <td>^p]&lt;\infty$$라면</td> </tr> </tbody> </table> \[\boxed{P(|X|\ge a)\le\frac{E[|X|^p]}{a^p}.}\] <p>보다 일반적으로 비음수 비감소함수 \(g\)와 \(g(a)&gt;0\)에 대해</p> \[P(X\ge a)\le \frac{E[g(X)]}{g(a)}\] <p>이다(해당 기댓값이 존재한다고 가정한다). \(g\)가 엄격히 증가할 필요는 없다. 이 함수의 선택이 체비쇼프 부등식과 지수적 꼬리 상한의 차이를 만든다.</p> <hr> <h2 id="3-chebyshevs-inequality">3. Chebyshev’s Inequality</h2> <p><strong>Theorem.</strong> \(E[X]=\mu\)이고 \(\operatorname{Var}(X)=\sigma^2&lt;\infty\)라면 모든 \(\epsilon&gt;0\)에 대해</p> \[\boxed{P(|X-\mu|\ge\epsilon)\le\frac{\sigma^2}{\epsilon^2}.}\] <h3 id="31-proof">3.1. Proof</h3> <p>\(Y=(X-\mu)^2\)는 항상 비음수이며 \(E[Y]=\sigma^2\)이다. 마르코프 부등식을 \(Y\)와 임계값 \(\epsilon^2\)에 적용한다.</p> \[\begin{aligned} P(|X-\mu|\ge\epsilon) &amp;=P((X-\mu)^2\ge\epsilon^2)\\ &amp;\le\frac{E[(X-\mu)^2]}{\epsilon^2}\\ &amp;=\frac{\sigma^2}{\epsilon^2}. \end{aligned}\] <p>결국 체비쇼프 부등식은 중심화한 확률변수의 제곱에 대한 마르코프 부등식이다. 정규성, 대칭성, 독립성은 이 정리 자체의 가정이 아니다.</p> <h3 id="32-standard-deviation-form">3.2. Standard Deviation Form</h3> <p>\(\sigma&gt;0\)이고 \(k&gt;0\)에 대해 \(\epsilon=k\sigma\)를 대입하면</p> \[P(|X-\mu|\ge k\sigma)\le\frac1{k^2}, \qquad P(|X-\mu|&lt;k\sigma)\ge1-\frac1{k^2}.\] <table> <thead> <tr> <th>Distance</th> <th style="text-align: right">Maximum outside probability</th> <th style="text-align: right">Minimum inside probability</th> </tr> </thead> <tbody> <tr> <td>2 standard deviations</td> <td style="text-align: right">25%</td> <td style="text-align: right">75%</td> </tr> <tr> <td>3 standard deviations</td> <td style="text-align: right">11.11%</td> <td style="text-align: right">88.89%</td> </tr> <tr> <td>4 standard deviations</td> <td style="text-align: right">6.25%</td> <td style="text-align: right">93.75%</td> </tr> </tbody> </table> <p>정규분포의 68–95–99.7 규칙과 달리 이 상한은 유한분산을 가진 모든 분포에 적용할 수 있다. 그 일반성 때문에 특정 분포에 대해서는 상당히 느슨할 수 있다.</p> <table> <tbody> <tr> <td>예를 들어 \(X\sim N(0,1)\)에서 $$P(</td> <td>X</td> <td>\ge3)\approx0.00270\(이지만 체비쇼프 부등식의 상한은\)1/9\approx0.1111$$이다.</td> </tr> </tbody> </table> <h3 id="33-equality-case">3.3. Equality Case</h3> <p>\(k\ge1\)이고 \(\sigma&gt;0\)라고 하자. 다음 분포에서는</p> \[P(X=\mu-k\sigma)=P(X=\mu+k\sigma)=\frac1{2k^2}, \qquad P(X=\mu)=1-\frac1{k^2}.\] <p>직접 계산하면 평균은 \(\mu\), 분산은 \(\sigma^2\)이며</p> \[P(|X-\mu|\ge k\sigma)=\frac1{k^2}.\] <p>따라서 평균과 분산 외에 아무런 정보를 가정하지 않을 때 이 상한은 실제로 달성된다. 반대로 등호가 성립하면 마르코프 부등식의 등호 조건에 따라 \(X-\mu\)는 거의 확실하게 \(0,\pm k\sigma\) 중 하나이고, 평균과 분산 조건이 위 확률을 결정한다.</p> <hr> <h2 id="4-weak-law-of-large-numbers-wlln">4. Weak Law of Large Numbers (WLLN)</h2> <p>\(X_1,\ldots,X_n\)이 iid이고 공통 평균과 분산이 각각 \(\mu,\sigma^2&lt;\infty\)라고 하자.</p> \[\bar X_n=\frac1n\sum_{i=1}^nX_i.\] <p>기댓값의 선형성에 의해</p> \[E[\bar X_n]=\mu.\] <p>독립성으로 교차 공분산이 0이므로</p> \[\operatorname{Var}(\bar X_n) =\frac1{n^2}\sum_{i=1}^n\operatorname{Var}(X_i) =\frac{\sigma^2}{n}.\] <p>체비쇼프 부등식에 의해 임의의 \(\epsilon&gt;0\)에 대해</p> \[\boxed{ P(|\bar X_n-\mu|\ge\epsilon) \le\frac{\sigma^2}{n\epsilon^2} \longrightarrow0. }\] <p>따라서 \(\bar X_n\overset P\longrightarrow\mu\)이다. 표본평균이 모집단 평균의 일치추정량이라는 사실도 동시에 얻는다. 이 증명은 유한분산과 독립성(사실 쌍별 무상관이면 충분)을 사용한다. iid의 약한 대수의 법칙은 더 일반적으로 유한한 절대 1차 적률만으로도 성립하지만, 그 경우 이 유한분산 증명을 그대로 적용할 수 없다.</p> <h3 id="41-sample-size-guarantee">4.1. Sample Size Guarantee</h3> <p>오차가 \(\epsilon\) 이상일 확률을 \(\delta\) 이하로 제한하려면</p> \[n\ge\frac{\sigma^2}{\delta\epsilon^2}\] <p>이면 충분하다. 이는 필요한 표본 수의 보수적인 충분조건이지 정확한 최소 표본 수는 아니다.</p> <p>Bernoulli 표본에서는 \(\sigma^2=p(1-p)\le1/4\)이므로</p> \[P(|\hat p-p|\ge\epsilon)\le\frac1{4n\epsilon^2}.\] <p>예를 들어 오차 0.05, 실패확률 0.05를 목표로 하면 \(n\ge2000\)이면 이 부등식만으로 보장할 수 있다. 실제로 더 적은 표본으로도 목표를 달성할 수 있지만, 그것은 더 강한 분포 정보나 꼬리 상한이 필요하다.</p> <p>자세한 수렴 개념은 <a href="/blog/2026/mathematical-statistics-chapter-5/">수리통계학 5장 — Consistency and Limiting Distributions</a>을 참고한다.</p> <hr> <h2 id="5-further-extensions">5. Further Extensions</h2> <h3 id="51-cantellis-inequality-one-sided-chebyshev">5.1. Cantelli’s Inequality (One-sided Chebyshev)</h3> <p>체비쇼프 부등식은 양쪽 꼬리를 함께 제한한다. 한쪽 꼬리만 필요할 경우 \(Y=X-\mu\), \(a&gt;0\), \(t\ge0\)에 대해</p> \[P(Y\ge a)\le P((Y+t)^2\ge(a+t)^2) \le\frac{\sigma^2+t^2}{(a+t)^2}.\] <p>우변을 최소화하는 \(t=\sigma^2/a\)를 대입하면</p> \[\boxed{P(X-\mu\ge a)\le\frac{\sigma^2}{\sigma^2+a^2}.}\] <p>왼쪽 꼬리에도 \(-Y\)를 사용해 같은 결과를 얻는다. 분산만 사용하는 양측 체비쇼프 상한보다 한쪽 꼬리에서 더 강하다.</p> <h3 id="52-chernoff-bound-exponential-markov">5.2. Chernoff Bound (Exponential Markov)</h3> <p>적률생성함수 \(M_X(t)=E[e^{tX}]\)가 어떤 \(t&gt;0\)에서 유한하다면 마르코프 부등식으로</p> \[P(X\ge a) =P(e^{tX}\ge e^{ta}) \le e^{-ta}M_X(t).\] <p>따라서</p> \[P(X\ge a)\le \inf_{t&gt;0:\ M_X(t)&lt;\infty}e^{-ta}M_X(t).\] <p>예를 들어 \(Z\sim N(0,1)\)에서 \(M_Z(t)=e^{t^2/2}\)이므로 \(a&gt;0\)에 대해 \(t=a\)를 선택하면</p> \[P(Z\ge a)\le e^{-a^2/2},\qquad P(|Z|\ge a)\le2e^{-a^2/2}.\] <p>이는 지수적 꼬리 상한의 예이다. 하지만 유한분산만으로 MGF의 존재가 보장되지는 않는다. 각 부등식은 사용 가능한 적률과 분포 가정에 맞추어 선택해야 한다.</p> <hr> <h2 id="summary">Summary</h2> <table> <thead> <tr> <th>Inequality</th> <th>Required information</th> <th>Bound</th> <th> </th> <th> </th> </tr> </thead> <tbody> <tr> <td>Markov</td> <td>Nonnegative X, finite mean</td> <td>\(P(X\ge a)\le E[X]/a\)</td> <td> </td> <td> </td> </tr> <tr> <td>Chebyshev</td> <td>Finite variance</td> <td>$$P(</td> <td>X-\mu</td> <td>\ge a)\le\sigma^2/a^2$$</td> </tr> <tr> <td>Cantelli</td> <td>Finite variance, one-sided event</td> <td>\(P(X-\mu\ge a)\le\sigma^2/(\sigma^2+a^2)\)</td> <td> </td> <td> </td> </tr> <tr> <td>Chernoff</td> <td>Finite exponential moment</td> <td>\(P(X\ge a)\le e^{-ta}M_X(t)\)</td> <td> </td> <td> </td> </tr> </tbody> </table> <p>핵심은 꼬리 사건의 지시함수를 비음수 함수로 상계한 뒤 기댓값을 취하는 것이다. 마르코프에서 제곱함수를 선택하면 체비쇼프, 지수함수를 선택하면 Chernoff 방식이 나온다. 분포의 적은 정보만으로 보편적인 보장을 얻는 대신 상한이 느슨할 수 있다는 점을 기억하자.</p> <h2 id="references">References</h2> <ul> <li>R. V. Hogg, J. W. McKean, A. T. Craig, <em>Introduction to Mathematical Statistics</em>, 8th ed., Pearson, 2019, Section 1.10 and Chapter 5.</li> <li><a href="https://theory.stanford.edu/~blynn/pr/markov.html" rel="external nofollow noopener" target="_blank">Stanford — The Markov and Chebyshev Inequalities</a></li> <li><a href="https://faculty.washington.edu/yenchic/20A_stat512/Lec3_Expectation.html" rel="external nofollow noopener" target="_blank">University of Washington — Expectation and Basic Asymptotic Theories</a></li> <li><a href="https://www.stat.cmu.edu/~cshalizi/sml/21/lectures/05/lecture-05.html" rel="external nofollow noopener" target="_blank">Carnegie Mellon University — Deviation Bounds I</a></li> </ul> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-3/">수리통계학 3장 - 주요 확률분포 (Some Special Distributions)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-4/">수리통계학 4장 - 기초 통계적 추론 (Some Elementary Statistical Inferences)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-5/">수리통계학 5장 - 일치성과 극한분포 (Consistency and Limiting Distributions)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-6/">수리통계학 6장 - 최대우도법 (Maximum Likelihood Methods)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-7/">수리통계학 7장 - 충분성 (Sufficiency)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-9/">수리통계학 9장 - 정규 선형모형의 추론 (Inferences About Normal Linear Models)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-11/">수리통계학 11장 - 베이즈 통계학 (Bayesian Statistics)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-4/">선형대수와 군 4장 - 선형사상 (Linear Map)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-3/">선형대수와 군 3장 - 기저와 차원 (Basis and Dimension)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/dayan-abbott-chapter-4/">Dayan &amp; Abbott Chapter 4 — Information Theory</a> </li> </ul> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 HyeonTaek Kang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-learning-map",
+          title: "learning map",
+          description: "Interactive learning roadmap for Graph Theory, GNN, SNN, NeuroAI and BCI.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/curriculum/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-마르코프-부등식과-체비쇼프-부등식-markov-and-chebyshev-inequalities",
+        
+          title: "마르코프 부등식과 체비쇼프 부등식 (Markov and Chebyshev Inequalities)",
+        
+        description: "기댓값과 분산만으로 꼬리확률을 제한하는 원리, 지시함수를 이용한 증명, 등호 조건, 약한 대수의 법칙 및 Chernoff bound와의 관계",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/markov-and-chebyshev-inequalities/";
+          
+        },
+      },{id: "post-수리통계학-3장-주요-확률분포-some-special-distributions",
+        
+          title: "수리통계학 3장 - 주요 확률분포 (Some Special Distributions)",
+        
+        description: "이항·음이항·다항·초기하·포아송·감마·카이제곱·베타·정규·t·F 분포, 다변량 정규분포와 혼합분포",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-3/";
+          
+        },
+      },{id: "post-수리통계학-4장-기초-통계적-추론-some-elementary-statistical-inferences",
+        
+          title: "수리통계학 4장 - 기초 통계적 추론 (Some Elementary Statistical Inferences)",
+        
+        description: "표본과 통계량, 신뢰구간, 순서통계량, 가설검정, 카이제곱 검정, Monte Carlo",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-4/";
+          
+        },
+      },{id: "post-수리통계학-5장-일치성과-극한분포-consistency-and-limiting-distributions",
+        
+          title: "수리통계학 5장 - 일치성과 극한분포 (Consistency and Limiting Distributions)",
+        
+        description: "확률수렴, 약한 대수의 법칙, 분포수렴, 확률적 차수, 적률생성함수와 중심극한정리",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-5/";
+          
+        },
+      },{id: "post-수리통계학-6장-최대우도법-maximum-likelihood-methods",
+        
+          title: "수리통계학 6장 - 최대우도법 (Maximum Likelihood Methods)",
+        
+        description: "MLE, 정칙조건, Fisher Information, Cramér–Rao 하한, 점근정규성, 우도비 검정과 다모수 추정",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-6/";
+          
+        },
+      },{id: "post-수리통계학-7장-충분성-sufficiency",
+        
+          title: "수리통계학 7장 - 충분성 (Sufficiency)",
+        
+        description: "MVUE, 손실과 위험, 충분통계량, 인수분해 정리, Rao–Blackwell, 완비성, Lehmann–Scheffé, 지수족",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-7/";
+          
+        },
+      },{id: "post-수리통계학-9장-정규-선형모형의-추론-inferences-about-normal-linear-models",
+        
+          title: "수리통계학 9장 - 정규 선형모형의 추론 (Inferences About Normal Linear Models)",
+        
+        description: "One-way ANOVA, 비중심분포, 다중비교, Two-way ANOVA, 회귀분석, 상관계수 검정, 이차형식과 Craig 정리",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-9/";
+          
+        },
+      },{id: "post-수리통계학-11장-베이즈-통계학-bayesian-statistics",
+        
+          title: "수리통계학 11장 - 베이즈 통계학 (Bayesian Statistics)",
+        
+        description: "사전분포와 사후분포, Bayes 추정과 검정, 공액사전분포, Gibbs Sampling, 계층적 Bayes와 Empirical Bayes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-11/";
+          
+        },
+      },{id: "post-선형대수와-군-4장-선형사상-linear-map",
+        
+          title: "선형대수와 군 4장 - 선형사상 (Linear Map)",
+        
+        description: "선형사상, Kernel과 Image, 선형확장정리, 차원정리, 행 랭크와 열 랭크의 일치",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-4/";
+          
+        },
+      },{id: "post-선형대수와-군-3장-기저와-차원-basis-and-dimension",
+        
+          title: "선형대수와 군 3장 - 기저와 차원 (Basis and Dimension)",
+        
+        description: "일차결합, 일차독립, 기저의 존재, 교환 보조정리, 차원과 RREF",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-3/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-4-information-theory",
+        
+          title: "Dayan &amp; Abbott Chapter 4 — Information Theory",
+        
+        description: "Shannon entropy, mutual information, KL divergence, histogram equalization, factorial coding, whitening과 Wiener filtering, spike-train direct method를 유도하고 인터랙티브 예제로 설명한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-4/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-3-neural-decoding",
+        
+          title: "Dayan &amp; Abbott Chapter 3 — Neural Decoding",
+        
+        description: "Neural encoding의 역문제: Bayesian decoding, signal detection(d′·ROC·AUC), population vector, Poisson MLE, Fisher information·Cramér–Rao bound, spike-train reconstruction을 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-3/";
+          
+        },
+      },{id: "post-선형대수와-군-2장-벡터-공간-vector-spaces",
+        
+          title: "선형대수와 군 2장 - 벡터 공간 (Vector Spaces)",
+        
+        description: "벡터 공간의 공리, 부분공간, 다양한 벡터 공간의 예시와 동형사상",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-2-neural-encoding-ii-reverse-correlation-and-visual-receptive-fields",
+        
+          title: "Dayan &amp; Abbott Chapter 2 — Neural Encoding II: Reverse Correlation and Visual...",
+        
+        description: "Optimal linear kernel과 STA의 관계, Wiener–Hopf equation, LNP 모델, V1의 Gabor receptive field, complex-cell energy model, retina·LGN의 DoG를 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-1-neural-encoding-i-firing-rates-and-spike-statistics",
+        
+          title: "Dayan &amp; Abbott Chapter 1 — Neural Encoding I: Firing Rates and Spike...",
+        
+        description: "스파이크열의 수학적 표현에서 firing rate, kernel smoothing, tuning curve, spike-triggered average, Poisson process와 neural coding까지 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-1/";
+          
+        },
+      },{id: "post-선형대수와-군-1장-동치류와-분할",
+        
+          title: "선형대수와 군 1장: 동치류와 분할",
+        
+        description: "동치관계가 집합을 분할하는 이유를 증명하고, 합동식과 선형사상의 핵, 군의 잉여류에 연결한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/equivalence-classes-and-partitions/";
+          
+        },
+      },{id: "post-boj-22029-풀이",
+        
+          title: "BOJ 22029 풀이",
+        
+        description: "철도",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-22029/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-1-2-ode의-구조와-풀이법-선택",
+        
+          title: "공학수학 24일 학습 — Day 1–2: ODE의 구조와 풀이법 선택",
+        
+        description: "선형 ODE의 일반해와 특수해, 변수분리법, 적분인자법, 특성방정식, 미정계수법과 공진을 문제 풀이 중심으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-1-2/";
+          
+        },
+      },{id: "post-boj-18192-풀이",
+        
+          title: "BOJ 18192 풀이",
+        
+        description: "보고 정렬",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-18192/";
+          
+        },
+      },{id: "post-boj-16656-풀이",
+        
+          title: "BOJ 16656 풀이",
+        
+        description: "Interactive Array Guessing",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-16656/";
+          
+        },
+      },{id: "post-boj-26001-풀이",
+        
+          title: "BOJ 26001 풀이",
+        
+        description: "Jagged Skyline",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-26001/";
+          
+        },
+      },{id: "post-a-post-with-marimo-snippets",
+        
+          title: "a post with marimo snippets",
+        
+        description: "running Python in the browser with marimoa",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/marimo/";
+          
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6B%61%6E%67%68%74%31%32%31%39@%70%75%73%61%6E.%61%63.%6B%72", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/corntofu", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
