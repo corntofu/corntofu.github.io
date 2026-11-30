@@ -13,7 +13,7 @@ toc:
 
 [Chapter 4]({{ '/blog/2026/mathematical-statistics-chapter-4/' | relative_url }})에서 추정량과 검정통계량은 표본에 의존하는 확률변수라는 사실을 보았다. 이제 표본의 크기 자체를 증가시켜 보자. 추정량이 참값을 향해 가는 것과 그 추정량의 오차 분포가 특정 분포에 가까워지는 것은 다른 종류의 수렴이다.
 
-이 글은 수리통계학 개인 학습 노트의 5.1–5.3절을 바탕으로 정의, 증명 및 예제를 정리한다.
+이 글은 Hogg, McKean & Craig, *Introduction to Mathematical Statistics*, 8th ed. (Pearson, 2019), pp. 321–353와 개인 학습 노트를 바탕으로 재구성하였다. 교재의 모든 주요 절을 요약하되 예제와 증명은 독립적으로 서술한다.
 
 ---
 
@@ -198,6 +198,19 @@ MGF는 모든 분포에서 존재하지 않는다. 특성함수 $$\varphi_X(t)=E
 
 ---
 
+
+### 5.2.5. Delta Method
+
+$\sqrt n(T_n-\theta)\overset D\longrightarrow N(0,v)$이고 $g$가 $\theta$에서 미분 가능하면 Taylor 전개와 Slutsky 정리에 의해
+
+$
+\sqrt n(g(T_n)-g(\theta))\overset D\longrightarrow N(0,[g'(\theta)]^2v).
+$
+
+예를 들어 Bernoulli 비율의 logit 변환은 $g'(p)=1/[p(1-p)]$이므로 점근분산은 $1/[p(1-p)]$이다. 도함수가 0이면 일차 근사는 퇴화하므로 고차 전개가 필요할 수 있다.
+
+---
+
 ## 5.3. Central Limit Theorem (중심극한정리)
 
 **Theorem.** $$X_i$$가 iid이고 $$E[X_i]=\mu$$, $$0<\sigma^2=\operatorname{Var}(X_i)<\infty$$이면
@@ -278,6 +291,25 @@ $$p$$가 0이나 1에 가깝거나 표본이 작은 경우 정규근사의 정�
 
 ---
 
+
+## 5.4. Extensions to Multivariate Distributions
+
+확률벡터의 확률수렴은 각 성분의 확률수렴과 동치이다. iid $\mathbf X_i$의 평균벡터가 $\boldsymbol\mu$이고 공분산이 $\Sigma$이면
+
+$
+\bar{\mathbf X}_n\overset P\longrightarrow\boldsymbol\mu,\qquad
+\sqrt n(\bar{\mathbf X}_n-\boldsymbol\mu)\overset D\longrightarrow N_p(0,\Sigma).
+$
+
+임의의 고정 벡터 $a$에 대해 $a^\top\mathbf X_i$에 일변량 CLT를 적용하고 Cramér–Wold 정리를 이용하면 다변량 CLT를 얻는다. 성분별 분포수렴만으로 공동 분포수렴을 보장할 수는 없다. 미분 가능한 벡터함수 $g:\mathbb R^p\to\mathbb R^q$에 대해 Jacobian $J_g$를 사용하면 다변량 delta method는
+
+$
+\sqrt n(g(\bar{\mathbf X}_n)-g(\boldsymbol\mu))
+\overset D\longrightarrow N_q(0,J_g\Sigma J_g^\top).
+$
+
+---
+
 ## Summary
 
 - 확률수렴은 확률변수 사이의 오차가 작아지는 것을 의미한다.
@@ -288,3 +320,8 @@ $$p$$가 0이나 1에 가깝거나 표본이 작은 경우 정규근사의 정�
 다음 글에서는 이 도구들을 이용하여 최대우도추정량의 일치성과 점근정규성을 설명한다.
 
 [이전: Chapter 4]({{ '/blog/2026/mathematical-statistics-chapter-4/' | relative_url }}) · [다음: Chapter 6]({{ '/blog/2026/mathematical-statistics-chapter-6/' | relative_url }})
+
+## References
+
+- R. V. Hogg, J. W. McKean, A. T. Craig, *Introduction to Mathematical Statistics*, 8th ed., Pearson, 2019, pp. 321–353. [Publisher](https://www.pearson.com/en-us/subject-catalog/p/introduction-to-mathematical-statistics/P200000006211?view=educator).
+- [Author's errata](https://cs.wmich.edu/~mckean/hmchomepage/Errata/erratc.pdf).
