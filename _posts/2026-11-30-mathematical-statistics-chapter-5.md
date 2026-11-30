@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "수리통계학 5장 - 일치성과 극한분포 (Consistency and Limiting Distributions)"
-date: 2026-11-30 22:11:00 +0900
+date: 2026-11-30 22:13:00 +0900
 description: "확률수렴, 약한 대수의 법칙, 분포수렴, 확률적 차수, 적률생성함수와 중심극한정리"
 tags: [math, statistics, mathematical-statistics]
 categories: [mathematics]

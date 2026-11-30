@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "수리통계학 9장 - 정규 선형모형의 추론 (Inferences About Normal Linear Models)"
-date: 2026-11-30 22:14:00 +0900
+date: 2026-11-30 22:10:00 +0900
 description: "One-way ANOVA, 비중심분포, 다중비교, Two-way ANOVA, 회귀분석, 상관계수 검정, 이차형식과 Craig 정리"
 tags: [math, statistics, mathematical-statistics, linear-algebra]
 categories: [mathematics]

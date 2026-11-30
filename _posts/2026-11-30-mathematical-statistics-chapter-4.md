@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "수리통계학 4장 - 기초 통계적 추론 (Some Elementary Statistical Inferences)"
-date: 2026-11-30 22:10:00 +0900
+date: 2026-11-30 22:14:00 +0900
 description: "표본과 통계량, 신뢰구간, 순서통계량, 가설검정, 카이제곱 검정, Monte Carlo"
 tags: [math, statistics, mathematical-statistics]
 categories: [mathematics]
@@ -354,7 +354,7 @@ print(estimate, (estimate - 1.96 * se, estimate + 1.96 * se))
 
 표본은 분포에 대한 정보를 제공하고 통계량은 이를 요약한다. 신뢰구간은 반복 표집에 따른 불확실성을, 가설검정은 가설 아래에서 데이터의 극단성을 정량화한다. 이 절차들의 큰 표본 근사를 이해하려면 확률수렴과 분포수렴을 구분해야 한다.
 
-다음 글: [Chapter 5 — Consistency and Limiting Distributions]({{ '/blog/2026/mathematical-statistics-chapter-5/' | relative_url }}).
+[이전: Chapter 3]({{ '/blog/2026/mathematical-statistics-chapter-3/' | relative_url }}) · 다음 글: [Chapter 5 — Consistency and Limiting Distributions]({{ '/blog/2026/mathematical-statistics-chapter-5/' | relative_url }}).
 
 ## References
 

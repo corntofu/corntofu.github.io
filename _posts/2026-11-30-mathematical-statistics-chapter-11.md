@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "수리통계학 11장 - 베이즈 통계학 (Bayesian Statistics)"
-date: 2026-11-30 22:15:00 +0900
+date: 2026-11-30 22:09:00 +0900
 description: "사전분포와 사후분포, Bayes 추정과 검정, 공액사전분포, Gibbs Sampling, 계층적 Bayes와 Empirical Bayes"
 tags: [math, statistics, mathematical-statistics, bayesian-inference]
 categories: [mathematics]
@@ -439,7 +439,7 @@ Bayesian inference의 공통 구조는 사전분포와 우도를 결합하여 �
 
 빈도주의와 Bayesian 통계학은 같은 likelihood를 사용하더라도 확률과 위험의 해석이 다르다. 두 관점의 관계를 이해하는 것이 통계적 추론의 중요한 부분이다.
 
-[이전 학습 노트: Chapter 9]({{ '/blog/2026/mathematical-statistics-chapter-9/' | relative_url }}) · [처음: Chapter 4]({{ '/blog/2026/mathematical-statistics-chapter-4/' | relative_url }})
+[이전 학습 노트: Chapter 9]({{ '/blog/2026/mathematical-statistics-chapter-9/' | relative_url }}) · [처음: Chapter 3]({{ '/blog/2026/mathematical-statistics-chapter-3/' | relative_url }})
 
 ## References
 
