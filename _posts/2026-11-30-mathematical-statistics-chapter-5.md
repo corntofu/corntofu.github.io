@@ -90,7 +90,7 @@ $$
 
 PMF가 각 점에서 수렴하거나 CDF가 모든 점에서 수렴해야 한다는 조건은 필요하지 않다.
 
-### 5.2.1. 확률수렴과 분포수렴의 관계
+### 확률수렴과 분포수렴의 관계
 
 **Theorem.**
 
@@ -122,7 +122,7 @@ $$x$$가 $$F$$의 연속점이면 $$\epsilon\downarrow0$$에서 양끝이 $$F(x)
 
 단, 극한이 상수 $$c$$일 경우 $$X_n\overset D\longrightarrow c$$이면 $$X_n\overset P\longrightarrow c$$이다. $$c-\epsilon,c+\epsilon$$에서의 CDF 수렴으로 바로 확인할 수 있다.
 
-### 5.2.2. Bounded in Probability and Stochastic Order
+### 5.2.1. Bounded in Probability and Stochastic Order
 
 모든 $$\epsilon>0$$에 대해 상수 $$B_\epsilon>0$$와 정수 $$N_\epsilon$$가 존재하여
 
@@ -160,7 +160,7 @@ $$
 
 따라서 $$X_n=o_p(Y_n)$$이고 $$Y_n=O_p(1)$$이면 (비율이 잘 정의될 때) $$X_n=o_p(1)$$이다.
 
-### 5.2.3. Continuous Mapping and Slutsky's Theorem
+### Continuous Mapping and Slutsky's Theorem
 
 연속사상정리(continuous mapping theorem)는 연속함수 $$g$$에 대해
 
@@ -181,7 +181,17 @@ $$
 
 이며 $$c\ne0$$이면 $$X_n/Y_n\overset D\longrightarrow X/c$$임을 보장한다. 두 확률변수열이 서로 독립일 필요는 없다. 미지의 분산을 일치추정량으로 대체하여 점근분포를 구할 때 특히 유용하다.
 
-### 5.2.4. Moment Generating Function (적률생성함수)
+### 5.2.2. Delta Method
+
+$\sqrt n(T_n-\theta)\overset D\longrightarrow N(0,v)$이고 $g$가 $\theta$에서 미분 가능하면 Taylor 전개와 Slutsky 정리에 의해
+
+$
+\sqrt n(g(T_n)-g(\theta))\overset D\longrightarrow N(0,[g'(\theta)]^2v).
+$
+
+예를 들어 Bernoulli 비율의 logit 변환은 $g'(p)=1/[p(1-p)]$이므로 점근분산은 $1/[p(1-p)]$이다. 도함수가 0이면 일차 근사는 퇴화하므로 고차 전개가 필요할 수 있다.
+
+### 5.2.3. Moment Generating Function Technique (적률생성함수)
 
 $$M_X(t)=E[e^{tX}]$$라 하자. 모든 $$M_{X_n}$$이 0의 공통 열린 근방에서 존재하고, 그 근방에서 극한분포의 MGF $$M_X$$로 점별 수렴하면 $$X_n\overset D\longrightarrow X$$이다.
 
@@ -197,17 +207,6 @@ $$
 MGF는 모든 분포에서 존재하지 않는다. 특성함수 $$\varphi_X(t)=E[e^{itX}]$$는 항상 존재하며, Lévy 연속성 정리를 통해 더 일반적인 분포수렴을 증명할 수 있다.
 
 ---
-
-
-### 5.2.5. Delta Method
-
-$\sqrt n(T_n-\theta)\overset D\longrightarrow N(0,v)$이고 $g$가 $\theta$에서 미분 가능하면 Taylor 전개와 Slutsky 정리에 의해
-
-$
-\sqrt n(g(T_n)-g(\theta))\overset D\longrightarrow N(0,[g'(\theta)]^2v).
-$
-
-예를 들어 Bernoulli 비율의 logit 변환은 $g'(p)=1/[p(1-p)]$이므로 점근분산은 $1/[p(1-p)]$이다. 도함수가 0이면 일차 근사는 퇴화하므로 고차 전개가 필요할 수 있다.
 
 ---
 
