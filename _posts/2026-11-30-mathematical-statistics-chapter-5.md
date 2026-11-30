@@ -183,13 +183,13 @@ $$
 
 ### 5.2.2. Delta Method
 
-$\sqrt n(T_n-\theta)\overset D\longrightarrow N(0,v)$이고 $g$가 $\theta$에서 미분 가능하면 Taylor 전개와 Slutsky 정리에 의해
+$$\sqrt n(T_n-\theta)\overset D\longrightarrow N(0,v)$$이고 $$g$$가 $$\theta$$에서 미분 가능하면 Taylor 전개와 Slutsky 정리에 의해
 
-$
+$$
 \sqrt n(g(T_n)-g(\theta))\overset D\longrightarrow N(0,[g'(\theta)]^2v).
-$
+$$
 
-예를 들어 Bernoulli 비율의 logit 변환은 $g'(p)=1/[p(1-p)]$이므로 점근분산은 $1/[p(1-p)]$이다. 도함수가 0이면 일차 근사는 퇴화하므로 고차 전개가 필요할 수 있다.
+예를 들어 Bernoulli 비율의 logit 변환은 $$g'(p)=1/[p(1-p)]$$이므로 점근분산은 $$1/[p(1-p)]$$이다. 도함수가 0이면 일차 근사는 퇴화하므로 고차 전개가 필요할 수 있다.
 
 ### 5.2.3. Moment Generating Function Technique (적률생성함수)
 
@@ -293,19 +293,19 @@ $$p$$가 0이나 1에 가깝거나 표본이 작은 경우 정규근사의 정�
 
 ## 5.4. Extensions to Multivariate Distributions
 
-확률벡터의 확률수렴은 각 성분의 확률수렴과 동치이다. iid $\mathbf X_i$의 평균벡터가 $\boldsymbol\mu$이고 공분산이 $\Sigma$이면
+확률벡터의 확률수렴은 각 성분의 확률수렴과 동치이다. iid $$\mathbf X_i$$의 평균벡터가 $$\boldsymbol\mu$$이고 공분산이 $$\Sigma$$이면
 
-$
+$$
 \bar{\mathbf X}_n\overset P\longrightarrow\boldsymbol\mu,\qquad
 \sqrt n(\bar{\mathbf X}_n-\boldsymbol\mu)\overset D\longrightarrow N_p(0,\Sigma).
-$
+$$
 
-임의의 고정 벡터 $a$에 대해 $a^\top\mathbf X_i$에 일변량 CLT를 적용하고 Cramér–Wold 정리를 이용하면 다변량 CLT를 얻는다. 성분별 분포수렴만으로 공동 분포수렴을 보장할 수는 없다. 미분 가능한 벡터함수 $g:\mathbb R^p\to\mathbb R^q$에 대해 Jacobian $J_g$를 사용하면 다변량 delta method는
+임의의 고정 벡터 $$a$$에 대해 $$a^\top\mathbf X_i$$에 일변량 CLT를 적용하고 Cramér–Wold 정리를 이용하면 다변량 CLT를 얻는다. 성분별 분포수렴만으로 공동 분포수렴을 보장할 수는 없다. 미분 가능한 벡터함수 $$g:\mathbb R^p\to\mathbb R^q$$에 대해 Jacobian $$J_g$$를 사용하면 다변량 delta method는
 
-$
+$$
 \sqrt n(g(\bar{\mathbf X}_n)-g(\boldsymbol\mu))
 \overset D\longrightarrow N_q(0,J_g\Sigma J_g^\top).
-$
+$$
 
 ---
 

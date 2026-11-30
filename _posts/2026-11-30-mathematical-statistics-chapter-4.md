@@ -53,14 +53,14 @@ $$
 =\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2
 $$
 
-이므로 기댓값은 $$(n-1)\sigma^2$$이다. 따라서 $$E[S^2]=\sigma^2$$이다. 분모가 $n$인 분산 추정량의 기댓값은 $(n-1)\sigma^2/n$이다(교재 p. 229의 오기는 공식 정오표에서 수정되었다). 따라서 편향이 있지만, 뒤에서 볼 것처럼 일치추정량일 수 있다.
+이므로 기댓값은 $$(n-1)\sigma^2$$이다. 따라서 $$E[S^2]=\sigma^2$$이다. 분모가 $$n$$인 분산 추정량의 기댓값은 $$(n-1)\sigma^2/n$$이다(교재 p. 229의 오기는 공식 정오표에서 수정되었다). 따라서 편향이 있지만, 뒤에서 볼 것처럼 일치추정량일 수 있다.
 
 ---
 
 
 ### 4.1.2. Histogram Estimates of PMFs and PDFs
 
-이산형에서는 $\hat p(x)=n^{-1}\sum_i\mathbf1_{\{X_i=x\}}$로 질량함수를 추정한다. 연속형에서 구간 $B_j$의 폭이 $h_j$이고 도수가 $N_j$이면 히스토그램 밀도는 $\hat f(x)=N_j/(nh_j)$이다. 막대의 넓이 합은 1이다. 구간을 지나치게 좁히면 분산이 커지고 넓히면 세부 구조가 사라진다.
+이산형에서는 $$\hat p(x)=n^{-1}\sum_i\mathbf1_{\{X_i=x\}}$$로 질량함수를 추정한다. 연속형에서 구간 $$B_j$$의 폭이 $$h_j$$이고 도수가 $$N_j$$이면 히스토그램 밀도는 $$\hat f(x)=N_j/(nh_j)$$이다. 막대의 넓이 합은 1이다. 구간을 지나치게 좁히면 분산이 커지고 넓히면 세부 구조가 사라진다.
 
 ---
 
@@ -112,30 +112,30 @@ $$
 
 ### 4.2.1. Confidence Intervals for Difference in Means
 
-독립 정규 표본에서 공통 분산을 가정하면 $S_p^2=[(n_1-1)S_1^2+(n_2-1)S_2^2]/(n_1+n_2-2)$이고 평균차 신뢰구간은
+독립 정규 표본에서 공통 분산을 가정하면 $$S_p^2=[(n_1-1)S_1^2+(n_2-1)S_2^2]/(n_1+n_2-2)$$이고 평균차 신뢰구간은
 
-$
+$$
 \bar X-\bar Y\pm t_{n_1+n_2-2,1-\alpha/2} S_p\sqrt{1/n_1+1/n_2}.
-$
+$$
 
 등분산을 가정하지 않을 때에는 Welch 근사를 사용할 수 있다. ### 4.2.2. Confidence Interval for Difference in Proportions
 
 독립 이항 표본의 비율차는 큰 표본에서
 
-$
+$$
 \hat p_1-\hat p_2\pm z_{1-\alpha/2}
 \sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}.
-$
+$$
 
 ## 4.3. Confidence Intervals for Parameters of Discrete Distributions
 
-이산분포의 경우 꼬리확률을 역으로 풀어 정확한 또는 보수적인 구간을 구성한다. 예를 들어 $Y\sim\operatorname{Bin}(n,p)$이고 관측값이 $y$라면 Clopper–Pearson 구간은 $P_{p_L}(Y\ge y)=\alpha/2$, $P_{p_U}(Y\le y)=\alpha/2$의 해로 정한다(경계 $y=0,n$에서는 각각 0, 1을 사용). Poisson 합 $Y\sim\operatorname{Pois}(n\lambda)$에 대해서는
+이산분포의 경우 꼬리확률을 역으로 풀어 정확한 또는 보수적인 구간을 구성한다. 예를 들어 $$Y\sim\operatorname{Bin}(n,p)$$이고 관측값이 $$y$$라면 Clopper–Pearson 구간은 $$P_{p_L}(Y\ge y)=\alpha/2$$, $$P_{p_U}(Y\le y)=\alpha/2$$의 해로 정한다(경계 $$y=0,n$$에서는 각각 0, 1을 사용). Poisson 합 $$Y\sim\operatorname{Pois}(n\lambda)$$에 대해서는
 
-$
+$$
 \left[\frac{\chi^2_{2y,\alpha/2}}{2n},\frac{\chi^2_{2(y+1),1-\alpha/2}}{2n}\right]
-$
+$$
 
-이고 $y=0$이면 하한은 0이다. 여기서 카이제곱 첨자는 자유도와 하측 분위수이다.
+이고 $$y=0$$이면 하한은 0이다. 여기서 카이제곱 첨자는 자유도와 하측 분위수이다.
 
 ---
 
@@ -182,13 +182,13 @@ $$p\in(0,1)$$에 대해 $$\xi_p=F^{-1}(p)=\inf\{x:F(x)\geq p\}$$를 $$p$$-분위
 
 ### 4.4.2. Confidence Intervals for Quantiles
 
-연속 CDF에서 $F(\xi_p)=p$이고 $B=\#\{X_i<\xi_p\}\sim\operatorname{Bin}(n,p)$이다. 그러므로
+연속 CDF에서 $$F(\xi_p)=p$$이고 $$B=\#\{X_i<\xi_p\}\sim\operatorname{Bin}(n,p)$$이다. 그러므로
 
-$
+$$
 P(X_{(r)}<\xi_p<X_{(s)})=P(r\le B\le s-1).
-$
+$$
 
-이항확률로 $r,s$를 고르면 모집단 밀도의 형태를 몰라도 분위수의 신뢰구간을 구성할 수 있다.
+이항확률로 $$r,s$$를 고르면 모집단 밀도의 형태를 몰라도 분위수의 신뢰구간을 구성할 수 있다.
 
 ---
 
@@ -280,11 +280,11 @@ CLT에 의해 괄호 안은 표준정규분포로, 제곱은 자유도 1인 카�
 
 ### 4.7.2. Independence in Contingency Tables
 
-두 범주형 변수의 분할표에서 관측도수 $O_{ij}$와 행·열 합계 $O_{i\cdot},O_{\cdot j}$를 생각하자. 독립성 가설 아래의 추정 기대도수는 $E_{ij}=O_{i\cdot}O_{\cdot j}/n$이며
+두 범주형 변수의 분할표에서 관측도수 $$O_{ij}$$와 행·열 합계 $$O_{i\cdot},O_{\cdot j}$$를 생각하자. 독립성 가설 아래의 추정 기대도수는 $$E_{ij}=O_{i\cdot}O_{\cdot j}/n$$이며
 
-$
+$$
 Q=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}\overset D\longrightarrow \chi^2_{(r-1)(c-1)}
-$
+$$
 
 이다. 모든 셀의 참확률이 양수이고 표본 크기가 충분히 크다는 정칙 조건에서 성립한다.
 
@@ -338,15 +338,15 @@ print(estimate, (estimate - 1.96 * se, estimate + 1.96 * se))
 
 ### 4.8.1. Accept–Reject Generation
 
-목표밀도 $f$와 쉽게 생성 가능한 제안밀도 $g$에 대해 $f(x)\le Mg(x)$인 상수 $M$을 찾는다. $Y\sim g$와 독립인 $U\sim U(0,1)$를 생성해 $U\le f(Y)/(Mg(Y))$일 때만 채택한다. 채택 확률은 $1/M$이고 채택된 값의 밀도는 $f$이다.
+목표밀도 $$f$$와 쉽게 생성 가능한 제안밀도 $$g$$에 대해 $$f(x)\le Mg(x)$$인 상수 $$M$$을 찾는다. $$Y\sim g$$와 독립인 $$U\sim U(0,1)$$를 생성해 $$U\le f(Y)/(Mg(Y))$$일 때만 채택한다. 채택 확률은 $$1/M$$이고 채택된 값의 밀도는 $$f$$이다.
 
 ## 4.9. Bootstrap Procedures
 
-경험분포에서 원래 표본과 동일한 크기의 표본을 복원추출하여 통계량 $T_b^*$를 계산한다. 이 과정을 $B$번 반복한다. Percentile bootstrap 구간은 $T_b^*$의 경험적 $\alpha/2,1-\alpha/2$ 분위수이다. Bootstrap 검정은 귀무가설을 만족하도록 재표집 분포를 구성한 뒤 관측된 통계량 이상으로 극단적인 반복값의 비율로 p-value를 근사한다. 원자료를 그대로 재표집한다고 항상 올바른 귀무분포를 얻는 것은 아니다.
+경험분포에서 원래 표본과 동일한 크기의 표본을 복원추출하여 통계량 $$T_b^*$$를 계산한다. 이 과정을 $$B$$번 반복한다. Percentile bootstrap 구간은 $$T_b^*$$의 경험적 $$\alpha/2,1-\alpha/2$$ 분위수이다. Bootstrap 검정은 귀무가설을 만족하도록 재표집 분포를 구성한 뒤 관측된 통계량 이상으로 극단적인 반복값의 비율로 p-value를 근사한다. 원자료를 그대로 재표집한다고 항상 올바른 귀무분포를 얻는 것은 아니다.
 
 ## 4.10. Tolerance Limits for Distributions
 
-신뢰구간은 모수, 허용구간(tolerance interval)은 모집단 분포의 일정 비율을 포함하는 것이 목표이다. 연속분포에서 $F(X_{(s)})-F(X_{(r)})\sim\operatorname{Beta}(s-r,n+1-s+r)$이다. 따라서 목표 포함비율 $p$와 신뢰수준 $1-\alpha$에 대해 $P(F(X_{(s)})-F(X_{(r)})\ge p)\ge1-\alpha$가 되게 순서통계량을 선택한다. 두 구간의 확률적 의미는 서로 다르다.
+신뢰구간은 모수, 허용구간(tolerance interval)은 모집단 분포의 일정 비율을 포함하는 것이 목표이다. 연속분포에서 $$F(X_{(s)})-F(X_{(r)})\sim\operatorname{Beta}(s-r,n+1-s+r)$$이다. 따라서 목표 포함비율 $$p$$와 신뢰수준 $$1-\alpha$$에 대해 $$P(F(X_{(s)})-F(X_{(r)})\ge p)\ge1-\alpha$$가 되게 순서통계량을 선택한다. 두 구간의 확률적 의미는 서로 다르다.
 
 ---
 

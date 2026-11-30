@@ -240,7 +240,7 @@ $$
 
 분자는 CLT에 의해 $$N(0,I(\theta_0))$$로 분포수렴한다. 분모는 일치성, 대수의 법칙 및 국소적 균등수렴을 보장하는 정칙조건 아래 $$I(\theta_0)$$로 확률수렴한다. Slutsky 정리를 적용하면 결론을 얻는다.
 
-결과적으로 MLE의 정규근사에서의 분산은 $1/(nI(\theta_0))$이며 정칙모형에서 점근적으로 효율적이다. 이것은 모든 유한 표본에서 MLE가 불편하거나 CRLB를 달성한다는 뜻은 아니다.
+결과적으로 MLE의 정규근사에서의 분산은 $$1/(nI(\theta_0))$$이며 정칙모형에서 점근적으로 효율적이다. 이것은 모든 유한 표본에서 MLE가 불편하거나 CRLB를 달성한다는 뜻은 아니다.
 
 ---
 
@@ -412,39 +412,39 @@ $$
 
 ## 6.5. Multiparameter Case: Testing
 
-전체 모형의 차원이 $p$이고 귀무가설이 $r$개의 독립적인 매끄러운 제약을 부과할 때, 정칙조건 아래 LRT는 $-2\log\Lambda\overset D\longrightarrow\chi^2_r$이다. 제약 없는 추정량과 제약된 추정량을 각각 구해 로그우도의 차이를 비교한다.
+전체 모형의 차원이 $$p$$이고 귀무가설이 $$r$$개의 독립적인 매끄러운 제약을 부과할 때, 정칙조건 아래 LRT는 $$-2\log\Lambda\overset D\longrightarrow\chi^2_r$$이다. 제약 없는 추정량과 제약된 추정량을 각각 구해 로그우도의 차이를 비교한다.
 
-정규모집단에서 평균 $\mu_0$를 검정하고 분산은 미지라고 하자. 제한 모형의 잔차제곱합 $RSS_0=\sum_i(X_i-\mu_0)^2$와 전체 모형의 $RSS_1=\sum_i(X_i-\bar X)^2$에 대해
+정규모집단에서 평균 $$\mu_0$$를 검정하고 분산은 미지라고 하자. 제한 모형의 잔차제곱합 $$RSS_0=\sum_i(X_i-\mu_0)^2$$와 전체 모형의 $$RSS_1=\sum_i(X_i-\bar X)^2$$에 대해
 
-$
+$$
 -2\log\Lambda=n\log(RSS_0/RSS_1)
 =n\log(1+T^2/(n-1)),
 \quad T=\frac{\bar X-\mu_0}{S/\sqrt n}.
-$
+$$
 
-따라서 유한 표본에서 양측 t 검정과 동치이다. 다항분포의 적합도에서는 우도비 통계량 $G^2=2\sum_j O_j\log(O_j/E_j)$를 사용하며, 고정된 범주확률에 대한 정칙 근사에서 Pearson 통계량과 같은 $\chi^2_{k-1}$ 극한을 갖는다. $O_j=0$인 항은 0으로 정의한다.
+따라서 유한 표본에서 양측 t 검정과 동치이다. 다항분포의 적합도에서는 우도비 통계량 $$G^2=2\sum_j O_j\log(O_j/E_j)$$를 사용하며, 고정된 범주확률에 대한 정칙 근사에서 Pearson 통계량과 같은 $$\chi^2_{k-1}$$ 극한을 갖는다. $$O_j=0$$인 항은 0으로 정의한다.
 
 ## 6.6. The EM Algorithm
 
-잠재변수 $Z$를 포함하는 완전자료 모형 $p_\theta(x,z)$에서 관측 로그우도 $\ell(\theta)=\log\int p_\theta(x,z)\,dz$가 직접 최대화하기 어렵다면 EM을 적용한다.
+잠재변수 $$Z$$를 포함하는 완전자료 모형 $$p_\theta(x,z)$$에서 관측 로그우도 $$\ell(\theta)=\log\int p_\theta(x,z)\,dz$$가 직접 최대화하기 어렵다면 EM을 적용한다.
 
-E-step에서는 현재 추정치 $\theta^{(t)}$에 대한 조건부분포 $q_t(z)=p_{\theta^{(t)}}(z\mid x)$를 사용하여
+E-step에서는 현재 추정치 $$\theta^{(t)}$$에 대한 조건부분포 $$q_t(z)=p_{\theta^{(t)}}(z\mid x)$$를 사용하여
 
-$
+$$
 Q(\theta\mid\theta^{(t)})=E_{q_t}[\log p_\theta(x,Z)]
-$
+$$
 
-를 계산한다. M-step에서는 $\theta^{(t+1)}\in\operatorname*{argmax}_\theta Q(\theta\mid\theta^{(t)})$를 구한다.
+를 계산한다. M-step에서는 $$\theta^{(t+1)}\in\operatorname*{argmax}_\theta Q(\theta\mid\theta^{(t)})$$를 구한다.
 
 Jensen 부등식으로
 
-$
+$$
 \ell(\theta)\ge E_{q_t}[\log p_\theta(x,Z)-\log q_t(Z)]
-$
+$$
 
 이고 현재 추정치에서 등호이다. M-step은 우변을 감소시키지 않으므로 관측 로그우도도 감소하지 않는다. 다만 전역최대점 도달이 보장되지는 않는다.
 
-교재에서 다루는 검열자료처럼 일부 관측값이 정확한 값 대신 특정 범위에 있다는 정보만 제공될 때, E-step은 현재 모수 아래 그 미관측 값의 조건부 기댓값을 계산하는 역할을 한다. 추가 예제로 Gaussian mixture에서는 책임도 $r_{ik}=\pi_k\phi(x_i;\mu_k,\Sigma_k)/\sum_j\pi_j\phi(x_i;\mu_j,\Sigma_j)$가 E-step이고, M-step은 이 책임도를 가중치로 사용하여 평균, 공분산, 혼합비를 갱신한다.
+교재에서 다루는 검열자료처럼 일부 관측값이 정확한 값 대신 특정 범위에 있다는 정보만 제공될 때, E-step은 현재 모수 아래 그 미관측 값의 조건부 기댓값을 계산하는 역할을 한다. 추가 예제로 Gaussian mixture에서는 책임도 $$r_{ik}=\pi_k\phi(x_i;\mu_k,\Sigma_k)/\sum_j\pi_j\phi(x_i;\mu_j,\Sigma_j)$$가 E-step이고, M-step은 이 책임도를 가중치로 사용하여 평균, 공분산, 혼합비를 갱신한다.
 
 ---
 

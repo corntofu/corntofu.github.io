@@ -273,7 +273,7 @@ $$
 | Inequality | Required information | Bound |
 | --- | --- | --- |
 | Markov | Nonnegative X, finite mean | $$P(X\ge a)\le E[X]/a$$ |
-| Chebyshev | Finite variance | $$P(|X-\mu|\ge a)\le\sigma^2/a^2$$ |
+| Chebyshev | Finite variance | $$P(\lvert X-\mu\rvert\ge a)\le\sigma^2/a^2$$ |
 | Cantelli | Finite variance, one-sided event | $$P(X-\mu\ge a)\le\sigma^2/(\sigma^2+a^2)$$ |
 | Chernoff | Finite exponential moment | $$P(X\ge a)\le e^{-ta}M_X(t)$$ |
 
