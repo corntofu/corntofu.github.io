@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "수리통계학 4장 - 통계적 추론 (Statistical Inference)"
+title: "수리통계학 4장 - 기초 통계적 추론 (Some Elementary Statistical Inferences)"
 date: 2026-11-30 22:10:00 +0900
 description: "표본과 통계량, 신뢰구간, 순서통계량, 가설검정, 카이제곱 검정, Monte Carlo"
 tags: [math, statistics, mathematical-statistics]
@@ -9,11 +9,11 @@ toc:
   sidebar: left
 ---
 
-# 4. Statistical Inference
+# 4. Some Elementary Statistical Inferences
 
 확률론에서는 분포를 알 때 관측값의 성질을 연구한다. 통계학에서는 반대로 관측값으로부터 미지의 분포 혹은 모수를 추론한다. 이 장의 세 가지 질문은 무엇으로 추정할 것인가, 추정의 불확실성을 어떻게 표현할 것인가, 가설과 데이터가 얼마나 양립하는가이다.
 
-이 글은 수리통계학 개인 학습 노트의 4.1, 4.2, 4.4–4.8절을 바탕으로 정리했다. 원본에 없는 4.3절은 임의로 번호를 붙여 추가하지 않았다. 증명과 예제는 텍스트 내용을 중심으로 재구성하였다.
+이 글은 Hogg, McKean & Craig, *Introduction to Mathematical Statistics*, 8th ed. (Pearson, 2019), pp. 225–319와 개인 학습 노트를 바탕으로 재구성하였다. 교재의 모든 주요 절을 요약하되 예제와 증명은 독립적으로 서술한다.
 
 ---
 
@@ -57,6 +57,13 @@ $$
 
 ---
 
+
+### 4.1.2. Histogram Estimates of PMFs and PDFs
+
+이산형에서는 $\hat p(x)=n^{-1}\sum_i\mathbf1_{\{X_i=x\}}$로 질량함수를 추정한다. 연속형에서 구간 $B_j$의 폭이 $h_j$이고 도수가 $N_j$이면 히스토그램 밀도는 $\hat f(x)=N_j/(nh_j)$이다. 막대의 넓이 합은 1이다. 구간을 지나치게 좁히면 분산이 커지고 넓히면 세부 구조가 사라진다.
+
+---
+
 ## 4.2. Confidence Interval (신뢰구간)
 
 **Definition.** 통계량 $$L(\mathbf X),U(\mathbf X)$$가
@@ -69,7 +76,7 @@ $$
 
 여기서 확률의 대상은 고정된 모수 자체가 아니라 표본에 따라 달라지는 구간이다. 95% 신뢰구간이란 같은 절차로 반복하여 구간을 구성하면 그중 95%가 참모수를 포함한다는 뜻이다.
 
-### 4.2.1. Pivot과 평균의 신뢰구간
+### Pivot과 평균의 신뢰구간
 
 $$X_i\sim N(\mu,\sigma^2)$$이고 $$\sigma$$가 알려져 있으면
 
@@ -99,6 +106,34 @@ T=\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1},\qquad
 $$
 
 정규모집단이 아니더라도 유한한 양의 분산을 가진 iid 표본이면 중심극한정리로 표본평균의 표준화가 점근적으로 표준정규분포에 수렴한다. 이때 위의 정규 근사 구간은 일반적으로 유한 표본에서 정확하지 않다.
+
+---
+
+
+### 4.2.1–4.2.2. Difference in Means and Proportions
+
+독립 정규 표본에서 공통 분산을 가정하면 $S_p^2=[(n_1-1)S_1^2+(n_2-1)S_2^2]/(n_1+n_2-2)$이고 평균차 신뢰구간은
+
+$
+\bar X-\bar Y\pm t_{n_1+n_2-2,1-\alpha/2} S_p\sqrt{1/n_1+1/n_2}.
+$
+
+등분산을 가정하지 않을 때에는 Welch 근사를 사용할 수 있다. 독립 이항 표본의 비율차는 큰 표본에서
+
+$
+\hat p_1-\hat p_2\pm z_{1-\alpha/2}
+\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}.
+$
+
+## 4.3. Confidence Intervals for Parameters of Discrete Distributions
+
+이산분포의 경우 꼬리확률을 역으로 풀어 정확한 또는 보수적인 구간을 구성한다. 예를 들어 $Y\sim\operatorname{Bin}(n,p)$이고 관측값이 $y$라면 Clopper–Pearson 구간은 $P_{p_L}(Y\ge y)=\alpha/2$, $P_{p_U}(Y\le y)=\alpha/2$의 해로 정한다(경계 $y=0,n$에서는 각각 0, 1을 사용). Poisson 합 $Y\sim\operatorname{Pois}(n\lambda)$에 대해서는
+
+$
+\left[\frac{\chi^2_{2y,\alpha/2}}{2n},\frac{\chi^2_{2(y+1),1-\alpha/2}}{2n}\right]
+$
+
+이고 $y=0$이면 하한은 0이다. 여기서 카이제곱 첨자는 자유도와 하측 분위수이다.
 
 ---
 
@@ -139,6 +174,19 @@ $$
 ### 4.4.1. Quantiles
 
 $$p\in(0,1)$$에 대해 $$\xi_p=F^{-1}(p)=\inf\{x:F(x)\geq p\}$$를 $$p$$-분위수라 한다. $$p=0.5$$이면 중앙값이다. 일반화된 역함수를 사용하면 CDF가 엄격히 증가하지 않아도 정의할 수 있다.
+
+---
+
+
+### 4.4.2. Confidence Intervals for Quantiles
+
+연속 CDF에서 $F(\xi_p)=p$이고 $B=\#\{X_i<\xi_p\}\sim\operatorname{Bin}(n,p)$이다. 그러므로
+
+$
+P(X_{(r)}<\xi_p<X_{(s)})=P(r\le B\le s-1).
+$
+
+이항확률로 $r,s$를 고르면 모집단 밀도의 형태를 몰라도 분위수의 신뢰구간을 구성할 수 있다.
 
 ---
 
@@ -228,7 +276,7 @@ CLT에 의해 괄호 안은 표준정규분포로, 제곱은 자유도 1인 카�
 
 ## 4.8. The Method of Monte Carlo
 
-### 4.8.1. Inverse Transform Sampling
+### Inverse Transform Sampling
 
 **Theorem.** $$U\sim U(0,1)$$이고 $$F$$가 CDF이면 일반화된 역함수 $$X=F^{-1}(U)$$는 CDF $$F$$를 갖는다.
 
@@ -246,7 +294,7 @@ $$
 
 이다. 균등난수만으로 원하는 분포에서 표본을 얻을 수 있다.
 
-### 4.8.2. Monte Carlo Integration
+### Monte Carlo Integration
 
 $$X_i$$가 iid이고 $$E[\lvert h(X)\rvert]<\infty$$이면 대수의 법칙에 의해
 
@@ -271,8 +319,28 @@ print(estimate, (estimate - 1.96 * se, estimate + 1.96 * se))
 
 ---
 
+
+### 4.8.1. Accept–Reject Generation
+
+목표밀도 $f$와 쉽게 생성 가능한 제안밀도 $g$에 대해 $f(x)\le Mg(x)$인 상수 $M$을 찾는다. $Y\sim g$와 독립인 $U\sim U(0,1)$를 생성해 $U\le f(Y)/(Mg(Y))$일 때만 채택한다. 채택 확률은 $1/M$이고 채택된 값의 밀도는 $f$이다.
+
+## 4.9. Bootstrap Procedures
+
+경험분포에서 원래 표본과 동일한 크기의 표본을 복원추출하여 통계량 $T_b^*$를 계산한다. 이 과정을 $B$번 반복한다. Percentile bootstrap 구간은 $T_b^*$의 경험적 $\alpha/2,1-\alpha/2$ 분위수이다. Bootstrap 검정은 귀무가설을 만족하도록 재표집 분포를 구성한 뒤 관측된 통계량 이상으로 극단적인 반복값의 비율로 p-value를 근사한다. 원자료를 그대로 재표집한다고 항상 올바른 귀무분포를 얻는 것은 아니다.
+
+## 4.10. Tolerance Limits for Distributions
+
+신뢰구간은 모수, 허용구간(tolerance interval)은 모집단 분포의 일정 비율을 포함하는 것이 목표이다. 연속분포에서 $F(X_{(s)})-F(X_{(r)})\sim\operatorname{Beta}(s-r,n+1-s+r)$이다. 따라서 목표 포함비율 $p$와 신뢰수준 $1-\alpha$에 대해 $P(F(X_{(s)})-F(X_{(r)})\ge p)\ge1-\alpha$가 되게 순서통계량을 선택한다. 두 구간의 확률적 의미는 서로 다르다.
+
+---
+
 ## Summary
 
 표본은 분포에 대한 정보를 제공하고 통계량은 이를 요약한다. 신뢰구간은 반복 표집에 따른 불확실성을, 가설검정은 가설 아래에서 데이터의 극단성을 정량화한다. 이 절차들의 큰 표본 근사를 이해하려면 확률수렴과 분포수렴을 구분해야 한다.
 
 다음 글: [Chapter 5 — Consistency and Limiting Distributions]({{ '/blog/2026/mathematical-statistics-chapter-5/' | relative_url }}).
+
+## References
+
+- R. V. Hogg, J. W. McKean, A. T. Craig, *Introduction to Mathematical Statistics*, 8th ed., Pearson, 2019, pp. 225–319. [Publisher](https://www.pearson.com/en-us/subject-catalog/p/introduction-to-mathematical-statistics/P200000006211?view=educator).
+- [Author's errata](https://cs.wmich.edu/~mckean/hmchomepage/Errata/erratc.pdf).
