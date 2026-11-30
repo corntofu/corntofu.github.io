@@ -210,7 +210,7 @@ Bonferroni는 일반적인 여러 가설에 적용되고, Tukey는 정규 ANOVA�
 
 ## 9.5. Two-Way ANOVA
 
-### 9.5.1. Additive Model
+### Additive Model
 
 요인 A가 $$a$$개 수준, B가 $$b$$개 수준이고 각 셀에 관측값 하나가 있다고 하자.
 
@@ -238,7 +238,7 @@ $$
 
 를 사용한다. 가법모형에서 각 귀무가설 아래 해당 자유도의 F분포를 따른다.
 
-### 9.5.2. Interaction between Factors
+### 9.5.1. Interaction between Factors
 
 한 요인의 효과가 다른 요인의 수준에 따라 달라지는 현상이 상호작용(interaction)이다. 각 셀에 $$r\ge2$$개의 반복 관측이 있는 균형설계에서
 
