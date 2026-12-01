@@ -424,7 +424,7 @@ Q_{ss}(\boldsymbol k)\propto\frac1{|\boldsymbol k|^2}
 }
 $$
 
-로 근사된다. $$|\boldsymbol k|\to0$$에서 이 근사의 발산은 실제로 적절히 정규화되어야 하며, 눈의 광학적 blur 또한 고려된다.
+로 근사된다. $$\lvert\boldsymbol k\rvert\to0$$에서 이 근사의 발산은 실제로 적절히 정규화되어야 하며, 눈의 광학적 blur 또한 고려된다.
 
 ### 6.2 Fourier domain에서 whitening filter 유도
 
@@ -464,7 +464,7 @@ $$
 
 를 얻는다. 이것이 **whitening filter**다.
 
-자연영상에서 $$Q_{ss}\propto1/|\boldsymbol k|^2$$이면
+자연영상에서 $$Q_{ss}\propto1/\lvert\boldsymbol k\rvert^2$$이면
 
 $$
 |\widetilde D_s(\boldsymbol k)|\propto|\boldsymbol k|.
@@ -542,7 +542,7 @@ $$
 
 ### 7.2 Filter의 크기와 위상, 그리고 인과성
 
-여기까지의 정보최적화는 Fourier magnitude $$|\widetilde D_t(\omega)|$$를 결정할 뿐이다. 실제 뉴런은 미래 자극을 미리 볼 수 없으므로
+여기까지의 정보최적화는 Fourier magnitude $$\lvert\widetilde D_t(\omega)\rvert$$를 결정할 뿐이다. 실제 뉴런은 미래 자극을 미리 볼 수 없으므로
 
 $$
 \boxed{D_t(\tau)=0\quad(\tau<0)}
@@ -988,7 +988,7 @@ $$
 
 **그러므로 $$\eta(t)$$를 실제로 계산할 필요가 없다.** 모든 방향이라는 조건이 핵심이다. 단, $$\int\eta\,dt=0$$처럼 허용 방향이 제한되어 있으면 $$g$$ 자체가 0이라는 결론은 일반적으로 성립하지 않는다. 예를 들어 상수 $$g=c$$는 모든 평균 0인 방향과 직교한다. 이때는 라그랑주 승수 등으로 제약을 처리해야 한다.
 
-또한 정상조건은 극값의 필요조건이지 충분조건이 아니다. 2차 변분 $$\left.d^2J[p+\epsilon\eta]/d\epsilon^2\right|_0$$, 볼록성 또는 다른 전역 부등식으로 최적성을 확인해야 한다.
+또한 정상조건은 극값의 필요조건이지 충분조건이 아니다. 2차 변분 $$\left.d^2J[p+\epsilon\eta]/d\epsilon^2\right\rvert_0$$, 볼록성 또는 다른 전역 부등식으로 최적성을 확인해야 한다.
 
 ### A.8 Euler–Lagrange equation: 함수 최적화에서 미분방정식으로
 

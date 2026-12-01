@@ -88,7 +88,7 @@ $$P(X\ge a)=E[X]/a$$가 성립할 필요충분조건은 $$X\in\{0,a\}$$ almost s
 
 ### 2.3. Generalized Markov Inequality
 
-실수값 확률변수 $$X$$에 대해 $$|X|^p$$는 비음수이다. $$p>0$$이고 $$E[|X|^p]<\infty$$라면
+실수값 확률변수 $$X$$에 대해 $$\lvert X\rvert^p$$는 비음수이다. $$p>0$$이고 $$E[\lvert X\rvert^p]<\infty$$라면
 
 $$
 \boxed{P(|X|\ge a)\le\frac{E[|X|^p]}{a^p}.}
@@ -144,7 +144,7 @@ $$
 
 정규분포의 68–95–99.7 규칙과 달리 이 상한은 유한분산을 가진 모든 분포에 적용할 수 있다. 그 일반성 때문에 특정 분포에 대해서는 상당히 느슨할 수 있다.
 
-예를 들어 $$X\sim N(0,1)$$에서 $$P(|X|\ge3)\approx0.00270$$이지만 체비쇼프 부등식의 상한은 $$1/9\approx0.1111$$이다.
+예를 들어 $$X\sim N(0,1)$$에서 $$P(\lvert X\rvert\ge3)\approx0.00270$$이지만 체비쇼프 부등식의 상한은 $$1/9\approx0.1111$$이다.
 
 ### 3.3. Equality Case
 

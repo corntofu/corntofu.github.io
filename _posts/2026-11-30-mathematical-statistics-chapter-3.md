@@ -330,7 +330,7 @@ $$
 
 ### 3.5.1. Bivariate Normal Distribution
 
-평균 $$\mu_X,\mu_Y$$, 표준편차 $$\sigma_X,\sigma_Y$$, 상관계수 $$|\rho|<1$$를 갖는 이변량 정규분포의 밀도는, $$u=(x-\mu_X)/\sigma_X,\ v=(y-\mu_Y)/\sigma_Y$$에 대해
+평균 $$\mu_X,\mu_Y$$, 표준편차 $$\sigma_X,\sigma_Y$$, 상관계수 $$\lvert\rho\rvert<1$$를 갖는 이변량 정규분포의 밀도는, $$u=(x-\mu_X)/\sigma_X,\ v=(y-\mu_Y)/\sigma_Y$$에 대해
 
 $$
 f(x,y)=\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}
