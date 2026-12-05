@@ -121,9 +121,9 @@ $$
 =\int_{-\infty}^{\infty}v(t)e^{-i\omega t}\,dt.
 $$
 
-고정된 $$\omega$$에서 복소 지수와 곱한 뒤 적분하면, 그 주파수에 대한 복소 계수를 얻는다. $$|\widehat v(\omega)|$$는 그 계수의 크기이고, $$\arg\widehat v(\omega)$$는 계수가 0이 아닐 때의 위상이다. $$\widehat I(\omega)$$와 $$\widehat\kappa(\omega)$$도 각각 전류와 그린 함수에 같은 변환을 적용한 것이다.
+고정된 $$\omega$$에서 복소 지수와 곱한 뒤 적분하면, 그 주파수에 대한 복소 계수를 얻는다. $$\lvert\widehat v(\omega)\rvert$$는 그 계수의 크기이고, $$\arg\widehat v(\omega)$$는 계수가 0이 아닐 때의 위상이다. $$\widehat I(\omega)$$와 $$\widehat\kappa(\omega)$$도 각각 전류와 그린 함수에 같은 변환을 적용한 것이다.
 
-수동 막 방정식 $$\tau_m v'(t)+v(t)=RI(t)$$를 푸리에 변환해 보자. 미분항에 부분적분을 적용하면 $$d(e^{-i\omega t})/dt=-i\omega e^{-i\omega t}$$에서 나온 부호와 부분적분의 부호가 상쇄되어 $$+i\omega$$가 남는다. 적분이 수렴하고 양끝에서 $$v(t)\to0$$이면 $$|e^{-i\omega t}|=1$$이므로 경계항도 0이 된다.
+수동 막 방정식 $$\tau_m v'(t)+v(t)=RI(t)$$를 푸리에 변환해 보자. 미분항에 부분적분을 적용하면 $$d(e^{-i\omega t})/dt=-i\omega e^{-i\omega t}$$에서 나온 부호와 부분적분의 부호가 상쇄되어 $$+i\omega$$가 남는다. 적분이 수렴하고 양끝에서 $$v(t)\to0$$이면 $$\lvert e^{-i\omega t}\rvert=1$$이므로 경계항도 0이 된다.
 
 $$
 \widehat{v'}(\omega)
