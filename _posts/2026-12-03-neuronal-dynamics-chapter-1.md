@@ -59,22 +59,42 @@ $$
 
 ### 순간 입력과 그린 함수
 
-시각 $$s$$에 전하 $$q$$를 순간적으로 넣으면 전류는 $$I(t)=q\delta(t-s)$$다. 델타 함수의 적분이 1이므로 이 전류를 적분하면 총전하 $$q$$를 얻는다. 막 방정식을 $$s-\varepsilon$$에서 $$s+\varepsilon$$까지 적분하면
+**그린 함수** $$\kappa(t-s)$$는 시각 $$s$$에 넣은 단위 전하가 시각 $$t$$에 남기는 전압이다. 전하가 $$q$$라면 그 입력이 만드는 전압 변화는 $$q\kappa(t-s)$$다. 이 식을 얻기 위해, 같은 초기조건에서 전하 $$q$$를 추가했을 때와 추가하지 않았을 때의 전압 차이를 $$w(t)$$라 두자. 두 막 방정식을 빼면 공통 입력이 상쇄되어
 
 $$
-C\bigl[v(s+\varepsilon)-v(s-\varepsilon)\bigr]
-+\frac{1}{R}\int_{s-\varepsilon}^{s+\varepsilon}v(t)\,dt=q.
+C\frac{dw}{dt}+\frac{w}{R}=q\delta(t-s),
+\qquad w(t)=0\quad (t<s).
 $$
 
-전압이 유한하므로 $$\varepsilon\to0$$일 때 누설항의 적분은 0으로 간다. 따라서 입력 직후 전압은 직전보다 $$q/C$$만큼 뛴다. 그 뒤 추가 입력이 없으면 이 입력이 더한 전압은 시간에 따라 $$e^{-(t-s)/\tau_m}$$의 비율로 감소한다.
-
-따라서 수동 막의 **그린 함수**는 단위 전하의 임펄스에 대한 전압 반응이다. $$H(t)$$를 헤비사이드 계단 함수라고 하면
+우변의 임펄스를 시간에 대해 적분하면 총전하 $$q$$가 나온다. 위 식을 입력 시각 전후의 짧은 구간에서 적분하면
 
 $$
-\kappa(t)=\frac{1}{C}e^{-t/\tau_m}H(t).
+\begin{aligned}
+C\bigl[w(s+\varepsilon)-w(s-\varepsilon)\bigr]
++\frac{1}{R}\int_{s-\varepsilon}^{s+\varepsilon}w(t)\,dt
+&=q\int_{s-\varepsilon}^{s+\varepsilon}\delta(t-s)\,dt\\
+&=q.
+\end{aligned}
 $$
 
-$$\kappa(t-s)$$에서 $$t-s$$는 입력이 도착한 뒤 경과한 시간이다. $$t<s$$이면 $$H(t-s)=0$$이므로 아직 들어오지 않은 입력은 현재 전압에 영향을 주지 않는다.
+$$w$$가 유한하므로 $$\varepsilon\to0^+$$에서 누설항의 적분은 0으로 간다. 입력 직전에는 $$w(s^-)=0$$이므로 $$C[w(s^+)-w(s^-)]=q$$에서 $$w(s^+)=q/C$$를 얻는다.
+
+$$t>s$$에는 임펄스가 끝난 뒤이므로 $$dw/dt+w/\tau_m=0$$이다. 적분인자 $$e^{(t-s)/\tau_m}$$를 곱하면
+
+$$
+\frac{d}{dt}\bigl[e^{(t-s)/\tau_m}w(t)\bigr]=0.
+$$
+
+따라서 대괄호 안의 값은 입력 직후의 $$w(s^+)=q/C$$와 같다. 입력이 아직 도착하지 않은 구간까지 헤비사이드 계단 함수 $$H$$로 묶으면
+
+$$
+w(t)=\frac{q}{C}e^{-(t-s)/\tau_m}H(t-s)
+    =q\kappa(t-s),
+\qquad
+\boxed{\kappa(\Delta)=\frac{1}{C}e^{-\Delta/\tau_m}H(\Delta),\quad \Delta=t-s.}
+$$
+
+계수 $$1/C$$는 전하를 전압으로 바꾸며, 단위는 $$\mathrm{V}/\mathrm{C}$$다. 지수항은 경과 시간 $$\Delta$$ 뒤에 남은 전압의 비율을 나타낸다. 아래의 리셋에서도 같은 $$\kappa$$에 발화 시각의 음의 전하 $$C(u_r-\vartheta)$$를 곱한다.
 
 ### 연속 입력을 컨볼루션으로 더하기
 
