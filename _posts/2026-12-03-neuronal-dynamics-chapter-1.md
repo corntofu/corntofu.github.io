@@ -89,14 +89,74 @@ $$
 
 ### 리셋도 순간적인 전압 변화로 더하기
 
-전압이 연속적으로 역치 $$\vartheta$$에 닿는 경우, 리셋은 막전위를 $$\vartheta$$에서 $$u_r$$로 바꾼다. 막 방정식에서는 발화 시각에 전하 $$C(u_r-\vartheta)$$가 들어온 것과 같은 전압 변화를 만든다. 초기조건의 영향을 무시할 수 있을 때, 앞에서 정의한 스파이크열 $$S(t)$$를 써서
+발화 시각을 $$t_f=t^{(f)}$$로 줄여 쓰자. 전압이 연속적으로 역치에 닿으면 발화 직전과 리셋 직후의 막전위는 각각 $$u(t_f^-)=\vartheta$$, $$u(t_f^+)=u_r$$다. $$v=u-u_{\rm rest}$$이므로 두 전압의 점프 크기는 같다.
 
 $$
-v=\kappa\ast I+\eta\ast S,
-\qquad \eta(t)=(u_r-\vartheta)e^{-t/\tau_m}H(t).
+\Delta v_f=v(t_f^+)-v(t_f^-)
+=(u_r-u_{\rm rest})-(\vartheta-u_{\rm rest})
+=u_r-\vartheta.
 $$
 
-이때 $$S$$는 전압이 역치에 닿을 때마다 정해지므로 입력 $$I$$에 의존한다. 순간 입력이 전압을 역치 위로 바로 올리는 경우에는, 리셋의 점프 크기를 역치 대신 입력 직후의 전압 $$u_{\rm after}$$를 기준으로 한 $$u_r-u_{\rm after}$$로 잡는다.
+**리셋을 전류 임펄스로 쓰기.** 막 방정식의 우변에 리셋 전류 $$I_r(t)$$를 더하자. 먼저 한 번의 리셋만 고려해 $$I_r(t)=q_f\delta(t-t_f)$$로 두고, $$t_f$$ 전후의 짧은 구간에서 양변을 적분한다.
+
+$$
+\begin{aligned}
+C\frac{dv}{dt}+\frac{v}{R}&=I(t)+q_f\delta(t-t_f),\\
+C\bigl[v(t_f+\varepsilon)-v(t_f-\varepsilon)\bigr]
++\frac{1}{R}\int_{t_f-\varepsilon}^{t_f+\varepsilon}v(s)\,ds
+&=\int_{t_f-\varepsilon}^{t_f+\varepsilon}I(s)\,ds+q_f.
+\end{aligned}
+$$
+
+발화 시각 근처에서 $$v$$와 외부 전류 $$I$$가 유한하면 $$\varepsilon\to0^+$$에서 두 적분항은 0으로 간다. 델타의 적분은 구간 안에 $$t_f$$가 있으므로 1이다. 따라서
+
+$$
+C\bigl[v(t_f^+)-v(t_f^-)\bigr]=q_f
+\quad\Longrightarrow\quad
+q_f=C(u_r-\vartheta)<0.
+$$
+
+즉, 리셋은 커패시터에서 $$C(\vartheta-u_r)$$만큼의 전하를 빼는 효과를 낸다. 모든 발화에서 같은 전압 강하가 일어나면 $$S(t)=\sum_f\delta(t-t_f)$$를 써서 $$I_r(t)=C(u_r-\vartheta)S(t)$$로 묶을 수 있다.
+
+**리셋 한 번이 남기는 전압.** 앞에서 구한 그린 함수 $$\kappa(t)=C^{-1}e^{-t/\tau_m}H(t)$$에 리셋 전류를 넣으면, 시각 $$t_f$$의 리셋이 시각 $$t$$에 만드는 전압 보정은
+
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty}\kappa(t-s)\,q_f\delta(s-t_f)\,ds
+&=q_f\kappa(t-t_f)\\
+&=C(u_r-\vartheta)\frac{1}{C}
+  e^{-(t-t_f)/\tau_m}H(t-t_f)\\
+&=(u_r-\vartheta)e^{-(t-t_f)/\tau_m}H(t-t_f).
+\end{aligned}
+$$
+
+이 항은 발화 전에는 0이고, 발화 직후에는 $$u_r-\vartheta$$만큼 전압을 낮춘다. 이후에는 전압 보정의 크기가 시정수 $$\tau_m$$에 따라 감소한다.
+
+**여러 번의 리셋을 더하기.** 초기 시각 $$t_0$$를 발화 시각과 겹치지 않게 잡으면, 외부 입력과 각 리셋의 기여를 합한 전압 편차는
+
+$$
+\begin{aligned}
+v(t)
+&= e^{-(t-t_0)/\tau_m}v(t_0)
+ +\frac{1}{C}\int_{t_0}^{t} e^{-(t-s)/\tau_m}I(s)\,ds\\
+&\quad +(u_r-\vartheta)
+  \sum_{t_0<t_f<t}e^{-(t-t_f)/\tau_m}.
+\end{aligned}
+$$
+
+합에서 $$t_f<t$$로 두면 발화 시각의 값은 리셋 직전 전압이고, 우극한 $$v(t_f^+)$$에는 그 발화의 리셋이 포함된다. 입력과 발화 이력을 아주 먼 과거부터 포함해 초기조건 항을 생략하면, $$H(0)=0$$으로 두고 같은 식을 다음과 같이 쓸 수 있다.
+
+$$
+\begin{aligned}
+v(t)&=(\kappa\ast I)(t)+(\eta\ast S)(t),\\
+\eta(t)&=(u_r-\vartheta)e^{-t/\tau_m}H(t),\\
+(\eta\ast S)(t)&=\sum_f\eta(t-t_f).
+\end{aligned}
+$$
+
+각 $$t_f$$는 리셋 직전의 전압이 역치에 닿는 시각이므로 $$S$$는 입력 $$I$$에 따라 달라진다.
+
+순간 입력이 전압을 역치 위로 바로 올리는 경우에는 $$u_{\rm after}$$를 입력이 반영된 직후이자 리셋 직전의 전압으로 둔다. 이때 $$q_f=C(u_r-u_{\rm after})$$이며, 위의 리셋 합에서 각 발화의 계수 $$u_r-\vartheta$$를 해당 발화의 $$u_r-u_{\rm after}$$로 바꾼다.
 
 [교재 §1.3.2, §1.3.4–1.3.5](https://neuronaldynamics.epfl.ch/online/Ch1.S3.html)
 
