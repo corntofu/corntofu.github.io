@@ -170,7 +170,6 @@
 
   .home-actions .home-button {
     display: inline-flex;
-    gap: 0.55rem;
     align-items: center;
     min-height: 2.75rem;
     padding: 0.55rem 1rem;
@@ -219,18 +218,18 @@
     list-style: none;
   }
 
-  .home-interests > div,
+  .home-interests > li,
   .home-posts > li {
     padding-block: 0.75rem;
     border-top: 1px solid var(--site-rule);
   }
 
-  .home-interests dt,
+  .home-interests strong,
   .home-posts a {
     font-weight: 650;
   }
 
-  .home-interests dd {
+  .home-interests p {
     margin: 0.2rem 0 0;
     color: var(--site-muted);
     font-size: 0.9rem;

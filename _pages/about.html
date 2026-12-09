@@ -13,7 +13,7 @@ permalink: /
       <h1>{{ site.first_name }} {{ site.last_name }}</h1>
       <p class="home-lead">Computer science undergraduate interested in graph algorithms, computational neuroscience, and machine learning.</p>
       <nav class="home-actions" aria-label="Profile links">
-        <a class="home-button" href="{{ '/cv/' | relative_url }}">View CV <span aria-hidden="true">↗</span></a>
+        <a class="home-button" href="{{ '/cv/' | relative_url }}">View CV</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="mailto:{{ site.data.socials.email }}">Email</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
@@ -42,23 +42,23 @@ permalink: /
   <div class="home-columns">
     <section aria-labelledby="home-research-title">
       <h2 id="home-research-title">Research interests</h2>
-      <dl class="home-interests">
-        <div>
-          <dt>Graph algorithms</dt>
-          <dd>Graph neural networks</dd>
-        </div>
-        <div>
-          <dt>Neuroscience</dt>
-          <dd>Computational neuroscience, brain–computer interfaces, spiking neural networks</dd>
-        </div>
-        <div>
-          <dt>Machine learning</dt>
-          <dd>Reinforcement learning</dd>
-        </div>
-        <div>
-          <dt>Time series analysis</dt>
-        </div>
-      </dl>
+      <ul class="home-interests">
+        <li>
+          <strong>Graph algorithms</strong>
+          <p>Graph neural networks</p>
+        </li>
+        <li>
+          <strong>Neuroscience</strong>
+          <p>Computational neuroscience, brain–computer interfaces, spiking neural networks</p>
+        </li>
+        <li>
+          <strong>Machine learning</strong>
+          <p>Reinforcement learning</p>
+        </li>
+        <li>
+          <strong>Time series analysis</strong>
+        </li>
+      </ul>
     </section>
 
     <section aria-labelledby="home-posts-title">
