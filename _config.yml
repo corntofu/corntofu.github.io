@@ -2,7 +2,7 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
+title: HyeonTaek Kang
 first_name: HyeonTaek
 middle_name: ""
 last_name: Kang
@@ -94,14 +94,14 @@ al_folio:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: true
 socials_in_search: true
 posts_in_search: true
 bib_search: false
 
 # Dimensions
-max_width: 930px
+max_width: 1080px
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org
@@ -134,8 +134,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: corntofu's blog # blog_name will be displayed in your blog page
-blog_description: Graph Theory and Computer Science
+blog_name: Blog
+blog_description: Notes on algorithms, mathematics, and computational neuroscience.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -382,7 +382,24 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
-display_tags: ["PS","graph-theory","math","GNN","NeuroAI","SNN","BCI","computational-neuroscience","ODE","engineering-mathematics","linear-algebra","group-theory","statistics","mathematical-statistics","bayesian-inference","probability"] # these tags will be displayed on the front page of your blog
+display_tags: [
+    "PS",
+    "graph-theory",
+    "math",
+    "GNN",
+    "NeuroAI",
+    "SNN",
+    "BCI",
+    "computational-neuroscience",
+    "ODE",
+    "engineering-mathematics",
+    "linear-algebra",
+    "group-theory",
+    "statistics",
+    "mathematical-statistics",
+    "bayesian-inference",
+    "probability",
+  ] # these tags will be displayed on the front page of your blog
 display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
