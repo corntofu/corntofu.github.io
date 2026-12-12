@@ -2,7 +2,7 @@
 layout: post
 math: true
 title: "공학수학 24일 학습 — Day 5–6: 디랙 델타, 임펄스 응답과 경계값 그린 함수"
-date: 2026-12-12 22:00:00 +0900
+date: 2026-12-12 00:01:00 +0900
 description: "디랙 델타의 분포적 정의, 헤비사이드 미분, 임펄스 응답에서 그린 함수의 도출, Dirichlet 경계값 그린 함수의 직접 구성과 론스키안 공식, 케이블 방정식까지 상세히 유도한다."
 tags: math ODE green-functions engineering-mathematics computational-neuroscience
 categories: Mathematics
