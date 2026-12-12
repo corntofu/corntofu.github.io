@@ -1,0 +1,455 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> 공학수학 24일 학습 — Day 5–6: 디랙 델타, 임펄스 응답과 경계값 그린 함수 | HyeonTaek Kang </title> <meta name="author" content="HyeonTaek Kang"> <meta name="description" content="디랙 델타의 분포적 정의, 헤비사이드 미분, 임펄스 응답에서 그린 함수의 도출, Dirichlet 경계값 그린 함수의 직접 구성과 론스키안 공식, 케이블 방정식까지 상세히 유도한다."> <meta name="keywords" content="HyeonTaek Kang, Pusan National University, computational neuroscience, reinforcement learning, graph algorithms, spiking neural networks, BCI, time series analysis"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8E%93&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://corntofu.github.io/blog/2026/engineering-math-day-5-6/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">HyeonTaek</span> Kang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/curriculum/">learning map </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style type="text/css">
+    /* Make Markdown heading levels visually distinct throughout the blog. */
+.post .post-content #markdown-content h1,
+.post .post-content #markdown-content h2,
+.post .post-content #markdown-content h3 {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+}
+
+.post .post-content #markdown-content h1 {
+  font-size: 2.15rem;
+  margin-top: 2.6rem;
+  margin-bottom: 1.45rem;
+}
+
+.post .post-content #markdown-content h2 {
+  font-size: 1.75rem;
+  margin-top: 2.3rem;
+  margin-bottom: 1.3rem;
+}
+
+.post .post-content #markdown-content h3 {
+  font-size: 1.38rem;
+  margin-top: 1.9rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Avoid an oversized gap when a post already places an HR before a title. */
+.post .post-content #markdown-content hr + h1,
+.post .post-content #markdown-content hr + h2,
+.post .post-content #markdown-content hr + h3 {
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .post .post-content #markdown-content h1 { font-size: 1.9rem; }
+  .post .post-content #markdown-content h2 { font-size: 1.55rem; }
+  .post .post-content #markdown-content h3 { font-size: 1.25rem; }
+}
+
+  </style> <div class="post"> <header class="post-header"> <h1 class="post-title">공학수학 24일 학습 — Day 5–6: 디랙 델타, 임펄스 응답과 경계값 그린 함수</h1> <p class="post-meta"> Created on December 12, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/math"> <i class="fa-solid fa-hashtag fa-sm"></i> math</a>   <a href="/blog/tag/ode"> <i class="fa-solid fa-hashtag fa-sm"></i> ODE</a>   <a href="/blog/tag/green-functions"> <i class="fa-solid fa-hashtag fa-sm"></i> green-functions</a>   <a href="/blog/tag/engineering-mathematics"> <i class="fa-solid fa-hashtag fa-sm"></i> engineering-mathematics</a>   <a href="/blog/tag/computational-neuroscience"> <i class="fa-solid fa-hashtag fa-sm"></i> computational-neuroscience</a>   ·   <a href="/blog/category/mathematics"> <i class="fa-solid fa-tag fa-sm"></i> Mathematics</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p><a href="/blog/2026/engineering-math-day-1-2/">Day 1–2</a>에서는 동차해와 특수해, 적분인자법과 특성방정식을 정리했고, <a href="/blog/2026/engineering-math-day-3-4/">Day 3–4</a>에서는 매개변수변환법·라플라스 변환·급수해법을 다뤘다. 이번에는 <strong>미분방정식의 역연산자를 하나의 적분핵으로 나타낼 수 있을까?</strong> 라는 질문으로 출발한다.</p> <ul> <li> <strong>Day 5:</strong> 디랙 델타, 헤비사이드 함수, 순간 입력에 대한 임펄스 응답, 초기값 문제의 그린 함수</li> <li> <strong>Day 6:</strong> 경계값 문제의 그린 함수, 연속 조건과 도함수의 점프, 론스키안 공식, 수동 신경 케이블</li> </ul> <p>핵심 연결은 다음과 같다.</p> \[\boxed{ L[y]=f \quad\Longrightarrow\quad L_xG(x,\xi)=\delta(x-\xi) \quad\Longrightarrow\quad y(x)=\int G(x,\xi)f(\xi)\,d\xi }\] <p>마지막 적분 표현은 <strong>적절한 동차 초기조건 또는 경계조건과 역연산자의 존재</strong>를 전제로 한다. 비동차 조건이나 영이 아닌 초기 상태가 있다면 그에 맞는 동차해 항을 별도로 더한다.</p> <hr> <h2 id="day-5-디랙-델타-임펄스-응답과-그린-함수">Day 5. 디랙 델타, 임펄스 응답과 그린 함수</h2> <h3 id="1-디랙-델타는-왜-등장하는가">1. 디랙 델타는 왜 등장하는가?</h3> <p>일반 입력 \(f(t)\)를 무수히 많은 순간 입력의 중첩으로 나타내고 싶다. 이를 위해 각 시각 \(\xi\)에 집중된 단위 입력 \(\delta(t-\xi)\)를 도입한다.</p> \[f(t)=\int_{-\infty}^{\infty}f(\xi)\delta(t-\xi)\,d\xi.\] <p>이 식은 각 순간의 입력을 다시 합하면 원래 입력을 복원한다는 뜻이다. 다만 디랙 델타는 특정 시점에서 무한대인 <strong>보통의 함수</strong>로 엄밀하게 정의할 수 없다. 시험함수 \(\varphi\in C_c^\infty(\mathbb R)\)에 작용하는 분포로 정의한다.</p> \[\boxed{\langle\delta_a,\varphi\rangle=\varphi(a).}\] <p>직관을 얻기 위해 폭 \(2\varepsilon\), 높이 \(1/(2\varepsilon)\)인 펄스를 생각하자.</p> \[\delta_\varepsilon(t)= \begin{cases} \dfrac{1}{2\varepsilon},&amp;|t|\le\varepsilon,\\ 0,&amp;|t|&gt;\varepsilon. \end{cases}\] <p>전체 면적은 1이다.</p> \[\int_{\mathbb R}\delta_\varepsilon(t)\,dt =\int_{-\varepsilon}^\varepsilon\frac{1}{2\varepsilon}\,dt=1.\] <p>연속인 시험함수를 곱하여 적분하면</p> \[\int_{\mathbb R}\varphi(t)\delta_\varepsilon(t)\,dt =\frac{1}{2\varepsilon}\int_{-\varepsilon}^{\varepsilon}\varphi(t)\,dt.\] <p>적분의 평균값 정리에 의해 오른쪽은 어떤 \(c_\varepsilon\in[-\varepsilon,\varepsilon]\)에서의 \(\varphi(c_\varepsilon)\)와 같다. \(\varepsilon\to0\)일 때 \(c_\varepsilon\to0\)이므로</p> \[\lim_{\varepsilon\to0}\int\varphi(t)\delta_\varepsilon(t)\,dt=\varphi(0).\] <p><strong>펄스가 점별로 수렴한다는 주장과 분포로 수렴한다는 주장을 구별해야 한다.</strong> 여기서는 시험함수에 적분하여 작용시킨 결과가 수렴하는 것이다.</p> <h3 id="2-델타의-변수-치환과-헤비사이드-미분">2. 델타의 변수 치환과 헤비사이드 미분</h3> <p>\(a\ne0\)일 때, \(u=at-b\)로 치환하면 적분 방향까지 고려하여</p> \[\begin{aligned} \int_{\mathbb R}f(t)\delta(at-b)\,dt &amp;=\frac{1}{|a|}\int_{\mathbb R} f\left(\frac{u+b}{a}\right)\delta(u)\,du\\ &amp;=\frac{1}{|a|}f\left(\frac ba\right). \end{aligned}\] <p>따라서 분포의 의미에서</p> \[\boxed{\delta(at-b)=\frac{1}{|a|}\delta\left(t-\frac ba\right).}\] <p>예를 들어</p> \[\int_{\mathbb R}t^2\delta(3t-6)\,dt =\frac13(2)^2=\boxed{\frac43}.\] <p>스케일을 무시하고 \(\delta(3t-6)=\delta(t-2)\)라고 쓰면 잘못이다.</p> <p>헤비사이드 함수 \(H(t-a)\)는 \(t&lt;a\)에서 0, \(t&gt;a\)에서 1이다. 일반적인 도함수는 불연속점에서 존재하지 않지만 <strong>분포 미분</strong>으로 보면</p> \[\langle DH(t-a),\varphi\rangle =-\langle H(t-a),\varphi'\rangle =-\int_a^\infty\varphi'(t)\,dt =\varphi(a).\] <p>이는 \(\langle\delta(t-a),\varphi\rangle\)와 같으므로</p> \[\boxed{DH(t-a)=\delta(t-a).}\] <h3 id="3-임펄스-응답을-직접-구하기">3. 임펄스 응답을 직접 구하기</h3> <p>\(\lambda&gt;0\), 충격 이전에 정지한 계를 생각하자.</p> \[h'(t)+\lambda h(t)=\delta(t),\qquad h(0^-)=0.\] <p>충격점에서 상수 값을 결정해야 하므로 \([-\varepsilon,\varepsilon]\)에서 적분한다.</p> \[h(\varepsilon)-h(-\varepsilon) +\lambda\int_{-\varepsilon}^{\varepsilon}h(t)\,dt=1.\] <p>\(h\)가 이 지점에서 유계라고 가정하고 \(\varepsilon\to0^+\)를 취하면 적분항은 0으로 간다.</p> \[h(0^+)-h(0^-)=1.\] <p>따라서 \(h(0^+)=1\)이다. \(t&gt;0\)에서는 외력이 사라지므로</p> \[h'+\lambda h=0 \quad\Longrightarrow\quad h(t)=Ce^{-\lambda t}.\] <p>\(h(0^+)=1\)을 적용하면 \(C=1\)이고, 입력 이전 응답이 0이라는 조건을 포함하면</p> \[\boxed{h(t)=H(t)e^{-\lambda t}.}\] <p><strong>검산.</strong> 분포 미분을 취하면</p> \[h'=\delta(t)e^{-\lambda t}-\lambda H(t)e^{-\lambda t} =\delta(t)-\lambda h.\] <p>따라서 \(h'+\lambda h=\delta(t)\)가 맞다.</p> <h3 id="4-그린-함수와-적분인자법의-관계">4. 그린 함수와 적분인자법의 관계</h3> \[y'(t)+p(t)y(t)=f(t),\qquad y(0)=0\] <p>를 생각하자. 시각 \(\xi\)에 단위 충격을 넣은 응답 \(G(t,\xi)\)를 구하고, 전체 입력을 중첩하면 된다.</p> \[\partial_tG(t,\xi)+p(t)G(t,\xi)=\delta(t-\xi).\] <p>인과성을 가정하면 \(t&lt;\xi\)에서 \(G=0\)이고, \(t&gt;\xi\)에서</p> \[\partial_tG+p(t)G=0.\] <p>변수분리로</p> \[G(t,\xi)=C(\xi)\exp\left(-\int_\xi^t p(u)\,du\right).\] <p>충격점 적분으로 \([G]_{t=\xi}=1\)을 얻으므로 \(C(\xi)=1\)이다.</p> \[\boxed{ G(t,\xi)=H(t-\xi)\exp\left(-\int_\xi^t p(u)\,du\right). }\] <p>이때</p> \[\boxed{ y(t)=\int_0^t\exp\left(-\int_\xi^t p(u)\,du\right)f(\xi)\,d\xi. }\] <p>적분인자 \(\mu(t)=\exp(\int_0^t p(u)\,du)\)를 이용한 식</p> \[y(t)=\frac{1}{\mu(t)}\int_0^t\mu(\xi)f(\xi)\,d\xi\] <p>와 같은 결과다. 실제로</p> \[\frac{\mu(\xi)}{\mu(t)} =\exp\left(-\int_\xi^t p(u)\,du\right).\] <p>즉, <strong>적분인자법은 일계 미분연산자의 그린 함수를 구하는 한 가지 방법</strong>이기도 하다.</p> <h3 id="5-뉴런의-임펄스-응답과-스파이크열">5. 뉴런의 임펄스 응답과 스파이크열</h3> <p>역치와 리셋을 무시한 수동 막전위에서 휴지전위를 뺀 값을 \(v\)라고 하면</p> \[C_m\dot v+\frac{v}{R_m}=I(t),\qquad \tau_m=R_mC_m.\] <p>시각 \(t_0\)에 전하 \(Q\)가 순간적으로 주입되면 \(I(t)=Q\delta(t-t_0)\)이다. 충격 주변을 적분하여</p> \[C_m\bigl(v(t_0^+)-v(t_0^-)\bigr)=Q\] <p>를 얻는다. 충격 이전 \(v=0\)이라면 \(v(t_0^+)=Q/C_m\)이다. 이후 동차해는 감쇠하므로</p> \[\boxed{ v(t)=\frac{Q}{C_m}H(t-t_0)e^{-(t-t_0)/\tau_m}. }\] <p>여러 시점의 입력 \(I(t)=\sum_kQ_k\delta(t-t_k)\)에 대해서는 선형성으로</p> \[\boxed{ v(t)=\sum_k\frac{Q_k}{C_m}H(t-t_k)e^{-(t-t_k)/\tau_m}. }\] <p>이는 <a href="/blog/2026/dayan-abbott-chapter-1/">Dayan &amp; Abbott Chapter 1</a>에서 스파이크열을 \(\rho(t)=\sum_i\delta(t-t_i)\)로 표현한 것과 바로 연결된다. <strong>스파이크 시각을 델타로 표현하고, 각 델타에 대한 선형 응답을 더한다.</strong> 단, 발화 임계값과 리셋을 적용한 전체 LIF 계는 선형이 아니다.</p> <h3 id="day-5-연습-카드">Day 5 연습 카드</h3> <h4 id="카드-1-델타의-변수-치환">카드 1. 델타의 변수 치환</h4> <p><strong>앞면.</strong> \(\int_{\mathbb R}t^2\delta(3t-6)\,dt\)를 구하고 계수 \(1/3\)이 나오는 이유를 설명하라.</p> <details> <summary><strong>뒷면 · 치환과 검산</strong></summary> <p>\(u=3t-6\)이면 \(t=(u+6)/3\), \(dt=du/3\)이다.</p> \[\begin{aligned} \int t^2\delta(3t-6)\,dt &amp;=\frac13\int\left(\frac{u+6}{3}\right)^2\delta(u)\,du\\ &amp;=\frac13\left(\frac63\right)^2\\ &amp;=\boxed{\frac43}. \end{aligned}\] <table> <tbody> <tr> <td>\(1/3\)은 변수 치환의 야코비안이고, 일반적으로 $$1/</td> <td>a</td> <td>$$가 된다.</td> </tr> </tbody> </table> </details> <h4 id="카드-2-임펄스의-점프-조건">카드 2. 임펄스의 점프 조건</h4> <p><strong>앞면.</strong> 초기 정지 상태에서 \(2y'+6y=4\delta(t-1)\)을 풀고 분포 미분으로 검산하라.</p> <details> <summary><strong>뒷면 · 충격 전후 계산</strong></summary> <p>\(t=1\) 양쪽을 적분하여 \(2[y]_{t=1}=4\)이므로 \(y(1^+)=2\)이다. \(t&gt;1\)에서는 \(y'+3y=0\)이므로 \(y(t)=2e^{-3(t-1)}\)이다. 따라서</p> \[\boxed{y(t)=2H(t-1)e^{-3(t-1)}}.\] <p>분포 미분으로 \(y'=2\delta(t-1)-6H(t-1)e^{-3(t-1)}\)이므로</p> \[2y'+6y =4\delta(t-1)-12He^{-3(t-1)}+12He^{-3(t-1)} =4\delta(t-1).\] </details> <h4 id="카드-3-그린-함수로-다시-푸는-적분인자법">카드 3. 그린 함수로 다시 푸는 적분인자법</h4> <p><strong>앞면.</strong> \(y'+2y=3,\ y(0)=0\)을 그린 함수로 풀고 직접 미분하여 검산하라.</p> <details> <summary><strong>뒷면 · 적분 응답</strong></summary> <p>\(G(t,\xi)=H(t-\xi)e^{-2(t-\xi)}\)이므로</p> \[\begin{aligned} y(t)&amp;=3\int_0^te^{-2(t-\xi)}\,d\xi\\ &amp;=3e^{-2t}\left[\frac{e^{2\xi}}2\right]_0^t\\ &amp;=\boxed{\frac32(1-e^{-2t})}. \end{aligned}\] <p>미분하면 \(y'=3e^{-2t}\)이고, \(2y=3(1-e^{-2t})\)이므로 \(y'+2y=3\)이다. \(y(0)=0\)도 성립한다.</p> </details> <h4 id="카드-4-라플라스-변환으로-지연-입력-풀기">카드 4. 라플라스 변환으로 지연 입력 풀기</h4> <p><strong>앞면.</strong> \(y'+2y=3\delta(t-1),\ y(0)=0\)을 라플라스 변환으로 풀어라.</p> <details> <summary><strong>뒷면 · 시간 지연 정리</strong></summary> <p>\(\mathcal L\{y'\}=sY(s)-y(0)\), \(\mathcal L\{\delta(t-1)\}=e^{-s}\)이므로</p> \[(s+2)Y(s)=3e^{-s}, \qquad Y(s)=e^{-s}\frac3{s+2}.\] <p>\(\mathcal L^{-1}\{3/(s+2)\}=3e^{-2t}\)이고, 지연 정리 \(\mathcal L^{-1}\{e^{-as}F(s)\}=H(t-a)f(t-a)\)를 적용하면</p> \[\boxed{y(t)=3H(t-1)e^{-2(t-1)}}.\] <p>충격 직후 \(y(1^+)=3\)이어서 점프 조건도 성립한다.</p> </details> <h4 id="카드-5-누적-복습-적분인자와-중근">카드 5. 누적 복습: 적분인자와 중근</h4> <p><strong>앞면.</strong> \(y'+2y=3,\ y(0)=0\)을 적분인자법으로 풀어 Day 5 카드 3과 비교하라. 또한 \(y''+4y'+4y=0,\ y(0)=0,\ y'(0)=1\)을 풀어라.</p> <details> <summary><strong>뒷면 · 두 기초 풀이법</strong></summary> <p>첫 식에서 \(\mu=e^{2t}\)이므로 \((e^{2t}y)'=3e^{2t}\)이다. 적분과 초기조건 적용으로 \(y=\frac32(1-e^{-2t})\)를 얻어 카드 3과 일치한다.</p> <p>두 번째 식은 특성방정식 \((r+2)^2=0\)의 중근 \(r=-2\)를 가지므로 \(y=(A+Bt)e^{-2t}\)이다. \(y(0)=0\)에서 \(A=0\), \(y'(0)=1\)에서 \(B=1\)이므로</p> \[\boxed{y(t)=te^{-2t}}.\] </details> <hr> <h2 id="day-6-경계값-문제의-그린-함수">Day 6. 경계값 문제의 그린 함수</h2> <h3 id="1-초기값-문제와-경계값-문제의-차이">1. 초기값 문제와 경계값 문제의 차이</h3> <p>Day 5에서 초기값 문제는 보통 <strong>인과성</strong>을 이용했다. \(t&lt;\xi\)이면 단위 입력이 아직 가해지지 않았으므로 그린 함수가 0이었다. 반면 경계값 문제에서는 구간 양쪽의 조건을 동시에 만족해야 한다.</p> <p>가장 간단한 예는</p> \[-y''(x)=f(x),\qquad 0&lt;x&lt;1,\qquad y(0)=y(1)=0.\] <p>여기서 그린 함수는</p> \[\boxed{ -G_{xx}(x,\xi)=\delta(x-\xi),\qquad G(0,\xi)=G(1,\xi)=0. }\] <p>경계조건을 포함한 연산자 \(L=-D^2\)의 역연산이 존재하면</p> \[y(x)=\int_0^1G(x,\xi)f(\xi)\,d\xi.\] <p>왜 이 식이 맞는가? 분포의 의미에서 미분연산자를 적분 안으로 이동하면</p> \[\begin{aligned} -y''(x) &amp;=\int_0^1[-G_{xx}(x,\xi)]f(\xi)\,d\xi\\ &amp;=\int_0^1\delta(x-\xi)f(\xi)\,d\xi=f(x). \end{aligned}\] <p>그리고 \(G(0,\xi)=G(1,\xi)=0\)이므로 적분해의 두 경계값도 0이다.</p> <p>이 문제에서 동차방정식 \(-z''=0\)의 해는 \(z=Ax+B\)이고, \(z(0)=z(1)=0\)이면 \(A=B=0\)이다. 따라서 동차 문제의 자명해만 존재해 유일성도 확보된다.</p> <h3 id="2-왜-연속-조건과-점프-조건이-필요한가">2. 왜 연속 조건과 점프 조건이 필요한가?</h3> <p>\(G\)가 \(x=\xi\) 양쪽에서 매끄럽다고 하자. 점프 기호는</p> \[[G]_\xi=G(\xi^+,\xi)-G(\xi^-,\xi)\] <p>이다. 구간별 함수는 헤비사이드로 다음과 같이 쓸 수 있다.</p> \[G=G_-H(\xi-x)+G_+H(x-\xi).\] <p>분포 미분에서 \(D H(x-\xi)=\delta(x-\xi)\)이므로</p> \[DG=G'_{\mathrm{pw}}+[G]_\xi\delta_\xi.\] <p>한 번 더 미분하면</p> \[\boxed{ D^2G=G''_{\mathrm{pw}} +[G']_\xi\delta_\xi +[G]_\xi\delta_\xi'. }\] <p>원래 방정식 \(-D^2G=\delta_\xi\)에는 \(\delta_\xi'\) 항이 존재하지 않는다. 따라서 그 계수는 반드시 0이어야 한다.</p> \[-[G]_\xi=0 \quad\Longrightarrow\quad \boxed{[G]_\xi=0.}\] <p>즉, 그린 함수는 충격점에서 <strong>연속</strong>이다.</p> <p>한편 \(\delta_\xi\)의 계수를 비교하면</p> \[-[G']_\xi=1 \quad\Longrightarrow\quad \boxed{[G']_\xi=-1.}\] <p>이는 충격점을 작은 구간으로 둘러싸고 방정식을 적분해도 확인할 수 있다.</p> \[-\int_{\xi-\varepsilon}^{\xi+\varepsilon}G_{xx}\,dx =1\] \[-G_x(\xi+\varepsilon,\xi)+G_x(\xi-\varepsilon,\xi)=1.\] <p>\(\varepsilon\to0^+\)이면 \([G_x]_\xi=-1\)이다. <strong>하지만 작은 구간 적분만으로는 연속 조건까지 설명하기 어렵다.</strong> 연속성은 위의 분포 미분에서 \(\delta'\) 항이 없어야 한다는 논리로 얻는다.</p> <h3 id="3-dirichlet-그린-함수의-네-조건과-직접-구성">3. Dirichlet 그린 함수의 네 조건과 직접 구성</h3> <p>\(x\ne\xi\)에서는 \(G_{xx}=0\)이므로 \(G\)는 구간별 일차함수다.</p> \[G(x,\xi)= \begin{cases} Ax+B,&amp;x&lt;\xi,\\ Cx+D,&amp;x&gt;\xi. \end{cases}\] <p><strong>첫 번째 조건: 왼쪽 경계.</strong> \(G(0,\xi)=0\)에서 \(B=0\).</p> <p><strong>두 번째 조건: 오른쪽 경계.</strong> \(G(1,\xi)=0\)에서 \(C+D=0\). 오른쪽을 \(K(1-x)\)로 다시 쓰면</p> \[G(x,\xi)= \begin{cases} Ax,&amp;x&lt;\xi,\\ K(1-x),&amp;x&gt;\xi. \end{cases}\] <p><strong>세 번째 조건: 연속성.</strong></p> \[A\xi=K(1-\xi).\] <p><strong>네 번째 조건: 도함수 점프.</strong> 왼쪽 기울기는 \(A\), 오른쪽 기울기는 \(-K\)이므로</p> \[-K-A=-1 \quad\Longrightarrow\quad A+K=1.\] <p>이제 두 식을 풀면</p> \[\begin{aligned} K&amp;=1-A,\\ A\xi&amp;=(1-A)(1-\xi)\\ &amp;=1-\xi-A+A\xi,\\ A&amp;=1-\xi,\qquad K=\xi. \end{aligned}\] <p>따라서</p> \[\boxed{ G(x,\xi)= \begin{cases} x(1-\xi),&amp;0\le x\le\xi,\\ \xi(1-x),&amp;\xi\le x\le1. \end{cases} }\] <p>검산을 해보자. 우선 두 경계에서</p> \[G(0,\xi)=0,\qquad G(1,\xi)=0.\] <p>\(x=\xi\)에서 좌우 값은 모두 \(\xi(1-\xi)\)이다. 도함수 점프는</p> \[G_x(\xi^+,\xi)-G_x(\xi^-,\xi) =-\xi-(1-\xi)=-1.\] <p>따라서 \(-G_{xx}=\delta(x-\xi)\)가 성립한다. 또한</p> \[\boxed{G(x,\xi)=G(\xi,x)}\] <p>가 성립한다. 이 대칭성은 여기서 \(-D^2\)가 동차 Dirichlet 경계조건에서 자기수반(self-adjoint)인 사실과 연결된다.</p> <h3 id="4-실제-입력을-적분하여-경계값-ode-풀기">4. 실제 입력을 적분하여 경계값 ODE 풀기</h3> \[-y''(x)=x,\qquad y(0)=y(1)=0\] <p>을 방금 구한 그린 함수로 풀어보자.</p> \[y(x)=\int_0^1G(x,\xi)\xi\,d\xi.\] <p>여기서 <strong>\(x\)는 고정하고 \(\xi\)에 대해 적분한다</strong>는 점에 주의한다. 따라서 \(\xi=x\)에서 적분을 나누어야 한다.</p> \[\begin{aligned} y(x) &amp;=\int_0^x\xi(1-x)\xi\,d\xi +\int_x^1x(1-\xi)\xi\,d\xi\\ &amp;=(1-x)\int_0^x\xi^2d\xi +x\int_x^1(\xi-\xi^2)d\xi\\ &amp;=(1-x)\frac{x^3}{3} +x\left(\frac16-\frac{x^2}{2}+\frac{x^3}{3}\right)\\ &amp;=\frac{x^3}{3}-\frac{x^4}{3} +\frac{x}{6}-\frac{x^3}{2}+\frac{x^4}{3}\\ &amp;=\boxed{\frac{x-x^3}{6}}. \end{aligned}\] <p>검산하면</p> \[y'(x)=\frac{1-3x^2}{6},\qquad y''(x)=-x.\] <p>따라서 \(-y''=x\)이고 \(y(0)=y(1)=0\)이다.</p> <p>입력 \(f\)가 바뀌더라도 <strong>경계조건과 연산자가 그대로이면 동일한 \(G\)를 재사용</strong>할 수 있다. 그린 함수의 실용적인 장점이 바로 이것이다.</p> <h3 id="5-론스키안을-이용한-일반-공식">5. 론스키안을 이용한 일반 공식</h3> <p>보다 일반적으로</p> \[L=a(x)D^2+b(x)D+c(x),\qquad a(x)\ne0\] <p>를 생각하자. 계수들은 충분히 매끄럽고, 양 끝에는 분리된 동차 선형 경계조건을 부여한다고 하자. 왼쪽 조건을 만족하는 동차해를 \(u(x)\), 오른쪽 조건을 만족하는 동차해를 \(v(x)\)로 잡는다.</p> \[Lu=0,\qquad Lv=0.\] <p>그린 함수를</p> \[G(x,\xi)= \begin{cases} A(\xi)u(x),&amp;x&lt;\xi,\\ B(\xi)v(x),&amp;x&gt;\xi \end{cases}\] <p>로 놓는다. 연속 조건은</p> \[Au(\xi)=Bv(\xi)\] <p>이다. 이번에는 최고차항의 계수가 \(a(x)\)이므로 점프 조건은</p> \[a(\xi)[G_x]_\xi=1,\] <p>즉,</p> \[Bv'(\xi)-Au'(\xi)=\frac1{a(\xi)}\] <p>이다. 두 식을 행렬로 표현하면</p> \[\begin{pmatrix} u&amp;-v\\ -u'&amp;v' \end{pmatrix} \begin{pmatrix}A\\B\end{pmatrix} = \begin{pmatrix}0\\1/a\end{pmatrix}\] <p>이며 모든 \(u,v,a\)의 값은 \(\xi\)에서 평가한다. 행렬식은 론스키안</p> \[W(\xi)=u(\xi)v'(\xi)-u'(\xi)v(\xi)\] <p>이다. \(W(\xi)\ne0\)이면 크래머 공식으로</p> \[A(\xi)=\frac{v(\xi)}{a(\xi)W(\xi)},\qquad B(\xi)=\frac{u(\xi)}{a(\xi)W(\xi)}\] <p>를 얻는다. 최종적으로</p> \[\boxed{ G(x,\xi)= \begin{cases} \dfrac{u(x)v(\xi)}{a(\xi)W(\xi)},&amp;x\le\xi,\\[5pt] \dfrac{u(\xi)v(x)}{a(\xi)W(\xi)},&amp;x\ge\xi. \end{cases} }\] <p><strong>검산:</strong> 좌우에서 \(x=\xi\)를 대입한 값이 같으며,</p> \[\begin{aligned} [G_x]_\xi &amp;=\frac{u(\xi)v'(\xi)-u'(\xi)v(\xi)}{a(\xi)W(\xi)}\\ &amp;=\frac1{a(\xi)}. \end{aligned}\] <p>따라서 \(L_xG=\delta(x-\xi)\)가 성립한다. 예를 들어 \(L=-D^2\), \(u=x\), \(v=1-x\)이면 \(a=-1\), \(W=-1\)이어서 앞에서 구한 Dirichlet 그린 함수를 다시 얻는다.</p> <p><strong>가역성에 대한 주의.</strong> 동차 경계값 문제에 0이 아닌 해가 존재하면 모든 입력에 대해 역연산자를 정의할 수 없다. 실제로 \(-y''=1\)에 \(y'(0)=y'(1)=0\)을 부여하면 적분하여 \(-y'(1)+y'(0)=1\), 즉 \(0=1\)이라는 모순을 얻는다.</p> <h3 id="6-계산신경과학-수동-케이블의-공간적-그린-함수">6. 계산신경과학: 수동 케이블의 공간적 그린 함수</h3> <p>Day 5는 시간적으로 순간적인 입력을 다뤘다. 공간적으로 한 점에 집중된 입력도 같은 방식으로 해석할 수 있다. 균일한 수동 케이블의 정규화된 방정식을 생각하자.</p> \[\tau_m\frac{\partial V}{\partial t} =\lambda^2\frac{\partial^2V}{\partial x^2} -V+RI(x,t).\] <p>\(\tau_m\)은 막 시간상수, \(\lambda\)는 공간상수다. 정상상태에서는 \(\partial V/\partial t=0\)이므로</p> \[-\lambda^2V''+V=RI(x).\] <p>무한 케이블의 원점에 점 전류 입력 \(I(x)=I_0\delta(x)\)를 가하고 \(V(\pm\infty)=0\)이라고 하자. 단위 점원의 그린 함수는</p> \[-\lambda^2G''+G=\delta(x).\] <p>\(x\ne0\)에서 특성방정식은 \(-\lambda^2r^2+1=0\)이므로 \(r=\pm1/\lambda\)이다. 무한대에서 감쇠해야 하므로</p> \[G(x)= \begin{cases} Ae^{x/\lambda},&amp;x&lt;0,\\ Be^{-x/\lambda},&amp;x&gt;0. \end{cases}\] <p>연속 조건으로 \(A=B\)이다. 점프 조건은</p> \[-\lambda^2[G']_0=1.\] <p>\(G'(0^-)=A/\lambda\), \(G'(0^+)=-A/\lambda\)이므로</p> \[-\lambda^2\left(-\frac A\lambda-\frac A\lambda\right) =2\lambda A=1.\] <p>따라서 \(A=1/(2\lambda)\)이고</p> \[\boxed{G(x)=\frac{1}{2\lambda}e^{-|x|/\lambda}.}\] <p>입력의 계수를 곱하면</p> \[\boxed{ V(x)=\frac{RI_0}{2\lambda}e^{-|x|/\lambda}. }\] <p>검산하면 \(x\ne0\)에서 \(G''=G/\lambda^2\)이므로 \(-\lambda^2G''+G=0\)이고, 원점의 점프에서는 \(-\lambda^2[G']_0=1\)이다. 무한대에서의 경계조건도 만족한다.</p> \[\frac{V(\lambda)}{V(0)}=e^{-1}\simeq0.368.\] <p>즉, 입력점에서 공간상수 \(\lambda\)만큼 떨어지면 전위는 약 36.8%로 줄어든다.</p> <table> <thead> <tr> <th>시간적 임펄스 응답 (Day 5)</th> <th>공간적 점원 응답 (Day 6)</th> <th> </th> <th> </th> </tr> </thead> <tbody> <tr> <td>\(e^{-t/\tau_m}H(t)\)</td> <td>$$e^{-</td> <td>x</td> <td>/\lambda}$$</td> </tr> <tr> <td>막 시간상수 \(\tau_m\)</td> <td>공간상수 \(\lambda\)</td> <td> </td> <td> </td> </tr> <tr> <td>과거 입력의 감쇠</td> <td>공간적으로 떨어진 입력의 감쇠</td> <td> </td> <td> </td> </tr> <tr> <td>인과적인 초기값 문제</td> <td>양쪽 공간을 포함하는 경계값 문제</td> <td> </td> <td> </td> </tr> </tbody> </table> <p>이 결과는 <strong>균일하고 무한한 선형 수동 케이블의 정상상태 모델</strong>이다. 유한한 수상돌기 길이, 분기, 비선형 이온 채널, 발화 임계값은 추가 모델링이 필요하다.</p> <h3 id="day-6-연습-카드">Day 6 연습 카드</h3> <h4 id="카드-6-연속성과-점프">카드 6. 연속성과 점프</h4> <p><strong>앞면.</strong> \(-G_{xx}=\delta(x-\xi)\)에서 \([G]_\xi=0\), \([G_x]_\xi=-1\)을 분포 미분으로 유도하라.</p> <details> <summary><strong>뒷면 · 델타와 델타의 도함수</strong></summary> <p>구간별 \(G\)에 대해</p> \[D^2G=G''_{\mathrm{pw}}+[G']_\xi\delta_\xi+[G]_\xi\delta'_\xi.\] <p>우변은 \(\delta_\xi\)뿐이므로 \(\delta_\xi'\)의 계수 \(-[G]_\xi\)는 0이어야 하고, \(\delta_\xi\)의 계수 \(-[G']_\xi\)는 1이어야 한다. 따라서</p> \[\boxed{[G]_\xi=0,\qquad [G']_\xi=-1.}\] </details> <h4 id="카드-7-dirichlet-그린-함수">카드 7. Dirichlet 그린 함수</h4> <p><strong>앞면.</strong> \(-G_{xx}=\delta(x-\xi)\), \(G(0,\xi)=G(1,\xi)=0\)을 직접 풀고 네 조건을 검산하라.</p> <details> <summary><strong>뒷면 · 양쪽 경계조건을 먼저 사용</strong></summary> <p>\(G=Ax\) (\(x&lt;\xi\)), \(G=K(1-x)\) (\(x&gt;\xi\))로 놓으면 양 끝 조건을 만족한다. 연속 조건과 점프 조건은</p> \[A\xi=K(1-\xi),\qquad -K-A=-1.\] <p>따라서 \(A=1-\xi\), \(K=\xi\)이고</p> \[\boxed{G(x,\xi)= \begin{cases}x(1-\xi),&amp;x\le\xi,\\ \xi(1-x),&amp;x\ge\xi.\end{cases}}\] <p>양 끝의 값은 0이고, \(x=\xi\)에서 좌우 값은 \(\xi(1-\xi)\)로 같다. 도함수 점프는 \(-\xi-(1-\xi)=-1\)이므로 \(-G_{xx}=\delta\)를 만족한다.</p> </details> <h4 id="카드-8-그린-함수-적분-계산">카드 8. 그린 함수 적분 계산</h4> <p><strong>앞면.</strong> \(-y''=x,\ y(0)=y(1)=0\)을 그린 함수로 풀어라.</p> <details> <summary><strong>뒷면 · 적분구간 두 조각</strong></summary> \[\begin{aligned} y(x)&amp;=\int_0^1G(x,\xi)\xi\,d\xi\\ &amp;=(1-x)\int_0^x\xi^2d\xi +x\int_x^1(\xi-\xi^2)d\xi\\ &amp;=\frac{x^3-x^4}{3} +\frac{x}{6}-\frac{x^3}{2}+\frac{x^4}{3}\\ &amp;=\boxed{\frac{x-x^3}{6}}. \end{aligned}\] <p>\(y''=-x\)이고 \(y(0)=y(1)=0\)이므로 원래 문제를 만족한다.</p> </details> <h4 id="카드-9-론스키안-공식">카드 9. 론스키안 공식</h4> <p><strong>앞면.</strong> \(L=aD^2+bD+c\)에서 왼쪽 조건을 만족하는 동차해 \(u\), 오른쪽 조건을 만족하는 동차해 \(v\)로 그린 함수를 구하라.</p> <details> <summary><strong>뒷면 · 크래머 공식</strong></summary> <p>\(G=Au\) (\(x&lt;\xi\)), \(G=Bv\) (\(x&gt;\xi\))로 놓는다. 조건은</p> \[Au=Bv,\qquad Bv'-Au'=1/a.\] <p>행렬식은 \(W=uv'-u'v\)이고 크래머 공식에 의해 \(A=v/(aW)\), \(B=u/(aW)\)다. 따라서</p> \[G(x,\xi)= \begin{cases} u(x)v(\xi)/(a(\xi)W(\xi)),&amp;x\le\xi,\\ u(\xi)v(x)/(a(\xi)W(\xi)),&amp;x\ge\xi. \end{cases}\] <p>좌우 극한은 동일하고 \([G_x]_\xi=1/a(\xi)\)이므로 검산된다. \(W(\xi)\ne0\)과 역연산자의 존재가 필요하다.</p> </details> <h4 id="카드-10-수동-케이블과-누적-복습">카드 10. 수동 케이블과 누적 복습</h4> <p><strong>앞면.</strong> \(-\lambda^2G''+G=\delta(x)\), \(G(\pm\infty)=0\)에서 \(G\)를 구하라. Day 5의 지수 감쇠 응답과 어떤 점이 같고 다른가?</p> <details> <summary><strong>뒷면 · 공간적 감쇠</strong></summary> <p>특성근은 \(\pm1/\lambda\)다. 무한대에서 감쇠하는 조각을 선택하면 \(G=Ae^{x/\lambda}\) (\(x&lt;0\)), \(G=Ae^{-x/\lambda}\) (\(x&gt;0\))가 된다. 점프 조건은</p> \[-\lambda^2[G']_0 =-\lambda^2\left(-\frac A\lambda-\frac A\lambda\right) =2\lambda A=1.\] <p>따라서</p> \[\boxed{G(x)=\frac1{2\lambda}e^{-|x|/\lambda}.}\] <table> <tbody> <tr> <td>Day 5의 \(H(t)e^{-t/\tau}\)는 시간의 인과적인 감쇠이고, 여기의 $$e^{-</td> <td>x</td> <td>/\lambda}$$는 점원을 중심으로 양방향으로 나타나는 공간적 감쇠다.</td> </tr> </tbody> </table> </details> <hr> <h2 id="day-56-핵심-정리">Day 5–6 핵심 정리</h2> <ol> <li> <strong>디랙 델타</strong>는 일반 함수가 아닌 분포이며 \(\langle\delta_a,\varphi\rangle=\varphi(a)\)를 만족한다.</li> <li> <strong>헤비사이드 미분</strong>은 \(DH(t-a)=\delta(t-a)\)이다.</li> <li> <strong>임펄스 응답</strong>은 단위 충격에 대한 해이며, 일반적인 선형 입력 응답을 중첩하는 기본 구성요소다.</li> <li> <strong>그린 함수</strong>는 \(L_xG(x,\xi)=\delta(x-\xi)\)를 만족하는 역연산자의 적분핵이다.</li> <li> <strong>경계값 문제</strong>에서는 양쪽 경계조건을 먼저 적용한 뒤 연속 조건과 도함수의 점프를 이용해 구간별 함수를 접합한다.</li> <li> <strong>도함수 점프</strong>는 이계 연산자 \(a(x)D^2+\cdots\)에서 \([G_x]_\xi=1/a(\xi)\)다.</li> <li> <strong>론스키안</strong>은 두 독립인 동차해를 이용해 그린 함수를 구성하는 과정의 행렬식이다.</li> <li> <strong>뉴런 모델</strong>에서는 시간적 임펄스 응답과 공간적 케이블 응답이 모두 지수 감쇠를 보이지만 물리적 의미와 경계조건이 다르다.</li> </ol> <p>이후 <strong>Day 7: 합성곱과 그린 함수</strong>에서는 시간 이동 불변성을 추가했을 때 \(G(t,\xi)=h(t-\xi)\)가 되는 이유를 정리한다. 그 결과</p> \[y(t)=\int_{-\infty}^{\infty}h(t-\xi)f(\xi)\,d\xi=(h*f)(t)\] <p>가 되고, 라플라스 변환·푸리에 변환·신호처리의 전달함수로 이어진다.</p> <h2 id="참고-문헌">참고 문헌</h2> <ul> <li><a href="https://math.libretexts.org/Bookshelves/Differential_Equations" rel="external nofollow noopener" target="_blank">Russell Herman, Green’s Functions — Mathematics LibreTexts</a></li> <li><a href="https://neuronaldynamics.epfl.ch/online/Ch1.html" rel="external nofollow noopener" target="_blank">W. Gerstner et al., <em>Neuronal Dynamics</em>, Chapter 1</a></li> <li><a href="https://neuronaldynamics.epfl.ch/online/Ch3.html" rel="external nofollow noopener" target="_blank">W. Gerstner et al., <em>Neuronal Dynamics</em>, Chapter 3</a></li> </ul> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-7/">선형대수와 군 7장 - 특성다항식과 대각화</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-6/">선형대수와 군 6장 - 행렬식 (Determinant)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/strogatz-nonlinear-dynamics-chapter-2/">Nonlinear Dynamics and Chaos Chapter 2 — 직선 위의 흐름</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-5/">선형대수와 군 5장 - 선형대수학의 기본정리</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-3-4/">공학수학 24일 학습 — Day 3–4: 라플라스 변환과 급수해법</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/neuronal-dynamics-chapter-1/">Neuronal Dynamics Chapter 1 — 뉴런과 수학</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/markov-and-chebyshev-inequalities/">마르코프 부등식과 체비쇼프 부등식 (Markov and Chebyshev Inequalities)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-3/">수리통계학 3장 - 주요 확률분포 (Some Special Distributions)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-4/">수리통계학 4장 - 기초 통계적 추론 (Some Elementary Statistical Inferences)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/mathematical-statistics-chapter-5/">수리통계학 5장 - 일치성과 극한분포 (Consistency and Limiting Distributions)</a> </li> </ul> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 HyeonTaek Kang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-learning-map",
+          title: "learning map",
+          description: "Interactive learning roadmap for Graph Theory, GNN, SNN, NeuroAI and BCI.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/curriculum/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-선형대수와-군-7장-특성다항식과-대각화",
+        
+          title: "선형대수와 군 7장 - 특성다항식과 대각화",
+        
+        description: "행렬식으로 고윳값을 찾고, 고유공간과 최소다항식으로 대각화가 가능한지 판정한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-7/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-5-6-디랙-델타-임펄스-응답과-경계값-그린-함수",
+        
+          title: "공학수학 24일 학습 — Day 5–6: 디랙 델타, 임펄스 응답과 경계값 그린 함수...",
+        
+        description: "디랙 델타의 분포적 정의, 헤비사이드 미분, 임펄스 응답에서 그린 함수의 도출, Dirichlet 경계값 그린 함수의 직접 구성과 론스키안 공식, 케이블 방정식까지 상세히 유도한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-5-6/";
+          
+        },
+      },{id: "post-선형대수와-군-6장-행렬식-determinant",
+        
+          title: "선형대수와 군 6장 - 행렬식 (Determinant)",
+        
+        description: "교대 다중선형성과 순열의 부호로 행렬식을 구성하고, 행렬식의 성질과 크래머 공식을 유도한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-6/";
+          
+        },
+      },{id: "post-nonlinear-dynamics-and-chaos-chapter-2-직선-위의-흐름",
+        
+          title: "Nonlinear Dynamics and Chaos Chapter 2 — 직선 위의 흐름",
+        
+        description: "위상선에서 고정점과 안정성을 읽고, 로지스틱 성장과 이중 우물을 탐색한다. 오일러 방법과 RK4의 수치해를 직접 비교한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/strogatz-nonlinear-dynamics-chapter-2/";
+          
+        },
+      },{id: "post-선형대수와-군-5장-선형대수학의-기본정리",
+        
+          title: "선형대수와 군 5장 - 선형대수학의 기본정리",
+        
+        description: "선형사상들의 벡터 공간에서 출발해 표준기저와 일반 기저에서 선형사상의 행렬 표현을 유도한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-5/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-3-4-라플라스-변환과-급수해법",
+        
+          title: "공학수학 24일 학습 — Day 3–4: 라플라스 변환과 급수해법",
+        
+        description: "매개변수변환법, 라플라스 변환, 테일러 급수와 Airy 방정식을 유도 문제와 누적 복습 카드로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-3-4/";
+          
+        },
+      },{id: "post-neuronal-dynamics-chapter-1-뉴런과-수학",
+        
+          title: "Neuronal Dynamics Chapter 1 — 뉴런과 수학",
+        
+        description: "시냅스 입력이 스파이크로 바뀌는 과정을 RC 회로의 미분방정식으로 유도하고, 그린 함수와 푸리에 해석으로 연결한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/neuronal-dynamics-chapter-1/";
+          
+        },
+      },{id: "post-마르코프-부등식과-체비쇼프-부등식-markov-and-chebyshev-inequalities",
+        
+          title: "마르코프 부등식과 체비쇼프 부등식 (Markov and Chebyshev Inequalities)",
+        
+        description: "기댓값과 분산만으로 꼬리확률을 제한하는 원리, 지시함수를 이용한 증명, 등호 조건, 약한 대수의 법칙 및 Chernoff bound와의 관계",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/markov-and-chebyshev-inequalities/";
+          
+        },
+      },{id: "post-수리통계학-3장-주요-확률분포-some-special-distributions",
+        
+          title: "수리통계학 3장 - 주요 확률분포 (Some Special Distributions)",
+        
+        description: "이항·음이항·다항·초기하·포아송·감마·카이제곱·베타·정규·t·F 분포, 다변량 정규분포와 혼합분포",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-3/";
+          
+        },
+      },{id: "post-수리통계학-4장-기초-통계적-추론-some-elementary-statistical-inferences",
+        
+          title: "수리통계학 4장 - 기초 통계적 추론 (Some Elementary Statistical Inferences)",
+        
+        description: "표본과 통계량, 신뢰구간, 순서통계량, 가설검정, 카이제곱 검정, Monte Carlo",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-4/";
+          
+        },
+      },{id: "post-수리통계학-5장-일치성과-극한분포-consistency-and-limiting-distributions",
+        
+          title: "수리통계학 5장 - 일치성과 극한분포 (Consistency and Limiting Distributions)",
+        
+        description: "확률수렴, 약한 대수의 법칙, 분포수렴, 확률적 차수, 적률생성함수와 중심극한정리",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-5/";
+          
+        },
+      },{id: "post-수리통계학-6장-최대우도법-maximum-likelihood-methods",
+        
+          title: "수리통계학 6장 - 최대우도법 (Maximum Likelihood Methods)",
+        
+        description: "MLE, 정칙조건, Fisher Information, Cramér–Rao 하한, 점근정규성, 우도비 검정과 다모수 추정",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-6/";
+          
+        },
+      },{id: "post-수리통계학-7장-충분성-sufficiency",
+        
+          title: "수리통계학 7장 - 충분성 (Sufficiency)",
+        
+        description: "MVUE, 손실과 위험, 충분통계량, 인수분해 정리, Rao–Blackwell, 완비성, Lehmann–Scheffé, 지수족",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-7/";
+          
+        },
+      },{id: "post-수리통계학-9장-정규-선형모형의-추론-inferences-about-normal-linear-models",
+        
+          title: "수리통계학 9장 - 정규 선형모형의 추론 (Inferences About Normal Linear Models)",
+        
+        description: "One-way ANOVA, 비중심분포, 다중비교, Two-way ANOVA, 회귀분석, 상관계수 검정, 이차형식과 Craig 정리",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-9/";
+          
+        },
+      },{id: "post-수리통계학-11장-베이즈-통계학-bayesian-statistics",
+        
+          title: "수리통계학 11장 - 베이즈 통계학 (Bayesian Statistics)",
+        
+        description: "사전분포와 사후분포, Bayes 추정과 검정, 공액사전분포, Gibbs Sampling, 계층적 Bayes와 Empirical Bayes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-11/";
+          
+        },
+      },{id: "post-선형대수와-군-4장-선형사상-linear-map",
+        
+          title: "선형대수와 군 4장 - 선형사상 (Linear Map)",
+        
+        description: "선형사상, Kernel과 Image, 선형확장정리, 차원정리, 행 랭크와 열 랭크의 일치",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-4/";
+          
+        },
+      },{id: "post-선형대수와-군-3장-기저와-차원-basis-and-dimension",
+        
+          title: "선형대수와 군 3장 - 기저와 차원 (Basis and Dimension)",
+        
+        description: "일차결합, 일차독립, 기저의 존재, 교환 보조정리, 차원과 RREF",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-3/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-4-information-theory",
+        
+          title: "Dayan &amp; Abbott Chapter 4 — Information Theory",
+        
+        description: "Shannon entropy, mutual information, KL divergence, histogram equalization, factorial coding, whitening과 Wiener filtering, spike-train direct method를 유도하고 인터랙티브 예제로 설명한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-4/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-3-neural-decoding",
+        
+          title: "Dayan &amp; Abbott Chapter 3 — Neural Decoding",
+        
+        description: "Neural encoding의 역문제: Bayesian decoding, signal detection(d′·ROC·AUC), population vector, Poisson MLE, Fisher information·Cramér–Rao bound, spike-train reconstruction을 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-3/";
+          
+        },
+      },{id: "post-선형대수와-군-2장-벡터-공간-vector-spaces",
+        
+          title: "선형대수와 군 2장 - 벡터 공간 (Vector Spaces)",
+        
+        description: "벡터 공간의 공리, 부분공간, 다양한 벡터 공간의 예시와 동형사상",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-2-neural-encoding-ii-reverse-correlation-and-visual-receptive-fields",
+        
+          title: "Dayan &amp; Abbott Chapter 2 — Neural Encoding II: Reverse Correlation and Visual...",
+        
+        description: "Optimal linear kernel과 STA의 관계, Wiener–Hopf equation, LNP 모델, V1의 Gabor receptive field, complex-cell energy model, retina·LGN의 DoG를 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-1-neural-encoding-i-firing-rates-and-spike-statistics",
+        
+          title: "Dayan &amp; Abbott Chapter 1 — Neural Encoding I: Firing Rates and Spike...",
+        
+        description: "스파이크열의 수학적 표현에서 firing rate, kernel smoothing, tuning curve, spike-triggered average, Poisson process와 neural coding까지 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-1/";
+          
+        },
+      },{id: "post-선형대수와-군-1장-동치류와-분할",
+        
+          title: "선형대수와 군 1장: 동치류와 분할",
+        
+        description: "동치관계가 집합을 분할하는 이유를 증명하고, 합동식과 선형사상의 핵, 군의 잉여류에 연결한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/equivalence-classes-and-partitions/";
+          
+        },
+      },{id: "post-boj-22029-풀이",
+        
+          title: "BOJ 22029 풀이",
+        
+        description: "철도",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-22029/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-1-2-ode의-구조와-풀이법-선택",
+        
+          title: "공학수학 24일 학습 — Day 1–2: ODE의 구조와 풀이법 선택",
+        
+        description: "선형 ODE의 일반해와 특수해, 변수분리법, 적분인자법, 특성방정식, 미정계수법과 공진을 문제 풀이 중심으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-1-2/";
+          
+        },
+      },{id: "post-boj-18192-풀이",
+        
+          title: "BOJ 18192 풀이",
+        
+        description: "보고 정렬",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-18192/";
+          
+        },
+      },{id: "post-boj-16656-풀이",
+        
+          title: "BOJ 16656 풀이",
+        
+        description: "Interactive Array Guessing",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-16656/";
+          
+        },
+      },{id: "post-boj-26001-풀이",
+        
+          title: "BOJ 26001 풀이",
+        
+        description: "Jagged Skyline",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-26001/";
+          
+        },
+      },{id: "post-a-post-with-marimo-snippets",
+        
+          title: "a post with marimo snippets",
+        
+        description: "running Python in the browser with marimoa",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/marimo/";
+          
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6B%61%6E%67%68%74%31%32%31%39@%70%75%73%61%6E.%61%63.%6B%72", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/corntofu", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
