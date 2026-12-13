@@ -4,11 +4,18 @@
 
 .cv-print-button {
   padding: 0.4rem 0.8rem;
-  border: 1px solid currentColor;
-  border-radius: 0.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.35rem;
   color: var(--global-theme-color);
   background: var(--global-card-bg-color, var(--global-bg-color));
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
   cursor: pointer;
+}
+
+.cv-page .card-title {
+  font-family: var(--site-serif, Georgia, serif);
 }
 
 .cv-page .date-column .badge {
