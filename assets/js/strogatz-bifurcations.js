@@ -59,6 +59,35 @@
     }
     return a;
   }
+  // The normal forms have closed-form roots; sign scans miss grid-aligned and even-multiplicity roots.
+  function normalFormRoots(kind, r, min, max) {
+    const symmetric = y => y > 0 ? [-Math.sqrt(y), Math.sqrt(y)] : y === 0 ? [0] : [];
+    let candidates;
+    switch (kind) {
+      case "saddle":
+        candidates = symmetric(r);
+        break;
+      case "transcritical":
+        candidates = [0, r];
+        break;
+      case "super":
+        candidates = [0, ...symmetric(r)];
+        break;
+      case "sub": {
+        // Nonzero equilibria satisfy y² − y − r = 0, where y = x².
+        const discriminant = 1 + 4*r;
+        candidates = [0];
+        if (discriminant >= 0) {
+          const z = Math.sqrt(discriminant);
+          candidates.push(...symmetric(-2*r/(1+z)), ...symmetric((1+z)/2));
+        }
+        break;
+      }
+      default:
+        return [];
+    }
+    return [...new Set(candidates)].filter(x => x >= min && x <= max).sort((a,b) => a-b);
+  }
   function paint() {
     const r=Number(slider.value), kind=model.value;
     rOut.textContent=r.toFixed(2);
@@ -74,10 +103,7 @@
     const min=-2,max=2;
     const {sx,sy}=axis(ctx,width,height,min,max,-3.5,3.5);
     polyline(ctx,f,sx,sy,min,max,460,themes.curve);
-    let rr=roots(f,min,max);
-    if (kind==="transcritical"||kind==="super"||kind==="sub") rr.push(0);
-    if (kind==="saddle"&&Math.abs(r)<1e-7)rr.push(0);
-    rr=rr.sort((a,b)=>a-b).filter((x,i,z)=>!i||x-z[i-1]>1e-5);
+    const rr=normalFormRoots(kind,r,min,max);
     rr.forEach(x=>{
       const slope=(f(x+1e-4)-f(x-1e-4))/2e-4, degenerate=Math.abs(slope)<1e-3;
       ctx.beginPath();ctx.arc(sx(x),sy(0),6,0,2*Math.PI);
