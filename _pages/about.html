@@ -1,0 +1,77 @@
+---
+layout: default
+title: About
+permalink: /
+---
+
+<div class="site-home">
+  <header class="home-hero">
+    <div class="home-intro">
+      <p class="home-affiliation">
+        <a href="https://www.pusan.ac.kr/eng/Main.do">Pusan National University</a>
+      </p>
+      <h1>{{ site.first_name }} {{ site.last_name }}</h1>
+      <p class="home-lead">Computer science undergraduate interested in graph algorithms, computational neuroscience, and machine learning.</p>
+      <nav class="home-actions" aria-label="Profile links">
+        <a class="home-button" href="{{ '/cv/' | relative_url }}">View CV</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+        <a href="mailto:{{ site.data.socials.email }}">Email</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </nav>
+    </div>
+    <div class="home-avatar">
+      <img src="{{ '/assets/img/my_photo.jpg' | relative_url | bust_file_cache }}" alt="" width="534" height="534" fetchpriority="high" />
+    </div>
+  </header>
+
+  <section class="home-bio" aria-labelledby="home-bio-title">
+    <h2 id="home-bio-title">About me</h2>
+    <div>
+      <p>
+        I study in the School of Computer Science and Engineering at Pusan National University in Busan, South Korea. I worked as a research student
+        in the Algorithm &amp; Data Engineering (ALDE) Lab and the Brain &amp; Cognitive Engineering (BCE) Lab, and as a research intern in the CSP
+        Lab at the Daegu Gyeongbuk Institute of Science &amp; Technology (DGIST).
+      </p>
+      <p>
+        I competed in the 2023 and 2024 ICPC Seoul Regionals and the 2026 UCPC Final Round. Through PNU-PULSE, I helped set problems for the 2024 and
+        2025 Pusan National University Programming Contests and coordinated the 2024 contest.
+      </p>
+    </div>
+  </section>
+
+  <div class="home-columns">
+    <section aria-labelledby="home-research-title">
+      <h2 id="home-research-title">Research interests</h2>
+      <ul class="home-interests">
+        <li>
+          <strong>Graph algorithms</strong>
+          <p>Graph neural networks</p>
+        </li>
+        <li>
+          <strong>Neuroscience</strong>
+          <p>Computational neuroscience, brain–computer interfaces, spiking neural networks</p>
+        </li>
+        <li>
+          <strong>Machine learning</strong>
+          <p>Reinforcement learning</p>
+        </li>
+        <li>
+          <strong>Time series analysis</strong>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="home-posts-title">
+      <h2 id="home-posts-title">Latest posts</h2>
+      <ul class="home-posts">
+        {% for post in site.posts limit: 3 %} {% assign post_link = post.redirect | default: post.url %}
+        <li>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
+          <a href="{{ post_link | relative_url }}">{{ post.title | escape }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      <a class="home-all-posts" href="{{ '/blog/' | relative_url }}">Browse all posts <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</div>
