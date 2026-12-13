@@ -152,7 +152,10 @@
 } /* Literal.String.Heredoc */
 .highlight .si {
   color: #ed9d13;
-} /* Literal.String.Interpol */ /* Literal.String.Other */ /* Literal.String.Regex */ /* Literal.String.Single */
+} /* Literal.String.Interpol */
+.highlight .sx {
+  color: #ffa500;
+} /* Literal.String.Other */ /* Literal.String.Regex */ /* Literal.String.Single */
 .highlight .ss {
   color: #ed9d13;
 } /* Literal.String.Symbol */
