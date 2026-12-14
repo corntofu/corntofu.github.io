@@ -183,7 +183,7 @@ $$u=2x-2,\ v=3y+6$$로 치환할 때 $$dx\,dy=du\,dv/6$$이 되기 때문이다.
 
 ### 2. 3차원 자유공간에서 왜 4π가 나타날까?
 
-원점에 단위 점원이 있고 $$-\Delta G=\delta^{(3)}(\mathbf x)$$라고 하자. 여기서 $$\Delta$$는 라플라스 연산자다. $$r=|\mathbf x|>0$$에서 구대칭을 이용하면
+원점에 단위 점원이 있고 $$-\Delta G=\delta^{(3)}(\mathbf x)$$라고 하자. 여기서 $$\Delta$$는 라플라스 연산자다. $$r=\lVert \mathbf x\rVert >0$$에서 구대칭을 이용하면
 
 $$
 \Delta G=\frac1{r^2}\frac d{dr}(r^2G')=0
@@ -267,7 +267,7 @@ $$
 G_D=g_+-g_-,\qquad G_D|_{z=0}=\frac1{4\pi s}-\frac1{4\pi s}=0.
 $$
 
-**Neumann 경계조건**에서는 미분값을 비교한다. 실제 점원 항을 미분하면 $$\partial_zg_+=-(z-a)/(4\pi|\mathbf x-\boldsymbol\xi|^3)$$이다. 영상항은 $$a$$의 부호를 바꿔 얻는다.
+**Neumann 경계조건**에서는 미분값을 비교한다. 실제 점원 항을 미분하면 $$\partial_zg_+=-(z-a)/(4\pi\lVert \mathbf x-\boldsymbol\xi\rVert ^3)$$이다. 영상항은 $$a$$의 부호를 바꿔 얻는다.
 
 $$
 \left.\partial_zg_+\right|_0=\frac a{4\pi s^3},\qquad
@@ -285,14 +285,14 @@ $$
 \quad\Longrightarrow\quad -\Delta V=q/\sigma.
 $$
 
-중심 $$\mathbf c$$에서 $$+\mathbf d/2$$ 위치에 공급원 $$+I$$, $$-\mathbf d/2$$ 위치에 흡수원 $$-I$$를 둔다. $$\mathbf R=\mathbf x-\mathbf c$$, $$R=|\mathbf R|$$라 하면 두 기본해를 합친 정확한 전위는
+중심 $$\mathbf c$$에서 $$+\mathbf d/2$$ 위치에 공급원 $$+I$$, $$-\mathbf d/2$$ 위치에 흡수원 $$-I$$를 둔다. $$\mathbf R=\mathbf x-\mathbf c$$, $$R=\lVert \mathbf R\rVert $$라 하면 두 기본해를 합친 정확한 전위는
 
 $$
 V(\mathbf x)=\frac I{4\pi\sigma}
 \left(\frac1{|\mathbf R-\mathbf d/2|}-\frac1{|\mathbf R+\mathbf d/2|}\right).
 $$
 
-$$R\gg|\mathbf d|$$에서 $$F(\mathbf R)=1/R$$를 중심 주위로 전개한다. $$\nabla F=-\mathbf R/R^3$$이므로
+$$R\gg\lVert \mathbf d\rVert $$에서 $$F(\mathbf R)=1/R$$를 중심 주위로 전개한다. $$\nabla F=-\mathbf R/R^3$$이므로
 
 $$
 \begin{aligned}
@@ -311,7 +311,7 @@ $$
 
 같은 방향에서 거리를 두 배로 늘리면 분자는 두 배, 분모는 여덟 배가 되어 선도항은 **원래의 1/4**이 된다. 수직 이등분면에서는 두 점원까지의 거리가 같으므로 정확한 식에서도 전위가 0이다.
 
-**원거리 근사의 오차도 계산해 보자.** 공급원 쪽 축에서 반간격을 $$a=|\mathbf d|/2$$라 두고 공통 상수를 생략하면
+**원거리 근사의 오차도 계산해 보자.** 공급원 쪽 축에서 반간격을 $$a=\lVert \mathbf d\rVert /2$$라 두고 공통 상수를 생략하면
 
 $$
 \frac1{R-a}-\frac1{R+a}
