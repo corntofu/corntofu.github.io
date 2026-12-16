@@ -237,7 +237,7 @@ e^{At}=P\begin{pmatrix}e^t&0\\0&e^{3t}\end{pmatrix}P^{-1}
 =\begin{pmatrix}e^t&e^{3t}-e^t\\0&e^{3t}\end{pmatrix}.
 $$
 
-오른쪽 위 성분은 $$t=0$$에서 0이고 그 미분값은 $$3-1=2$$이다. 각각 $$e^{A0}=I$$와 $$\left.\frac d{dt}e^{At}\right|_{t=0}=A$$의 해당 성분과 일치한다.
+오른쪽 위 성분은 $$t=0$$에서 0이고 그 미분값은 $$3-1=2$$이다. 각각 $$e^{A0}=I$$와 $$\left.\frac d{dt}e^{At}\right\rvert_{t=0}=A$$의 해당 성분과 일치한다.
 
 ### 4. 중근인데 고유벡터가 하나뿐이라면?
 
