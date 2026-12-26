@@ -1,0 +1,536 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> 공학수학 24일 학습 — Day 19–20: 합성곱과 Parseval 정리, 푸리에 변환으로 미분방정식 풀기 | HyeonTaek Kang </title> <meta name="author" content="HyeonTaek Kang"> <meta name="description" content="두 EEG 트라이얼의 평균에서 줄어든 에너지를 시간과 주파수 영역에서 각각 계산한다. 공간 푸리에 변환으로 열 방정식과 무한 수상돌기 케이블 방정식을 풀어 확산과 누설을 구분한다."> <meta name="keywords" content="HyeonTaek Kang, Pusan National University, computational neuroscience, reinforcement learning, graph algorithms, spiking neural networks, BCI, time series analysis"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 1080px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8E%93&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://corntofu.github.io/blog/2026/engineering-math-day-19-20/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> HyeonTaek Kang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style type="text/css">
+    /* Make Markdown heading levels visually distinct throughout the blog. */
+.post .post-content #markdown-content h1,
+.post .post-content #markdown-content h2,
+.post .post-content #markdown-content h3 {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+}
+
+.post .post-content #markdown-content h1 {
+  font-size: 2.15rem;
+  margin-top: 2.6rem;
+  margin-bottom: 1.45rem;
+}
+
+.post .post-content #markdown-content h2 {
+  font-size: 1.75rem;
+  margin-top: 2.3rem;
+  margin-bottom: 1.3rem;
+}
+
+.post .post-content #markdown-content h3 {
+  font-size: 1.38rem;
+  margin-top: 1.9rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Avoid an oversized gap when a post already places an HR before a title. */
+.post .post-content #markdown-content hr + h1,
+.post .post-content #markdown-content hr + h2,
+.post .post-content #markdown-content hr + h3 {
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .post .post-content #markdown-content h1 { font-size: 1.9rem; }
+  .post .post-content #markdown-content h2 { font-size: 1.55rem; }
+  .post .post-content #markdown-content h3 { font-size: 1.25rem; }
+}
+
+  </style> <div class="post"> <header class="post-header"> <h1 class="post-title">공학수학 24일 학습 — Day 19–20: 합성곱과 Parseval 정리, 푸리에 변환으로 미분방정식 풀기</h1> <p class="post-meta"> Created on December 26, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/math"> <i class="fa-solid fa-hashtag fa-sm"></i> math</a>   <a href="/blog/tag/pde"> <i class="fa-solid fa-hashtag fa-sm"></i> PDE</a>   <a href="/blog/tag/fourier-analysis"> <i class="fa-solid fa-hashtag fa-sm"></i> fourier-analysis</a>   <a href="/blog/tag/engineering-mathematics"> <i class="fa-solid fa-hashtag fa-sm"></i> engineering-mathematics</a>   <a href="/blog/tag/computational-neuroscience"> <i class="fa-solid fa-hashtag fa-sm"></i> computational-neuroscience</a>   ·   <a href="/blog/category/mathematics"> <i class="fa-solid fa-tag fa-sm"></i> Mathematics</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <p><a href="/blog/2026/engineering-math-day-17-18/">Day 17–18</a>에서 모양이 같은 두 반응을 20 ms 차이로 평균했더니 25 Hz 성분은 사라지고 50 Hz 성분은 그대로 남았다. <strong>평균 파형 전체의 에너지가 얼마나 줄었는지 알려면 지연 시간 외에 무엇이 더 필요할까?</strong></p> <ul> <li> <strong>Day 19</strong> — 두 반응이 겹치는 정도를 시간 영역에서 적분하고 Parseval 정리로 같은 결과를 확인한다.</li> <li> <strong>Day 20</strong> — 시간 대신 공간을 푸리에 변환해 수상돌기의 중심 전압이 낮아지는 두 가지 원인을 분리한다.</li> </ul> <hr> <h2 id="day-19-합성곱과-parseval-정리">Day 19. 합성곱과 Parseval 정리</h2> <h3 id="1-겹치는-길이에서-주파수별-곱셈까지">1. 겹치는 길이에서 주파수별 곱셈까지</h3> <p>높이가 1이고 각각 \([0,2]\), \([0,1]\)에서만 켜지는 펄스 \(x,h\)를 생각하자.</p> \[y(t)=(x*h)(t)=\int_{\mathbb R}x(s)h(t-s)\,ds.\] <p>두 함수가 동시에 1이려면 \(0\le s\le2\)와 \(t-1\le s\le t\)를 만족해야 한다. 두 구간의 교집합 길이를 읽으면</p> \[y(t)=\begin{cases} t &amp; 0\le t&lt;1,\\ 1 &amp; 1\le t&lt;2,\\ 3-t &amp; 2\le t&lt;3,\\ 0 &amp; \text{그 밖의 경우}. \end{cases}\] <p>사다리꼴의 넓이는 \(1/2+1+1/2=2\)로 두 펄스 넓이의 곱과 같다. 이 관계는 주파수 0에서 합성곱 정리를 확인한 셈이다.</p> <p>시간 주파수는 Hz로 두고 \(X(f)=\int x(t)e^{-i2\pi ft}\,dt\)를 사용한다. \(x,h\in L^1(\mathbb R)\)이면 이중적분의 절댓값 적분이 \(\lVert x\rVert_1\lVert h\rVert_1&lt;\infty\)이므로 적분 순서를 바꿀 수 있다. 안쪽에서 \(r=t-s\)로 치환하면</p> \[\begin{aligned} Y(f)&amp;=\int_{\mathbb R}x(s)\int_{\mathbb R}h(t-s)e^{-i2\pi ft}\,dt\,ds\\ &amp;=\int_{\mathbb R}x(s)e^{-i2\pi fs}\,ds \int_{\mathbb R}h(r)e^{-i2\pi fr}\,dr\\ &amp;=X(f)H(f). \end{aligned}\] <p>시간 영역에서 과거 입력의 기여를 적분하는 선형 시불변 필터는 주파수마다 입력에 \(H(f)\)를 곱한다.</p> <h3 id="2-parseval-정리는-내적을-보존한다">2. Parseval 정리는 내적을 보존한다</h3> <p>먼저 빠르게 감소하는 매끄러운 함수에서 \(y\)의 역변환에 복소켤레를 취해 내적에 대입한다.</p> \[\begin{aligned} \langle x,y\rangle &amp;=\int_{\mathbb R}x(t)\overline{y(t)}\,dt\\ &amp;=\int_{\mathbb R}\overline{Y(f)} \left[\int_{\mathbb R}x(t)e^{-i2\pi ft}\,dt\right]df\\ &amp;=\int_{\mathbb R}X(f)\overline{Y(f)}\,df. \end{aligned}\] <p>Plancherel 정리에 의해 이 관계는 제곱 적분 가능한 신호로 확장된다. \(y=x\)로 놓으면</p> \[E_x=\int_{\mathbb R}\lvert x(t)\rvert^2\,dt =\int_{\mathbb R}\lvert X(f)\rvert^2\,df.\] <p>예를 들어 \(h(t)=U(t)e^{-t/\tau}\), \(\tau&gt;0\)의 시간 영역 에너지는 \(\int_0^\infty e^{-2t/\tau}\,dt=\tau/2\)이다. 주파수 영역에서도 \(H(f)=\tau/(1+i2\pi f\tau)\)에 \(z=2\pi f\tau\)를 대입하면</p> \[\int_{\mathbb R}\frac{\tau^2}{1+(2\pi f\tau)^2}\,df =\frac{\tau}{2\pi}[\arctan z]_{-\infty}^{\infty} =\frac\tau2.\] <p>이 응답을 \(\tau\)로 나누어 DC 이득을 1로 맞춘 필터는 모든 주파수에서 이득의 크기가 1 이하이다. 따라서 출력 에너지는 \(\int \lvert X(f)\rvert^2/[1+(2\pi f\tau)^2]\,df\le E_x\)이다. 변환 과정에서는 에너지가 보존되고, 필터를 통과할 때는 주파수별 이득에 따라 달라진다.</p> <h3 id="3-지연된-두-반응을-평균하면-에너지가-얼마나-남을까">3. 지연된 두 반응을 평균하면 에너지가 얼마나 남을까?</h3> <p>자극에 맞춰 기록한 두 EEG 트라이얼을 \(h(t)\)와 \(h(t-\Delta)\)로 단순화한다. \(\Delta\ge0\)이고 두 트라이얼 모두 에너지는 \(\tau/2\)이다. 평균 파형 \(m(t)=[h(t)+h(t-\Delta)]/2\)의 제곱을 전개하면 교차항이 생긴다.</p> <p>두 반응이 모두 시작된 구간은 \(t\ge\Delta\)이므로</p> \[\begin{aligned} C(\Delta)&amp;=\int_{\mathbb R}h(t)h(t-\Delta)\,dt\\ &amp;=e^{\Delta/\tau}\int_\Delta^\infty e^{-2t/\tau}\,dt =\frac\tau2e^{-\Delta/\tau}. \end{aligned}\] <p>따라서 평균 파형의 에너지는</p> \[E_m=\frac{2E_h+2C(\Delta)}4 =\frac\tau4(1+e^{-\Delta/\tau}),\qquad \frac{E_m}{E_h}=\frac{1+e^{-\Delta/\tau}}2.\] <table> <thead> <tr> <th>지연 차이</th> <th>개별 에너지 대비 평균 파형의 에너지</th> </tr> </thead> <tbody> <tr> <td>\(0\)</td> <td>100%</td> </tr> <tr> <td>\(\tau/2\)</td> <td>80.33%</td> </tr> <tr> <td>\(\tau\)</td> <td>68.39%</td> </tr> <tr> <td>\(2\tau\)</td> <td>56.77%</td> </tr> <tr> <td>\(\Delta\to\infty\)</td> <td>50%</td> </tr> </tbody> </table> <p>앞 글의 20 ms 지연에서도 시간상수가 40 ms라면 80.33%, 20 ms라면 68.39%가 남는다. 상쇄되는 주파수는 같아도 그 주변에 원래 신호의 에너지가 얼마나 모여 있는지가 다르다.</p> <h3 id="4-주파수-영역에서-교차항-찾기">4. 주파수 영역에서 교차항 찾기</h3> <p>교차상관을 \(R_{xy}(s)=\int x(t)\overline{y(t-s)}\,dt\)로 정의한다. 시간 반전과 켤레를 취한 \(\widetilde y(t)=\overline{y(-t)}\)를 쓰면 \(R_{xy}=x*\widetilde y\)이다. 따라서 변환은 \(X\overline Y\)이고 자기상관의 변환은 \(\lvert H\rvert^2\)이다.</p> <p>앞 글에서 구한 평균 스펙트럼은 \(M(f)=H(f)e^{-i\pi f\Delta}\cos(\pi f\Delta)\)였다. Parseval 정리와 코사인 제곱 공식을 적용하면</p> \[\begin{aligned} E_m&amp;=\int_{\mathbb R}\lvert H(f)\rvert^2\cos^2(\pi f\Delta)\,df\\ &amp;=\frac{E_h}{2}+\frac12\int_{\mathbb R}\lvert H(f)\rvert^2\cos(2\pi f\Delta)\,df\\ &amp;=\frac{E_h+C(\Delta)}2. \end{aligned}\] <p>마지막 적분은 자기상관의 역변환에서 실수부만 쓴 것이다. 사인 항은 홀함수여서 적분이 0이다. 시간 영역에서 계산한 겹침이 주파수 영역에서는 위상차를 반영하는 항으로 나타났다.</p> <p>두 번째 반응을 정확히 앞으로 당기면 평균은 다시 \(h(t)\)가 된다. 정렬 전후에 개별 트라이얼의 에너지는 같다. 이 계산은 전체 실수축에서 잡음 없이 모양이 같은 두 반응을 가정한다. 실제 EEG에서 평균 파형이 작아졌다는 관측만으로 개별 반응의 세기나 지연을 결정할 수 없다.</p> <hr> <h2 id="day-20-푸리에-변환으로-ode와-pde-풀기">Day 20. 푸리에 변환으로 ODE와 PDE 풀기</h2> <h3 id="1-공간을-변환할-때-달라지는-상수">1. 공간을 변환할 때 달라지는 상수</h3> <p>이제 공간 각파수 \(k\)를 사용한다. 시간 주파수 \(f\)와 달리 지수에 \(2\pi\)를 붙이지 않으므로 역변환에 계수가 생긴다.</p> \[\widehat u(k)=\int_{\mathbb R}u(x)e^{-ikx}\,dx,\qquad u(x)=\frac1{2\pi}\int_{\mathbb R}\widehat u(k)e^{ikx}\,dk.\] <p>무한대에서 경계항이 사라지면 부분적분으로 \(\widehat{u_x}=ik\widehat u\), \(\widehat{u_{xx}}=-k^2\widehat u\)를 얻는다. Parseval 정리도 \(\lVert u\rVert_2^2=(2\pi)^{-1}\int\lvert\widehat u(k)\rvert^2\,dk\)로 바뀐다.</p> <h3 id="2-상수계수-ode에서-그린-함수-구하기">2. 상수계수 ODE에서 그린 함수 구하기</h3> <p>전체 실수선에서 \(-y''+a^2y=g\), \(a&gt;0\)이고 양쪽 무한대에서 사라지는 해를 찾자. 공간 변환을 취하면</p> \[(k^2+a^2)\widehat y=\widehat g,\qquad \widehat G(k)=\frac1{k^2+a^2}.\] <p>역변환은 양쪽에서 감쇠하는 지수함수를 직접 변환해 확인할 수 있다.</p> \[\int_{\mathbb R}e^{-a\lvert x\rvert}e^{-ikx}\,dx =\frac1{a-ik}+\frac1{a+ik}=\frac{2a}{a^2+k^2}.\] <p>따라서 \(G(x)=e^{-a\lvert x\rvert}/(2a)\)이고 해는 \(y=G*g\)이다. 원점에서 \(G'(0^+)-G'(0^-)=-1/2-1/2=-1\)이므로 \(-G''\)에 단위 델타가 생긴다.</p> <p>여기서 \(a=0\)으로 두면 \(k=0\)에서 나눗셈이 막힌다. 실제로 \(-y''=g\)에서 양쪽 끝의 기울기가 0이라면 \(\int g\,dx=-[y']_{-\infty}^{\infty}=0\)이어야 한다. 단일 델타 입력은 이 조건을 어긴다. 기본해 \(-\lvert x\rvert/2\)는 존재하지만 무한대에서 감쇠하지 않는다.</p> <h3 id="3-열은-퍼지고-파동은-이동한다">3. 열은 퍼지고 파동은 이동한다</h3> <p>전체 실수선에서 \(u_t=Du_{xx}\), \(D&gt;0\), \(u(x,0)=g(x)\)라 하자. 공간만 변환하면 시간 초기조건을 그대로 적용할 수 있다.</p> \[\partial_t\widehat u=-Dk^2\widehat u \quad\Longrightarrow\quad \widehat u(k,t)=e^{-Dk^2t}\widehat g(k).\] <p>역변환을 위해 \(I(x)=\int_{\mathbb R}e^{-bk^2}e^{ikx}\,dk\), \(b&gt;0\)로 둔다. \(k e^{-bk^2}=-(e^{-bk^2})'/(2b)\)를 이용해 부분적분하면</p> \[I'(x)=-\frac{i}{2b}\int_{\mathbb R}(e^{-bk^2})'e^{ikx}\,dk =-\frac{x}{2b}I(x).\] <p>\(I(0)=\sqrt{\pi/b}\)이므로 \(I(x)=\sqrt{\pi/b}\,e^{-x^2/(4b)}\)이다. \(b=Dt\)를 대입하고 역변환 계수를 곱하면</p> \[K_t(x)=\frac{e^{-x^2/(4Dt)}}{\sqrt{4\pi Dt}},\qquad u(x,t)=\int_{\mathbb R}K_t(x-\xi)g(\xi)\,d\xi.\] <p>반면 \(u_{tt}=c^2u_{xx}\)에 같은 초기변위와 초기속도 0을 주면 \(\widehat u_{tt}+c^2k^2\widehat u=0\)이다. 해의 코사인을 두 복소지수로 나누면</p> \[\widehat u=\widehat g\cos(ckt) =\frac{e^{-ikct}+e^{ikct}}2\widehat g \quad\Longrightarrow\quad u(x,t)=\frac{g(x-ct)+g(x+ct)}2.\] <p>열 방정식에서 파수가 두 배가 되면 감쇠율이 네 배가 된다. 무감쇠 파동에서는 진동수가 두 배가 되고, 원래 파형의 절반씩이 좌우로 이동한다.</p> <h3 id="4-무한-수상돌기에서-확산과-누설-분리하기">4. 무한 수상돌기에서 확산과 누설 분리하기</h3> <p>균질한 무한 수동 케이블에서 외부 입력이 끊긴 뒤의 전압 편차를 생각하자. \(D&gt;0\), \(\lambda\ge0\)이고, 초기분포는 폭 \(s_0&gt;0\), 공간 적분 \(A&gt;0\)인 Gaussian이다.</p> \[v_t=Dv_{xx}-\lambda v,\qquad v(x,0)=\frac{A}{\sqrt{2\pi}s_0}e^{-x^2/(2s_0^2)}.\] <p>앞의 Gaussian 적분에 \(b=1/(2s_0^2)\)를 적용하면 \(V(k,0)=Ae^{-s_0^2k^2/2}\)이다. 이제 파수별 ODE를 푼다.</p> \[\begin{aligned} V_t&amp;=-(Dk^2+\lambda)V,\\ V(k,t)&amp;=Ae^{-s_0^2k^2/2}e^{-(Dk^2+\lambda)t}\\ &amp;=Ae^{-\lambda t}e^{-(s_0^2+2Dt)k^2/2}. \end{aligned}\] <p>초기 Gaussian과 비교하면 분산에 \(2Dt\)가 더해졌다. 같은 변환 쌍을 거꾸로 쓰면</p> \[s(t)=\sqrt{s_0^2+2Dt},\qquad v(x,t)=\frac{Ae^{-\lambda t}}{\sqrt{2\pi}s(t)} e^{-x^2/(2s(t)^2)}.\] <p>\(t=0\)에서 원래 폭과 높이를 회복한다. 공간 적분은 \(k=0\)에서, 최대 전압은 \(x=0\)에서 읽는다.</p> \[M(t)=V(0,t)=Ae^{-\lambda t},\qquad \frac{v(0,t)}{v(0,0)}=e^{-\lambda t}\frac{s_0}{s(t)}.\] <p>원래 식을 적분해도 \(v_x=-xv/s(t)^2\)가 양쪽 무한대에서 0이므로 \(M'=D[v_x]_{-\infty}^{\infty}-\lambda M=-\lambda M\)이다.</p> <h3 id="5-최대-전압이-354-남았을-때">5. 최대 전압이 35.4% 남았을 때</h3> <p>\(t_*=s_0^2/(2D)\)이면 분산이 두 배가 되어 폭은 \(\sqrt2 s_0\)가 된다.</p> <table> <thead> <tr> <th>조건</th> <th>초기 대비 공간 적분</th> <th>초기 대비 중심 전압</th> </tr> </thead> <tbody> <tr> <td>확산만 있을 때</td> <td>100%</td> <td>\(1/\sqrt2\approx70.7\%\)</td> </tr> <tr> <td>\(\lambda t_*=\ln2\)일 때</td> <td>50%</td> <td>\(1/(2\sqrt2)\approx35.4\%\)</td> </tr> </tbody> </table> <p>잉크 한 방울이 넓게 퍼지면 전체 양이 같아도 가운데 색은 옅어진다. 이 케이블에서도 전압이 주변으로 퍼지는 것만으로 중심값이 낮아진다. 한 시점의 최대 전압만 보면 얼마나 퍼졌는지 알 수 없으므로 누설의 기여를 따로 정하기 어렵다. 공간 폭과 적분을 함께 보면 두 효과를 구분할 수 있다.</p> <p>여기서 공간 적분의 단위는 전압×길이다. 전하량을 계산하려면 단위 길이당 막 정전용량 같은 물리량이 추가로 필요하다. 이 모형이 나타내는 것은 수상돌기의 막전압 분포이며 두피 EEG 전위와는 구별된다.</p> <hr> <h2 id="day-1920-핵심-정리">Day 19–20 핵심 정리</h2> <ul> <li>두 반응을 평균한 파형의 제곱 노름에는 개별 에너지와 두 반응의 내적이 함께 들어간다.</li> <li>전체 실수선의 상수계수 문제에서는 공간 변환으로 파수마다 독립적인 방정식을 얻는다. 고정된 끝점이 있다면 경계조건에 맞는 고유함수를 먼저 선택해야 한다.</li> <li>케이블에서 확산은 공간적 폭을 키우고 누설은 공간 적분을 줄인다. 중심 전압에는 두 효과가 모두 나타난다.</li> </ul> <h2 id="참고-문헌">참고 문헌</h2> <ul> <li><a href="https://see.stanford.edu/Course/EE261" rel="external nofollow noopener" target="_blank">Brad Osgood, Stanford EE261 — The Fourier Transform and its Applications</a></li> <li><a href="https://neuronaldynamics.epfl.ch/online/Ch3.S2.html" rel="external nofollow noopener" target="_blank">W. Gerstner et al., Neuronal Dynamics — Spatial Structure: The Dendritic Tree</a></li> </ul> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-17-18/">공학수학 24일 학습 — Day 17–18: 푸리에 급수와 푸리에 변환</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-15-16/">공학수학 24일 학습 — Day 15–16: 변수분리법과 열·파동·라플라스 방정식</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-13-14/">공학수학 24일 학습 — Day 13–14: 함수 공간과 직교성, Sturm–Liouville 고유값 문제</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-11-12/">공학수학 24일 학습 — Day 11–12: 위상평면과 안정성, 선형 시스템의 입력과 응답</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-9-10/">공학수학 24일 학습 — Day 9–10: 선형 ODE 시스템, 고유값과 행렬 지수</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-7-8/">공학수학 24일 학습 — Day 7–8: 합성곱과 다차원 그린 함수</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/strogatz-nonlinear-dynamics-chapter-3/">Nonlinear Dynamics and Chaos Chapter 3 — 분기와 안정성의 변화</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-7/">선형대수와 군 7장 - 특성다항식과 대각화</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/engineering-math-day-5-6/">공학수학 24일 학습 — Day 5–6: 디랙 델타, 임펄스 응답과 경계값 그린 함수</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/linear-algebra-and-groups-chapter-6/">선형대수와 군 6장 - 행렬식 (Determinant)</a> </li> </ul> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 HyeonTaek Kang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "Blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-공학수학-24일-학습-day-19-20-합성곱과-parseval-정리-푸리에-변환으로-미분방정식-풀기",
+        
+          title: "공학수학 24일 학습 — Day 19–20: 합성곱과 Parseval 정리, 푸리에 변환으로 미분방정식 풀기...",
+        
+        description: "두 EEG 트라이얼의 평균에서 줄어든 에너지를 시간과 주파수 영역에서 각각 계산한다. 공간 푸리에 변환으로 열 방정식과 무한 수상돌기 케이블 방정식을 풀어 확산과 누설을 구분한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-19-20/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-17-18-푸리에-급수와-푸리에-변환",
+        
+          title: "공학수학 24일 학습 — Day 17–18: 푸리에 급수와 푸리에 변환",
+        
+        description: "수상돌기의 같은 전압 분포를 사인과 코사인으로 각각 전개한다. 급수에서 연속 스펙트럼으로 넘어가고, 20 ms의 지연 차이가 두 EEG 트라이얼의 평균에 미치는 영향을 계산한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-17-18/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-15-16-변수분리법과-열-파동-라플라스-방정식",
+        
+          title: "공학수학 24일 학습 — Day 15–16: 변수분리법과 열·파동·라플라스 방정식",
+        
+        description: "변수분리법과 직교투영으로 수상돌기의 전압 분포가 평탄해지는 과정을 계산한다. 같은 공간 모드가 열·파동·라플라스 방정식에서 보이는 시간 감쇠, 진동, 거리 감쇠를 비교한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-15-16/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-13-14-함수-공간과-직교성-sturm-liouville-고유값-문제",
+        
+          title: "공학수학 24일 학습 — Day 13–14: 함수 공간과 직교성, Sturm–Liouville 고유값 문제",
+        
+        description: "피타고라스 항등식으로 직교투영의 최소오차 조건을 유도하고, 수상돌기 전압 분포를 코사인으로 근사한다. Sturm–Liouville 문제의 가중 직교성을 증명하고 수동 부하가 영모드에 미치는 영향을 계산한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-13-14/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-11-12-위상평면과-안정성-선형-시스템의-입력과-응답",
+        
+          title: "공학수학 24일 학습 — Day 11–12: 위상평면과 안정성, 선형 시스템의 입력과 응답",
+        
+        description: "영점곡선과 야코비안으로 평형점을 분류하고 신경막 모형에서 전진 오일러의 안정 조건을 유도한다. 상수변화법으로 입력과 출력의 관계를 구하고 두 펄스로 목표 상태를 만든다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-11-12/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-9-10-선형-ode-시스템-고유값과-행렬-지수",
+        
+          title: "공학수학 24일 학습 — Day 9–10: 선형 ODE 시스템, 고유값과 행렬 지수",
+        
+        description: "상태벡터로 결합계를 세우고 고유값과 행렬 지수로 시간 응답을 구한다. 중근에서 나타나는 일시적 증가와 단일 게이트 신경막의 임펄스 응답을 직접 유도한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-9-10/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-7-8-합성곱과-다차원-그린-함수",
+        
+          title: "공학수학 24일 학습 — Day 7–8: 합성곱과 다차원 그린 함수",
+        
+        description: "시간 불변성에서 합성곱을 유도하고 수동 신경막의 이산 응답을 계산한다. 구면과 원의 플럭스로 다차원 기본해를 정규화하고 영상법과 EEG 전류 쌍극자에 적용한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-7-8/";
+          
+        },
+      },{id: "post-nonlinear-dynamics-and-chaos-chapter-3-분기와-안정성의-변화",
+        
+          title: "Nonlinear Dynamics and Chaos Chapter 3 — 분기와 안정성의 변화",
+        
+        description: "Saddle-node, transcritical, pitchfork의 표준형을 유도하고, 회전하는 고리의 구슬과 곤충 개체군에서 임계점·이력 현상·특이 섭동을 분석한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/strogatz-nonlinear-dynamics-chapter-3/";
+          
+        },
+      },{id: "post-선형대수와-군-7장-특성다항식과-대각화",
+        
+          title: "선형대수와 군 7장 - 특성다항식과 대각화",
+        
+        description: "행렬식으로 고윳값을 찾고, 고유공간과 최소다항식으로 대각화가 가능한지 판정한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-7/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-5-6-디랙-델타-임펄스-응답과-경계값-그린-함수",
+        
+          title: "공학수학 24일 학습 — Day 5–6: 디랙 델타, 임펄스 응답과 경계값 그린 함수...",
+        
+        description: "디랙 델타의 분포적 정의, 헤비사이드 미분, 임펄스 응답에서 그린 함수의 도출, Dirichlet 경계값 그린 함수의 직접 구성과 론스키안 공식, 케이블 방정식까지 상세히 유도한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-5-6/";
+          
+        },
+      },{id: "post-선형대수와-군-6장-행렬식-determinant",
+        
+          title: "선형대수와 군 6장 - 행렬식 (Determinant)",
+        
+        description: "교대 다중선형성과 순열의 부호로 행렬식을 구성하고, 행렬식의 성질과 크래머 공식을 유도한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-6/";
+          
+        },
+      },{id: "post-nonlinear-dynamics-and-chaos-chapter-2-직선-위의-흐름",
+        
+          title: "Nonlinear Dynamics and Chaos Chapter 2 — 직선 위의 흐름",
+        
+        description: "위상선에서 고정점과 안정성을 읽고, 로지스틱 성장과 이중 우물을 탐색한다. 오일러 방법과 RK4의 수치해를 직접 비교한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/strogatz-nonlinear-dynamics-chapter-2/";
+          
+        },
+      },{id: "post-선형대수와-군-5장-선형대수학의-기본정리",
+        
+          title: "선형대수와 군 5장 - 선형대수학의 기본정리",
+        
+        description: "선형사상들의 벡터 공간에서 출발해 표준기저와 일반 기저에서 선형사상의 행렬 표현을 유도한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-5/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-3-4-라플라스-변환과-급수해법",
+        
+          title: "공학수학 24일 학습 — Day 3–4: 라플라스 변환과 급수해법",
+        
+        description: "매개변수변환법, 라플라스 변환, 테일러 급수와 Airy 방정식을 유도 문제와 누적 복습 카드로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-3-4/";
+          
+        },
+      },{id: "post-neuronal-dynamics-chapter-1-뉴런과-수학",
+        
+          title: "Neuronal Dynamics Chapter 1 — 뉴런과 수학",
+        
+        description: "시냅스 입력이 스파이크로 바뀌는 과정을 RC 회로의 미분방정식으로 유도하고, 그린 함수와 푸리에 해석으로 연결한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/neuronal-dynamics-chapter-1/";
+          
+        },
+      },{id: "post-마르코프-부등식과-체비쇼프-부등식-markov-and-chebyshev-inequalities",
+        
+          title: "마르코프 부등식과 체비쇼프 부등식 (Markov and Chebyshev Inequalities)",
+        
+        description: "기댓값과 분산만으로 꼬리확률을 제한하는 원리, 지시함수를 이용한 증명, 등호 조건, 약한 대수의 법칙 및 Chernoff bound와의 관계",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/markov-and-chebyshev-inequalities/";
+          
+        },
+      },{id: "post-수리통계학-3장-주요-확률분포-some-special-distributions",
+        
+          title: "수리통계학 3장 - 주요 확률분포 (Some Special Distributions)",
+        
+        description: "이항·음이항·다항·초기하·포아송·감마·카이제곱·베타·정규·t·F 분포, 다변량 정규분포와 혼합분포",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-3/";
+          
+        },
+      },{id: "post-수리통계학-4장-기초-통계적-추론-some-elementary-statistical-inferences",
+        
+          title: "수리통계학 4장 - 기초 통계적 추론 (Some Elementary Statistical Inferences)",
+        
+        description: "표본과 통계량, 신뢰구간, 순서통계량, 가설검정, 카이제곱 검정, Monte Carlo",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-4/";
+          
+        },
+      },{id: "post-수리통계학-5장-일치성과-극한분포-consistency-and-limiting-distributions",
+        
+          title: "수리통계학 5장 - 일치성과 극한분포 (Consistency and Limiting Distributions)",
+        
+        description: "확률수렴, 약한 대수의 법칙, 분포수렴, 확률적 차수, 적률생성함수와 중심극한정리",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-5/";
+          
+        },
+      },{id: "post-수리통계학-6장-최대우도법-maximum-likelihood-methods",
+        
+          title: "수리통계학 6장 - 최대우도법 (Maximum Likelihood Methods)",
+        
+        description: "MLE, 정칙조건, Fisher Information, Cramér–Rao 하한, 점근정규성, 우도비 검정과 다모수 추정",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-6/";
+          
+        },
+      },{id: "post-수리통계학-7장-충분성-sufficiency",
+        
+          title: "수리통계학 7장 - 충분성 (Sufficiency)",
+        
+        description: "MVUE, 손실과 위험, 충분통계량, 인수분해 정리, Rao–Blackwell, 완비성, Lehmann–Scheffé, 지수족",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-7/";
+          
+        },
+      },{id: "post-수리통계학-9장-정규-선형모형의-추론-inferences-about-normal-linear-models",
+        
+          title: "수리통계학 9장 - 정규 선형모형의 추론 (Inferences About Normal Linear Models)",
+        
+        description: "One-way ANOVA, 비중심분포, 다중비교, Two-way ANOVA, 회귀분석, 상관계수 검정, 이차형식과 Craig 정리",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-9/";
+          
+        },
+      },{id: "post-수리통계학-11장-베이즈-통계학-bayesian-statistics",
+        
+          title: "수리통계학 11장 - 베이즈 통계학 (Bayesian Statistics)",
+        
+        description: "사전분포와 사후분포, Bayes 추정과 검정, 공액사전분포, Gibbs Sampling, 계층적 Bayes와 Empirical Bayes",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/mathematical-statistics-chapter-11/";
+          
+        },
+      },{id: "post-선형대수와-군-4장-선형사상-linear-map",
+        
+          title: "선형대수와 군 4장 - 선형사상 (Linear Map)",
+        
+        description: "선형사상, Kernel과 Image, 선형확장정리, 차원정리, 행 랭크와 열 랭크의 일치",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-4/";
+          
+        },
+      },{id: "post-선형대수와-군-3장-기저와-차원-basis-and-dimension",
+        
+          title: "선형대수와 군 3장 - 기저와 차원 (Basis and Dimension)",
+        
+        description: "일차결합, 일차독립, 기저의 존재, 교환 보조정리, 차원과 RREF",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-3/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-4-information-theory",
+        
+          title: "Dayan &amp; Abbott Chapter 4 — Information Theory",
+        
+        description: "Shannon entropy, mutual information, KL divergence, histogram equalization, factorial coding, whitening과 Wiener filtering, spike-train direct method를 유도하고 인터랙티브 예제로 설명한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-4/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-3-neural-decoding",
+        
+          title: "Dayan &amp; Abbott Chapter 3 — Neural Decoding",
+        
+        description: "Neural encoding의 역문제: Bayesian decoding, signal detection(d′·ROC·AUC), population vector, Poisson MLE, Fisher information·Cramér–Rao bound, spike-train reconstruction을 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-3/";
+          
+        },
+      },{id: "post-선형대수와-군-2장-벡터-공간-vector-spaces",
+        
+          title: "선형대수와 군 2장 - 벡터 공간 (Vector Spaces)",
+        
+        description: "벡터 공간의 공리, 부분공간, 다양한 벡터 공간의 예시와 동형사상",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/linear-algebra-and-groups-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-2-neural-encoding-ii-reverse-correlation-and-visual-receptive-fields",
+        
+          title: "Dayan &amp; Abbott Chapter 2 — Neural Encoding II: Reverse Correlation and Visual...",
+        
+        description: "Optimal linear kernel과 STA의 관계, Wiener–Hopf equation, LNP 모델, V1의 Gabor receptive field, complex-cell energy model, retina·LGN의 DoG를 수식과 직관으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-2/";
+          
+        },
+      },{id: "post-dayan-amp-abbott-chapter-1-neural-encoding-i-firing-rates-and-spike-statistics",
+        
+          title: "Dayan &amp; Abbott Chapter 1 — Neural Encoding I: Firing Rates and Spike...",
+        
+        description: "스파이크열의 수학적 표현에서 firing rate, kernel smoothing, tuning curve, spike-triggered average, Poisson process와 neural coding까지 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dayan-abbott-chapter-1/";
+          
+        },
+      },{id: "post-선형대수와-군-1장-동치류와-분할",
+        
+          title: "선형대수와 군 1장: 동치류와 분할",
+        
+        description: "동치관계가 집합을 분할하는 이유를 증명하고, 합동식과 선형사상의 핵, 군의 잉여류에 연결한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/equivalence-classes-and-partitions/";
+          
+        },
+      },{id: "post-boj-22029-풀이",
+        
+          title: "BOJ 22029 풀이",
+        
+        description: "철도",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-22029/";
+          
+        },
+      },{id: "post-공학수학-24일-학습-day-1-2-ode의-구조와-풀이법-선택",
+        
+          title: "공학수학 24일 학습 — Day 1–2: ODE의 구조와 풀이법 선택",
+        
+        description: "선형 ODE의 일반해와 특수해, 변수분리법, 적분인자법, 특성방정식, 미정계수법과 공진을 문제 풀이 중심으로 정리한다.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/engineering-math-day-1-2/";
+          
+        },
+      },{id: "post-boj-18192-풀이",
+        
+          title: "BOJ 18192 풀이",
+        
+        description: "보고 정렬",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-18192/";
+          
+        },
+      },{id: "post-boj-16656-풀이",
+        
+          title: "BOJ 16656 풀이",
+        
+        description: "Interactive Array Guessing",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-16656/";
+          
+        },
+      },{id: "post-boj-26001-풀이",
+        
+          title: "BOJ 26001 풀이",
+        
+        description: "Jagged Skyline",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/boj-26001/";
+          
+        },
+      },{id: "post-a-post-with-marimo-snippets",
+        
+          title: "a post with marimo snippets",
+        
+        description: "running Python in the browser with marimoa",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/marimo/";
+          
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6B%61%6E%67%68%74%31%32%31%39@%70%75%73%61%6E.%61%63.%6B%72", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/corntofu", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
